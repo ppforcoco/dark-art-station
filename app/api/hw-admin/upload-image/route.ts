@@ -9,7 +9,7 @@ import { revalidatePath } from "next/cache";
 
 function checkAuth(req: NextRequest) {
   const pw = req.headers.get("x-admin-password");
-  const correct = process.env.ADMIN_PASSWORD ?? "haunted-admin-2025";
+  const correct = process.env.ADMIN_PASSWORD ?? "";
   return pw === correct;
 }
 

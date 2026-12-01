@@ -20,7 +20,7 @@ export const BUCKET = process.env.R2_BUCKET_NAME ?? "haunted-wallpapers-assets";
 export async function getSignedDownloadUrl(
   objectKey: string,
   expiresInSeconds = 60 * 15,
-  fileName = "haunted-wallpaper.jpg"
+  fileName = "mr4k-wallpaper.jpg"
 ): Promise<string> {
   const safeFileName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
   const command = new GetObjectCommand({

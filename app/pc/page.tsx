@@ -4,11 +4,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db, getPageContent } from "@/lib/db";
 import { getPublicUrl } from "@/lib/r2";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
 import DeviceImageCard from "@/components/DeviceImageCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdminHtmlBlock from "@/components/AdminHtmlBlock";
 import ProgressiveGrid from "@/components/ProgressiveGrid";
+import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
 
 export const revalidate = 3600;
 
@@ -26,12 +28,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Desktop Wallpapers for PC & iPhone${pageLabel} | MR4K WALLS`
-    : `Dark Desktop Wallpapers download (PC & iPhone)${pageLabel} | MR4K WALLS`;
+    ? `Dark #${tag} Desktop Wallpapers 4K for PC — Free Downloads${pageLabel} | MR4K WALLS`
+    : `Dark Fantasy Wallpapers 4K for PC — Free Desktop Backgrounds | MR4K WALLS`;
 
   const description = tag
-    ? `Browse dark fantasy desktop wallpapers tagged #${tag}. Download instantly.`
-    : "Dark fantasy wallpapers for PC and desktop. Landscape 16:9 optimised. New drops daily.";
+    ? `Free dark desktop wallpapers tagged #${tag} in 4K. Dark fantasy PC backgrounds for 1080p, 1440p & 4K monitors — download instantly.`
+    : "Free dark fantasy wallpapers for PC in 4K. Gothic, cyberpunk, cursed & cosmic horror desktop backgrounds — native 16:9 for 1080p to 4K monitors. No watermarks.";
 
   const canonical = tag ? `${siteUrl}/pc?tag=${tag}` : `${siteUrl}/pc`;
 
@@ -54,7 +56,13 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return {
     title,
     description,
-    keywords: ["pc wallpaper", "desktop wallpaper dark", "hd desktop wallpaper", "16:9 wallpaper", tag ?? "dark", "dark fantasy"].filter(Boolean),
+    keywords: [
+      "dark fantasy wallpaper for pc", "desktop wallpaper 4k dark",
+      "dark fantasy pc wallpaper", "cursed desktop wallpaper",
+      "dark desktop backgrounds hd", "gothic wallpaper pc",
+      "cyberpunk wallpaper 4k pc", "streetwear wallpaper pc",
+      tag ?? "dark wallpapers",
+    ].filter(Boolean),
     openGraph: {
       title, description, url: canonical, siteName: "MR4K WALLS", type: "website",
       images: [{ url: ogImage, width: 1920, height: 1080, alt: "Dark Desktop Wallpapers" }],
@@ -77,7 +85,7 @@ export default async function PcPage({ searchParams }: PageProps) {
     ...(tag ? { tags: { has: tag } } : {}),
   };
 
-  let images: Array<{ id: string; slug: string; title: string; r2Key: string; viewCount: number; tags: string[]; isAdult: boolean }> = [];
+  let images: Array<{ id: string; slug: string; title: string; r2Key: string; viewCount: number; tags: string[]; isAdult: boolean; description: string | null; altText: string | null }> = [];
   let total = 0;
   let pageContent = null;
   let dbError = false;
@@ -88,7 +96,7 @@ export default async function PcPage({ searchParams }: PageProps) {
       db.image.findMany({
         where,
         orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true },
+        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
         take: PAGE_SIZE,
         skip,
       }),
@@ -107,11 +115,26 @@ export default async function PcPage({ searchParams }: PageProps) {
     dbError = true;
   }
 
+  // Lightbox payloads — the popup is the detail view now (per-image pages are 410).
+  const lbList: LightboxImage[] = images.map((img) => ({
+    id: img.id,
+    slug: img.slug,
+    title: img.title,
+    imageUrl: getPublicUrl(img.r2Key),
+    descriptionHtml: img.description ? sanitizeAdminHtml(img.description) : null,
+    downloadHref: `/api/download/image/${img.id}`,
+    altText: img.altText ?? img.title,
+    deviceType: "PC",
+    collectionSlug: null,
+    collectionTitle: null,
+  }));
+
   const totalPages = Math.ceil(total / PAGE_SIZE);
   const baseUrl    = tag ? `/pc?tag=${encodeURIComponent(tag)}` : "/pc";
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}>
+      <LightboxProvider>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "PC Wallpapers" }]} />
 
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] pt-10 pb-8">
@@ -205,7 +228,9 @@ export default async function PcPage({ searchParams }: PageProps) {
               {images.map((img, idx) => (
                 <React.Fragment key={img.id}>
                   <DeviceImageCard
-                    href={`/pc/${img.slug}`}
+                    href={`/pc`}
+                    lb={lbList[idx]}
+                    lbList={lbList}
                     src={getPublicUrl(img.r2Key)}
                     alt={`${img.title} — dark PC desktop wallpaper`}
                     title={img.title}
@@ -287,13 +312,13 @@ export default async function PcPage({ searchParams }: PageProps) {
             itemListElement: images.map((img, i) => ({
               "@type": "ListItem",
               position: skip + i + 1,
-              url: `${process.env.NEXT_PUBLIC_SITE_URL}/pc/${img.slug}`,
               name: img.title,
               image: getPublicUrl(img.r2Key),
             })),
           }),
         }}
       />
+      </LightboxProvider>
     </main>
   );
 }

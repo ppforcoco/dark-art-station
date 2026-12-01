@@ -4,10 +4,12 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { getPublicUrl } from "@/lib/r2";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import IphoneImageGrid from "@/components/IphoneImageGrid";
 import ScreenStyleFilters from "@/components/ScreenStyleFilters";
+import LightboxProvider from "@/components/WallpaperLightbox";
 
 export const revalidate = 3600;
 
@@ -101,7 +103,7 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
       db.image.findMany({
         where,
         orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true },
+        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
         take: PAGE_SIZE,
         skip,
       }),
@@ -112,6 +114,10 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
       id: img.id, slug: img.slug, title: img.title,
       src: getPublicUrl(img.r2Key),
       viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
+      descHtml: img.description ? sanitizeAdminHtml(img.description) : null,
+      altText: img.altText ?? null,
+      collectionSlug: null,
+      collectionTitle: null,
     }));
 
     total = totalCount;
@@ -132,7 +138,6 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
     itemListElement: images.map((img, i) => ({
       "@type": "ListItem",
       position: skip + i + 1,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/iphone/${img.slug}`,
       name: img.title,
       image: img.src,
     })),
@@ -140,6 +145,7 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}>
+      <LightboxProvider>
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
         { label: "iPhone Wallpapers", href: "/iphone" },
@@ -291,6 +297,7 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
       `}</style>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      </LightboxProvider>
     </main>
   );
 }

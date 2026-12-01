@@ -5,7 +5,7 @@ import { r2, BUCKET } from "@/lib/r2";
 
 function checkAuth(req: NextRequest) {
   const pw = req.headers.get("x-admin-password");
-  const correct = process.env.ADMIN_PASSWORD ?? "haunted-admin-2025";
+  const correct = process.env.ADMIN_PASSWORD ?? "";
   return pw === correct;
 }
 

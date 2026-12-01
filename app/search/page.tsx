@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { searchWallpapers, type SearchResultItem } from "@/lib/db";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
 import SearchPageClient from "@/components/SearchPageClient";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LightboxCard from "@/components/LightboxCard";
+import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
 import { IphoneIcon, AndroidIcon, PcIcon } from "@/components/icons/DeviceIcons";
 
 export const dynamic = "force-dynamic";
@@ -39,31 +42,27 @@ const CDN_BASE = process.env.NEXT_PUBLIC_R2_PUBLIC_URL ?? "";
 function r2Url(key: string) { return `${CDN_BASE}/${key}`; }
 
 // ── Result Card ───────────────────────────────────────────────
+// Collections link to their category page; individual wallpapers open the
+// lightbox popup (image + HTML description + 4K download). Per-image pages
+// no longer exist — see app/[slug]/route.ts.
 function ResultCard({ item, index, total }: { item: SearchResultItem; index: number; total: number }) {
   const devicePath =
     item.deviceType === "IPHONE"  ? "iphone"  :
     item.deviceType === "ANDROID" ? "android" :
     item.deviceType === "PC"      ? "pc"       : null;
 
-  const href =
-    item.kind === "collection"
-      ? `/collections/${item.slug}`
-      : item.collectionSlug
-        ? `/collections/${item.collectionSlug}/${item.slug}`
-        : devicePath
-          ? `/${devicePath}/${item.slug}`
-          : `/collections/${item.slug}`;
-
   const deviceLabel =
     item.kind === "standalone" && item.deviceType
       ? item.deviceType.charAt(0) + item.deviceType.slice(1).toLowerCase()
       : null;
 
-  return (
-    <Link href={href} className="search-card">
+  const thumb = r2Url(item.thumbnail);
+
+  const cardVisual = (
+    <>
       <div className={`search-card-thumb ${item.bgClass ?? "p-bg-1"}`} style={{ position: "relative" }}>
         <Image
-          src={r2Url(item.thumbnail)}
+          src={thumb}
           alt={item.title}
           fill
           loading="lazy"
@@ -97,7 +96,34 @@ function ResultCard({ item, index, total }: { item: SearchResultItem; index: num
           </div>
         )}
       </div>
-    </Link>
+    </>
+  );
+
+  if (item.kind === "collection") {
+    return (
+      <Link href={`/collections/${item.slug}`} className="search-card">
+        {cardVisual}
+      </Link>
+    );
+  }
+
+  const lbData: LightboxImage = {
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    imageUrl: thumb,
+    descriptionHtml: item.description ? sanitizeAdminHtml(item.description) : null,
+    downloadHref: `/api/download/image/${item.id}`,
+    altText: item.altText ?? item.title,
+    deviceType: item.deviceType ?? null,
+    collectionSlug: item.collectionSlug ?? null,
+    collectionTitle: null,
+  };
+
+  return (
+    <LightboxCard data={lbData} className="search-card" ariaLabel={`View ${item.title} wallpaper`}>
+      {cardVisual}
+    </LightboxCard>
   );
 }
 
@@ -167,6 +193,7 @@ export default async function SearchPage({
 
   return (
     <main className="search-page">
+      <LightboxProvider>
 
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
@@ -246,6 +273,7 @@ export default async function SearchPage({
 
       </div>
 
+      </LightboxProvider>
     </main>
   );
 }

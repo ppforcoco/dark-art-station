@@ -1,54 +1,115 @@
 // middleware.ts
 //
-// /world, /mood, and the three /top-100-* pages were removed permanently
-// with no replacement page. Deleting the route folders alone would make
-// Next.js serve a plain 404 for them — but 404 tells Google "might come
-// back, keep checking", while 410 Gone tells it "this is intentionally and
-// permanently gone, drop it from the index now". Since these are gone for
-// good, 410 is the correct signal and gets them out of Search Console faster.
+// Thin-content SEO cleanup: every "one wallpaper per URL" route was removed
+// from the codebase. Deleting route folders alone would make Next.js serve a
+// plain 404 — but 404 tells Google "might come back, keep checking", while
+// 410 Gone tells it "intentionally and permanently gone, drop it from the
+// index NOW". 410 is the correct signal and clears Search Console fastest.
 //
-// This intercepts those exact paths (and everything under /world/*) before
-// Next.js's router even looks for a page, and returns a real 410 response.
+// 410 rules here (exact / prefix patterns, no DB needed):
+//   /collections/{collection}/{image}   → old per-image URLs
+//   /iphone/{image}, /android/{image}   → old per-image URLs
+//     (EXCEPT the four lock-screen / home-screen SEO landing pages — those
+//      are main pages and stay live)
+//   /pc/{image}                         → old per-image URLs
+//   /characters, /residents, /sets (+/*)→ old haunted-brand niche pages
+//   /all, /mood, /world/*, /top-100-*   → already removed earlier
+//
+// Root-level legacy image URLs (/{image-slug}) are handled by
+// app/[slug]/route.ts (410 for images, 301 for rootSlug collections).
 
 import { NextRequest, NextResponse } from "next/server";
 
 const GONE_EXACT = new Set([
   "/all",
   "/mood",
+  "/characters",
+  "/residents",
+  "/sets",
   "/top-100-amoled-wallpapers",
   "/top-100-horror-wallpapers",
   "/top-100-dark-fantasy-wallpapers",
 ]);
 
-const GONE_PREFIXES = ["/world/"];
+const GONE_PREFIXES = ["/world/", "/characters/", "/residents/", "/sets/"];
 
-function isGone(pathname: string): boolean {
-  if (GONE_EXACT.has(pathname)) return true;
-  return GONE_PREFIXES.some((p) => pathname.startsWith(p)) || pathname === "/world";
+// Device landing pages that must SURVIVE the /{device}/{slug} 410 sweep —
+// these are main category pages targeting the highest-volume queries.
+const DEVICE_LANDING_KEEP = new Set([
+  "lock-screen-wallpapers",
+  "home-screen-wallpapers",
+]);
+
+function goneResponse(pathname: string): NextResponse {
+  return new NextResponse(
+    "<!DOCTYPE html><html><head><title>410 Gone</title></head>" +
+      "<body style=\"font-family:sans-serif;text-align:center;padding:80px 20px;background:#0d0616;color:#ede4ff;\">" +
+      "<h1 style=\"font-size:2rem;margin-bottom:8px;\">410 — This page is gone</h1>" +
+      "<p style=\"color:#af98cf;\">This section was removed and won&rsquo;t be coming back. " +
+      "<a href=\"/\" style=\"color:#ff2e9e;\">Head back to the homepage</a>.</p>" +
+      "</body></html>",
+    {
+      status: 410,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    }
+  );
 }
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  if (isGone(pathname)) {
-    return new NextResponse(
-      "<!DOCTYPE html><html><head><title>410 Gone</title></head>" +
-        "<body style=\"font-family:sans-serif;text-align:center;padding:80px 20px;background:#0d0616;color:#ede4ff;\">" +
-        "<h1 style=\"font-size:2rem;margin-bottom:8px;\">410 — This page is gone</h1>" +
-        "<p style=\"color:#af98cf;\">This section was removed and won&rsquo;t be coming back. " +
-        "<a href=\"/\" style=\"color:#ff2e9e;\">Head back to the homepage</a>.</p>" +
-        "</body></html>",
-      {
-        status: 410,
-        headers: { "Content-Type": "text/html; charset=utf-8" },
+  if (GONE_EXACT.has(pathname)) return goneResponse(pathname);
+
+  const isGonePrefix =
+    GONE_PREFIXES.some((p) => pathname.startsWith(p)) || pathname === "/world";
+  if (isGonePrefix) return goneResponse(pathname);
+
+  // /collections/{collection}/{image} → 410 (depth 3+)
+  if (pathname === "/collections" || pathname.startsWith("/collections/")) {
+    const depth = pathname.split("/").filter(Boolean).length;
+    if (depth >= 3) return goneResponse(pathname);
+    return NextResponse.next();
+  }
+
+  // /iphone|android|pc/{slug} → 410, except the lock/home-screen landers
+  const deviceMatch = /^\/(iphone|android|pc)(\/|$)/.exec(pathname);
+  if (deviceMatch) {
+    const device = deviceMatch[1];
+    const rest = pathname.slice(device.length + 2); // after "/{device}/"
+    if (rest.length > 0) {
+      const sub = rest.split("/")[0];
+      if (
+        (device === "iphone" || device === "android") &&
+        DEVICE_LANDING_KEEP.has(sub)
+      ) {
+        return NextResponse.next();
       }
-    );
+      return goneResponse(pathname);
+    }
+    return NextResponse.next();
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/all", "/mood", "/world", "/world/:path*",
-    "/top-100-amoled-wallpapers", "/top-100-horror-wallpapers", "/top-100-dark-fantasy-wallpapers"],
+  matcher: [
+    "/all",
+    "/mood",
+    "/world",
+    "/world/:path*",
+    "/top-100-amoled-wallpapers",
+    "/top-100-horror-wallpapers",
+    "/top-100-dark-fantasy-wallpapers",
+    "/characters",
+    "/characters/:path*",
+    "/residents",
+    "/residents/:path*",
+    "/sets",
+    "/sets/:path*",
+    "/collections/:path*",
+    "/iphone/:path*",
+    "/android/:path*",
+    "/pc/:path*",
+  ],
 };

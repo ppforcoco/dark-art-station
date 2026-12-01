@@ -42,7 +42,7 @@ function checkAndRecord(
 }
 
 function hashIp(ip: string): string {
-  const salt = process.env.IP_HASH_SALT ?? "haunted-default-salt";
+  const salt = process.env.IP_HASH_SALT ?? "mr4k-default-salt";
   return createHash("sha256").update(salt + ip).digest("hex");
 }
 

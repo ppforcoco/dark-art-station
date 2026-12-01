@@ -2,13 +2,17 @@
 // components/IphoneImageGrid.tsx
 //
 // Renders a grid of wallpaper cards for iPhone / Android pages.
+// Clicking a card opens the site-wide wallpaper LIGHTBOX (popup with the
+// full HTML description + 4K download) — per-image detail pages were
+// removed for SEO, so the popup is the detail view now.
+//
 // When isLockedGlobal=true, cards tagged "badge-premium" show a vault
 // placeholder with a LIVE countdown instead of the real image.
 // When isLockedGlobal=false, premium cards show normally with the badge + "GONE IN" countdown.
 
-import Link from "next/link";
 import Image from "next/image";
 import { CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { useLightbox, type LightboxImage } from "./WallpaperLightbox";
 
 // ─── Inline favorites helpers (no import to avoid circular deps) ──────────────
 const FAV_KEY = "hw-favorites";
@@ -105,6 +109,11 @@ interface ImageItem {
   viewCount?: number;
   tags: string[];
   isAdult?: boolean;
+  /** Server-sanitized HTML description for the lightbox popup. */
+  descHtml?: string | null;
+  altText?: string | null;
+  collectionSlug?: string | null;
+  collectionTitle?: string | null;
 }
 
 interface IphoneImageGridProps {
@@ -158,6 +167,7 @@ export default function IphoneImageGrid({
   batchSize = 6,
 }: IphoneImageGridProps) {
   const defaultGridClass = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3";
+  const { open } = useLightbox();
 
   // Default to false (desktop) — SSR has no screen size, so we assume desktop.
   // The useEffect immediately corrects to true on actual mobile devices after hydration.
@@ -190,6 +200,31 @@ export default function IphoneImageGrid({
   const visibleImages = images.slice(0, renderCount);
   const hasMore = isMobile && renderCount < images.length;
 
+  // Build the lightbox payload for a card, carrying the whole visible list
+  // so the popup gets prev/next navigation across the grid.
+  const openLightbox = useCallback(
+    (img: ImageItem) => {
+      const toLb = (i: ImageItem): LightboxImage => ({
+        id: i.id,
+        slug: i.slug,
+        title: i.title,
+        imageUrl: i.src,
+        descriptionHtml: i.descHtml ?? null,
+        downloadHref: `/api/download/image/${i.id}`,
+        altText: i.altText ?? i.title,
+        deviceType: hrefPrefix === "/pc"
+          ? "PC"
+          : hrefPrefix === "/android"
+            ? "ANDROID"
+            : "IPHONE",
+        collectionSlug: i.collectionSlug ?? null,
+        collectionTitle: i.collectionTitle ?? null,
+      });
+      open(toLb(img), visibleImages.map(toLb));
+    },
+    [open, visibleImages, hrefPrefix]
+  );
+
   return (
     <div className={gridClassName ?? defaultGridClass} style={gridStyle}>
       {visibleImages.map((img, idx) => {
@@ -208,13 +243,19 @@ export default function IphoneImageGrid({
           cursor: "pointer",
         };
 
-        const CardTag: any = Link;
-        const cardExtraProps = { href: `${hrefPrefix}/${img.slug}`, prefetch: false };
-
         return (
-            <CardTag
+            <div
               key={img.id}
-              {...cardExtraProps}
+              onClick={() => openLightbox(img)}
+              role="button"
+              tabIndex={0}
+              aria-label={`View ${img.title} wallpaper`}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openLightbox(img);
+                }
+              }}
               style={cardStyle}
             >
               {/* Dynamic Island notch — first 12 cards only */}
@@ -278,7 +319,7 @@ export default function IphoneImageGrid({
                   slug={img.slug}
                   title={img.title}
                   thumb={img.src}
-                  href={`${hrefPrefix}/${img.slug}`}
+                  href={hrefPrefix}
                   device={hrefPrefix.replace("/", "")}
                 />
               )}
@@ -298,7 +339,7 @@ export default function IphoneImageGrid({
                 </span>
               )}
 
-            </CardTag>
+            </div>
         );
       })}
 

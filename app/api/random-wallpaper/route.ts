@@ -63,14 +63,16 @@ export async function GET() {
       );
     }
 
+    // Per-image pages no longer exist — send the visitor to the image's
+    // category page (all wallpapers live there now) or the device hub.
     let href = "/collections";
-    if (image.deviceType === "IPHONE")       href = `/iphone/${image.slug}`;
-    else if (image.deviceType === "ANDROID") href = `/android/${image.slug}`;
-    else if (image.deviceType === "PC")      href = `/pc/${image.slug}`;
-    else if (image.collection?.slug)         href = `/collections/${image.collection.slug}/${image.slug}`;
+    if (image.collection?.slug)              href = `/collections/${image.collection.slug}`;
+    else if (image.deviceType === "IPHONE")  href = "/iphone";
+    else if (image.deviceType === "ANDROID") href = "/android";
+    else if (image.deviceType === "PC")      href = "/pc";
 
     return NextResponse.json(
-      { ...image, href },
+      { id: image.id, slug: image.slug, title: image.title, href },
       { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
     );
   } catch (err) {

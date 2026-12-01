@@ -96,6 +96,8 @@ export type SearchResultItem = {
   // standalone-specific
   deviceType?:    string | null;
   tags?:          string[];
+  description?:   string | null;
+  altText?:       string | null;
   // needed to build correct href: /shop/[collectionSlug]/[imageSlug]
   collectionSlug?: string | null;
 };
@@ -150,6 +152,8 @@ export async function searchWallpapers(
         r2Key:      true,
         deviceType: true,
         tags:       true,
+        description: true,
+        altText:     true,
         collection: { select: { slug: true } },
       },
       orderBy: { createdAt: "desc" },
@@ -167,6 +171,8 @@ export async function searchWallpapers(
     kind:           "standalone",
     deviceType:     img.deviceType,
     tags:           img.tags,
+    description:    img.description,
+    altText:        img.altText,
     collectionSlug: img.collection?.slug ?? null,
   }));
 

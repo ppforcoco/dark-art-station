@@ -21,13 +21,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "MR4K Walls | Dark Fantasy Wallpapers",
+  title: "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
   description:
-    "Dark fantasy wallpapers for iPhone, Android and PC. Download high-resolution AI art — horror, gothic, street style, dark humor and more.",
+    "Free dark wallpapers in 4K for iPhone, Android & PC. Black AMOLED lock screen backgrounds, gangster skull, ghost, skeleton & Brawl Stars wallpapers — download instantly, no watermarks.",
   keywords: [
-    "dark wallpapers", "horror wallpapers", "gothic wallpapers",
-    "iPhone wallpapers", "Android wallpapers", "HD wallpapers",
-    "AI art", "dark fantasy", "wallpapers", "AMOLED wallpapers",
+    "dark wallpaper 4k", "iphone lock screen dark wallpaper 4k",
+    "black android lock screen wallpaper", "dark wallpapers 4k for android",
+    "dark fantasy wallpaper for pc", "brawl stars wallpaper",
+    "gangster skull wallpaper 4k", "ghost wallpaper 4k",
+    "iphone skeleton wallpaper", "amoled pure black wallpaper 4k",
+    "cursed wallpaper", "dont touch my phone wallpaper scary",
+    "gothic wallpaper iphone", "matching wallpapers",
+    "cool wallpapers 4k", "hd wallpapers",
   ],
   metadataBase: new URL(SITE_URL),
   robots: {
@@ -38,15 +43,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:       "MR4K Walls | Dark Fantasy Wallpapers",
-    description: "Dark fantasy wallpapers for iPhone, Android and PC. Download high-resolution AI art collections.",
+    title:       "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
+    description: "Free dark 4K wallpapers — black AMOLED lock screens, ghost, skull & Brawl Stars art for iPhone, Android & PC.",
     url: SITE_URL, siteName: SITE_NAME, type: "website", locale: "en_US",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Dark Fantasy & Horror Art", type: "image/webp" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Dark 4K Wallpapers", type: "image/webp" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MR4K Walls | Dark Fantasy Wallpapers",
-    description: "Dark fantasy wallpapers for iPhone, Android and PC. Download high-resolution AI art collections.",
+    title: "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
+    description: "Free dark 4K wallpapers — black AMOLED lock screens, ghost, skull & Brawl Stars art.",
     images: [OG_IMAGE], creator: "@mr4kwalls",
   },
   icons: {

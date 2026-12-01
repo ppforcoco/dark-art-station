@@ -42,11 +42,12 @@ export default async function NotFound() {
   }
 
   function getHref(img: typeof suggestions[0]) {
-    if (img.deviceType === "IPHONE")  return `/iphone/${img.slug}`;
-    if (img.deviceType === "ANDROID") return `/android/${img.slug}`;
-    if (img.deviceType === "PC")      return `/pc/${img.slug}`;
-    if (img.collection?.slug)         return `/collections/${img.collection.slug}/${img.slug}`;
-    return "/";
+    // Per-image pages are gone — suggestions link to their category/hub page.
+    if (img.collection?.slug)         return `/collections/${img.collection.slug}`;
+    if (img.deviceType === "IPHONE")  return "/iphone";
+    if (img.deviceType === "ANDROID") return "/android";
+    if (img.deviceType === "PC")      return "/pc";
+    return "/collections";
   }
 
   return (

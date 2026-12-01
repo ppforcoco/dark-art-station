@@ -1,12 +1,19 @@
-// app/shop/[slug]/page.tsx
+// app/collections/[slug]/page.tsx
+//
+// A collection IS a category page: every wallpaper in it lives on this ONE
+// page. Clicking a wallpaper opens the lightbox popup (image + full admin
+// HTML description + 4K download) — individual per-image pages were removed
+// for SEO, and legacy root-level collection URLs 301 here from app/[slug].
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getPublicUrl } from "@/lib/r2";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import AdminHtmlBlock from "@/components/AdminHtmlBlock";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { sanitizeAdminHtml } from "@/lib/sanitize-html";
+import LightboxCard from "@/components/LightboxCard";
+import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
 
 export const revalidate = 3600;
 
@@ -95,6 +102,7 @@ export default async function CollectionPage({ params }: PageProps) {
         select: {
           id: true, slug: true, title: true, altText: true,
           r2Key: true, tags: true, sortOrder: true, updatedAt: true, deviceType: true,
+          description: true,
         },
       },
       _count: { select: { downloads: true } },
@@ -104,10 +112,9 @@ export default async function CollectionPage({ params }: PageProps) {
   if (!collection) notFound();
   if (!collection.isPublished) notFound();
 
-  // Root-level collections (e.g. character wallpaper pages) live at
-  // mr4kwalls.com/{slug} — send anyone hitting the old nested
-  // /collections/{slug} URL straight there so there's one canonical URL.
-  if (collection.rootSlug) permanentRedirect(`/${slug}`);
+  // Canonical URL is /collections/{slug}. Root-level copies of this URL
+  // (mr4kwalls.com/{slug}, the old rootSlug form) are 301-redirected here
+  // by app/[slug]/route.ts so rankings consolidate onto this page.
 
   const districtTag = DISTRICT_TAG_MAP[slug];
   const districtImages = districtTag
@@ -117,6 +124,7 @@ export default async function CollectionPage({ params }: PageProps) {
         select: {
           id: true, slug: true, title: true, altText: true,
           r2Key: true, tags: true, sortOrder: true, updatedAt: true, deviceType: true,
+          description: true,
         },
       })
     : [];
@@ -142,6 +150,22 @@ export default async function CollectionPage({ params }: PageProps) {
 
   const r2Base = process.env.NEXT_PUBLIC_R2_PUBLIC_URL ?? "";
 
+  // Lightbox payloads for the whole grid — sanitized server-side so the
+  // popup can render the full admin HTML description safely.
+  const lbList: LightboxImage[] = mergedImages.map((img) => ({
+    id: img.id,
+    slug: img.slug,
+    title: img.title,
+    imageUrl: getPublicUrl(img.r2Key),
+    descriptionHtml: img.description ? sanitizeAdminHtml(img.description) : null,
+    downloadHref: `/api/download/image/${img.id}`,
+    altText: img.altText ?? img.title,
+    deviceType: (img as any).deviceType ?? null,
+    collectionTitle: collection.title,
+    collectionSlug: collection.slug,
+  }));
+  const lbById = new Map(lbList.map((lb) => [lb.id, lb]));
+
   const fallbackDesc =
     `${collection.title} is a curated collection of dark art wallpapers from MR4K Walls. ` +
     `Each piece is available as an instant download — no watermarks. ` +
@@ -152,6 +176,7 @@ export default async function CollectionPage({ params }: PageProps) {
       className="min-h-screen"
       style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}
     >
+      <LightboxProvider>
       <style>{`
         .coll-layout {
           max-width: 1280px;
@@ -445,20 +470,23 @@ export default async function CollectionPage({ params }: PageProps) {
           <div className="coll-mockup-grid">
             {mergedImages.map((img, idx) => {
               const locked = false;
-              const href = !collectionImageIds.has(img.id) && (img as any).deviceType
-                ? `/${(img as any).deviceType.toLowerCase()}/${img.slug}`
-                : `/collections/${slug}/${img.slug}`;
-              const imgUrl = getPublicUrl(img.r2Key);
+              const lb = lbById.get(img.id);
 
               return (
-                <Link key={img.id} href={href} className="coll-mockup-link"
-                  style={{ pointerEvents: locked ? "none" : "auto" }}>
+                <LightboxCard
+                  key={img.id}
+                  data={lb!}
+                  list={lbList}
+                  className="coll-mockup-link"
+                  style={{ pointerEvents: locked ? "none" : "auto" }}
+                  ariaLabel={`View ${img.title} wallpaper`}
+                >
                   {/* Self-contained phone frame — no DeviceMockup dependency */}
                   <div className="coll-phone">
                     <div className="coll-phone-notch" aria-hidden="true" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={imgUrl}
+                      src={lb!.imageUrl}
                       alt={img.altText ?? img.title}
                       className="coll-phone-img"
                       loading={idx < 6 ? "eager" : "lazy"}
@@ -478,7 +506,7 @@ export default async function CollectionPage({ params }: PageProps) {
                     )}
                   </div>
                   <p className="coll-phone-label">{img.title}</p>
-                </Link>
+                </LightboxCard>
               );
             })}
           </div>
@@ -539,6 +567,7 @@ export default async function CollectionPage({ params }: PageProps) {
           </div>
         </section>
       )}
+      </LightboxProvider>
     </main>
   );
 }

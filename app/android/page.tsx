@@ -5,11 +5,13 @@ import Link from "next/link";
 import { db, getPageContent } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { getPublicUrl } from "@/lib/r2";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import IphoneImageGrid from "@/components/IphoneImageGrid";
 import ScreenStyleFilters from "@/components/ScreenStyleFilters";
 import AdminHtmlBlock from "@/components/AdminHtmlBlock";
+import LightboxProvider from "@/components/WallpaperLightbox";
 
 export const revalidate = 3600;
 
@@ -27,12 +29,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Wallpapers for Android & iPhone${pageLabel} | MR4K WALLS`
-    : `Dark Android Wallpapers download (iPhone & Android)${pageLabel} | MR4K WALLS`;
+    ? `Dark #${tag} Android Wallpapers 4K — Free HD Downloads${pageLabel} | MR4K WALLS`
+    : `Black Android Wallpapers 4K — Dark AMOLED Lock Screen Backgrounds | MR4K WALLS`;
 
   const description = tag
-    ? `Browse AMOLED-optimised dark wallpapers for Android tagged #${tag}. Download instantly.`
-    : "AMOLED-optimised dark wallpapers for Android. Deep blacks, zero battery waste on OLED screens. Samsung, Pixel, OnePlus ready.";
+    ? `Free 4K dark wallpapers for Android tagged #${tag}. Black AMOLED lock screen & home screen backgrounds for Samsung, Pixel & OnePlus — download instantly.`
+    : "Free black Android wallpapers in 4K — AMOLED lock screen backgrounds with deep blacks and zero battery drain. Dark, gangster, ghost & anime art for Samsung, Pixel, OnePlus.";
 
   const canonical = tag ? `${siteUrl}/android?tag=${tag}` : `${siteUrl}/android`;
 
@@ -54,7 +56,13 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return {
     title,
     description,
-    keywords: ["android wallpaper", "dark wallpaper android", "hd android wallpaper", tag ?? "dark", "dark fantasy"].filter(Boolean),
+    keywords: [
+      "black android lock screen wallpaper", "dark wallpapers 4k for android",
+      "android wallpaper 4k", "amoled pure black wallpaper 4k",
+      "dark android wallpaper hd", "black wallpaper 4k android",
+      "android home screen wallpaper dark", "ultra hd android dark wallpaper",
+      tag ?? "dark wallpapers",
+    ].filter(Boolean),
     openGraph: {
       title, description, url: canonical, siteName: "MR4K WALLS", type: "website",
       images: [{ url: ogImage, width: 1080, height: 1920, alt: "Dark Android Wallpapers" }],
@@ -72,6 +80,35 @@ interface ImageItem {
   viewCount: number;
   tags: string[];
   isAdult: boolean;
+  descHtml: string | null;
+  altText: string | null;
+  collectionSlug: string | null;
+  collectionTitle: string | null;
+}
+
+interface RawImageRow {
+  id: string;
+  slug: string;
+  title: string;
+  r2Key: string;
+  viewCount: number;
+  tags: string[];
+  isAdult: boolean;
+  description: string | null;
+  altText: string | null;
+  updatedAt: Date;
+}
+
+function toItem(img: RawImageRow): ImageItem {
+  return {
+    id: img.id, slug: img.slug, title: img.title,
+    src: getPublicUrl(img.r2Key),
+    viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
+    descHtml: img.description ? sanitizeAdminHtml(img.description) : null,
+    altText: img.altText ?? null,
+    collectionSlug: null,
+    collectionTitle: null,
+  };
 }
 
 export default async function AndroidPage({ searchParams }: PageProps) {
@@ -106,14 +143,14 @@ export default async function AndroidPage({ searchParams }: PageProps) {
         ? db.image.findMany({
             where: { collectionId: null, deviceType: "ANDROID", isAdult: false, sortOrder: { lt: 0 } },
             orderBy: { sortOrder: "asc" },
-            select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true },
+            select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true, description: true, altText: true },
             take: 3,
           })
-        : Promise.resolve([] as Array<{ id: string; slug: string; title: string; r2Key: string; viewCount: number; tags: string[]; isAdult: boolean; updatedAt: Date }>),
+        : Promise.resolve([] as RawImageRow[]),
       db.image.findMany({
         where,
         orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true },
+        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true, description: true, altText: true },
         take: PAGE_SIZE,
         skip,
       }),
@@ -121,17 +158,9 @@ export default async function AndroidPage({ searchParams }: PageProps) {
       getPageContent("android"),
     ]);
 
-    pinnedImages = pinnedRaw.map((img) => ({
-      id: img.id, slug: img.slug, title: img.title,
-      src: getPublicUrl(img.r2Key),
-      viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
-    }));
+    pinnedImages = pinnedRaw.map(toItem);
 
-    images = imagesRaw.map((img) => ({
-      id: img.id, slug: img.slug, title: img.title,
-      src: getPublicUrl(img.r2Key),
-      viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
-    }));
+    images = imagesRaw.map(toItem);
 
     total = totalCount;
     pageContent = content;
@@ -152,7 +181,6 @@ export default async function AndroidPage({ searchParams }: PageProps) {
     itemListElement: images.map((img, i) => ({
       "@type": "ListItem",
       position: skip + i + 1,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/android/${img.slug}`,
       name: img.title,
       image: img.src,
     })),
@@ -160,6 +188,7 @@ export default async function AndroidPage({ searchParams }: PageProps) {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}>
+      <LightboxProvider>
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
         { label: "Android Wallpapers" },
@@ -337,6 +366,7 @@ export default async function AndroidPage({ searchParams }: PageProps) {
       `}</style>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      </LightboxProvider>
     </main>
   );
 }

@@ -35,6 +35,12 @@ export default function FavoritesPage() {
     setShowClearDialog(false);
   }
 
+  // Per-image pages are gone (410) — saved wallpapers link to their hub page.
+  const hubHref = (item: FavoriteItem) =>
+    item.device === "pc" ? "/pc" :
+    item.device === "android" ? "/android" :
+    item.device === "iphone" ? "/iphone" : "/collections";
+
   const portrait  = items.filter(i => i.device !== "pc");
   const landscape = items.filter(i => i.device === "pc");
 
@@ -90,7 +96,7 @@ export default function FavoritesPage() {
               <div className="fav-grid fav-grid--portrait">
                 {portrait.map(item => (
                   <div key={item.slug} className="fav-card">
-                    <Link href={item.href} className="fav-card-img-wrap">
+                    <Link href={hubHref(item)} className="fav-card-img-wrap">
                       <Image
                         src={item.thumb}
                         alt={item.title}
@@ -105,7 +111,7 @@ export default function FavoritesPage() {
                     <div className="fav-card-info">
                       <span className="fav-card-title">{item.title}</span>
                       <div className="fav-card-row">
-                        <Link href={item.href} className="fav-card-cta">↓ Download</Link>
+                        <Link href={hubHref(item)} className="fav-card-cta">↓ Download</Link>
                         <button
                           className="fav-remove-btn"
                           onClick={() => handleRemove(item)}
@@ -128,7 +134,7 @@ export default function FavoritesPage() {
               <div className="fav-grid fav-grid--landscape">
                 {landscape.map(item => (
                   <div key={item.slug} className="fav-card">
-                    <Link href={item.href} className="fav-card-img-wrap">
+                    <Link href={hubHref(item)} className="fav-card-img-wrap">
                       <Image
                         src={item.thumb}
                         alt={item.title}
@@ -143,7 +149,7 @@ export default function FavoritesPage() {
                     <div className="fav-card-info">
                       <span className="fav-card-title">{item.title}</span>
                       <div className="fav-card-row">
-                        <Link href={item.href} className="fav-card-cta">↓ Download</Link>
+                        <Link href={hubHref(item)} className="fav-card-cta">↓ Download</Link>
                         <button
                           className="fav-remove-btn"
                           onClick={() => handleRemove(item)}

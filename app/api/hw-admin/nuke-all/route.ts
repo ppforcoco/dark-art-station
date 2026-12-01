@@ -7,7 +7,7 @@ import { ListObjectsV2Command, DeleteObjectsCommand } from "@aws-sdk/client-s3";
 import { r2, BUCKET } from "@/lib/r2";
 import { db } from "@/lib/db";
 
-const ADMIN_PW    = process.env.ADMIN_PASSWORD      ?? "haunted-admin-2025";
+const ADMIN_PW    = process.env.ADMIN_PASSWORD      ?? "";
 const NUKE_PHRASE = process.env.NUKE_CONFIRM_PHRASE ?? "DELETE EVERYTHING";
 
 function checkAuth(req: NextRequest) {

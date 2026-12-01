@@ -5,11 +5,13 @@ import Link from "next/link";
 import { db, getPageContent } from "@/lib/db";
 import { Prisma } from "@prisma/client";
 import { getPublicUrl } from "@/lib/r2";
+import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdminHtmlBlock from "@/components/AdminHtmlBlock";
 import IphoneImageGrid from "@/components/IphoneImageGrid";
 import ScreenStyleFilters from "@/components/ScreenStyleFilters";
+import LightboxProvider from "@/components/WallpaperLightbox";
 
 export const revalidate = 3600;
 
@@ -27,12 +29,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Trending Dark #${tag} Wallpapers for iPhone${pageLabel} | MR4K WALLS`
-    : `Dark iPhone Wallpapers HD${pageLabel} | MR4K WALLS`;
+    ? `Dark #${tag} iPhone Wallpapers 4K — Free HD Downloads${pageLabel} | MR4K WALLS`
+    : `Dark iPhone Wallpapers 4K HD — Free Lock Screen Backgrounds | MR4K WALLS`;
 
   const description = tag
-    ? `Browse HD dark fantasy iPhone wallpapers tagged #${tag}. Download instantly.`
-    : "HD dark fantasy wallpapers for iPhone. Portrait 9:16 optimised for the Super Retina XDR display. New drops daily.";
+    ? `Free 4K dark wallpapers for iPhone tagged #${tag}. HD lock screen & home screen backgrounds — tap to preview, download instantly.`
+    : "Free dark iPhone wallpapers in 4K HD. Black AMOLED lock screen backgrounds, ghost, skull & anime art — portrait 9:16, Super Retina XDR ready. Download instantly.";
 
   const canonical = tag ? `${siteUrl}/iphone?tag=${tag}` : `${siteUrl}/iphone`;
 
@@ -55,7 +57,13 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return {
     title,
     description,
-    keywords: ["iphone wallpaper", "dark wallpaper iphone", "HD iphone wallpaper", tag ?? "dark", "dark fantasy"].filter(Boolean),
+    keywords: [
+      "dark iphone wallpaper 4k", "iphone lock screen dark wallpaper 4k",
+      "black iphone wallpaper hd", "amoled wallpaper iphone",
+      "iphone home screen wallpaper dark", "cool iphone wallpapers 4k",
+      "iphone skeleton wallpaper", "iphone ghost wallpaper",
+      tag ?? "dark wallpapers",
+    ].filter(Boolean),
     openGraph: {
       title, description, url: canonical, siteName: "MR4K WALLS", type: "website",
       images: [{ url: ogImage, width: 1080, height: 1920, alt: "Dark iPhone Wallpapers" }],
@@ -73,6 +81,10 @@ interface ImageItem {
   viewCount: number;
   tags: string[];
   isAdult: boolean;
+  descHtml: string | null;
+  altText: string | null;
+  collectionSlug: string | null;
+  collectionTitle: string | null;
 }
 
 interface RawImageRow {
@@ -83,7 +95,21 @@ interface RawImageRow {
   viewCount: number;
   tags: string[];
   isAdult: boolean;
+  description: string | null;
+  altText: string | null;
   updatedAt: Date;
+}
+
+function toItem(img: RawImageRow): ImageItem {
+  return {
+    id: img.id, slug: img.slug, title: img.title,
+    src: getPublicUrl(img.r2Key),
+    viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
+    descHtml: img.description ? sanitizeAdminHtml(img.description) : null,
+    altText: img.altText ?? null,
+    collectionSlug: null,
+    collectionTitle: null,
+  };
 }
 
 export default async function IphonePage({ searchParams }: PageProps) {
@@ -119,14 +145,14 @@ export default async function IphonePage({ searchParams }: PageProps) {
         ? db.image.findMany({
             where: { collectionId: null, deviceType: "IPHONE", sortOrder: { lt: 0 } },
             orderBy: { sortOrder: "asc" },
-            select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true },
+            select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true, description: true, altText: true },
             take: 3,
           })
         : Promise.resolve([] as RawImageRow[]),
       db.image.findMany({
         where,
         orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true },
+        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true, description: true, altText: true },
         take: PAGE_SIZE,
         skip,
       }),
@@ -134,17 +160,9 @@ export default async function IphonePage({ searchParams }: PageProps) {
       getPageContent("iphone"),
     ]);
 
-    pinnedImages = pinnedRaw.map((img) => ({
-      id: img.id, slug: img.slug, title: img.title,
-      src: getPublicUrl(img.r2Key),
-      viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
-    }));
+    pinnedImages = pinnedRaw.map(toItem);
 
-    images = imagesRaw.map((img) => ({
-      id: img.id, slug: img.slug, title: img.title,
-      src: getPublicUrl(img.r2Key),
-      viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
-    }));
+    images = imagesRaw.map(toItem);
 
     total = totalCount;
     pageContent = content;
@@ -159,13 +177,12 @@ export default async function IphonePage({ searchParams }: PageProps) {
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: tag ? `Dark #${tag} iPhone Wallpapers | MR4K Walls` : "Dark iPhone Wallpapers HD | MR4K Walls",
+    name: tag ? `Dark #${tag} iPhone Wallpapers | MR4K Walls` : "Dark iPhone Wallpapers 4K HD | MR4K Walls",
     url: tag ? `${process.env.NEXT_PUBLIC_SITE_URL}/iphone?tag=${tag}` : `${process.env.NEXT_PUBLIC_SITE_URL}/iphone`,
     numberOfItems: total,
     itemListElement: images.map((img, i) => ({
       "@type": "ListItem",
       position: skip + i + 1,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/iphone/${img.slug}`,
       name: img.title,
       image: img.src,
     })),
@@ -173,6 +190,7 @@ export default async function IphonePage({ searchParams }: PageProps) {
 
   return (
     <main className="min-h-screen" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}>
+      <LightboxProvider>
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
         { label: "iPhone Wallpapers" },
@@ -354,6 +372,7 @@ export default async function IphonePage({ searchParams }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
+      </LightboxProvider>
     </main>
   );
 }

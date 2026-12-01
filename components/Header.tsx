@@ -239,10 +239,11 @@ export default function Header() {
               <div className="hw-live-results">
                 {liveLoading && <div className="hw-live-loading">Searching…</div>}
                 {liveResults.map(img => {
+                  // Per-image pages are gone — drop onto the category page.
                   const href = img.collectionSlug
-                    ? `/collections/${img.collectionSlug}/${img.slug}`
+                    ? `/collections/${img.collectionSlug}`
                     : img.deviceType
-                      ? `/${img.deviceType.toLowerCase()}/${img.slug}`
+                      ? `/${img.deviceType.toLowerCase()}`
                       : `/search?q=${encodeURIComponent(query)}`;
                   return (
                     <Link key={img.id} href={href} prefetch={false} className="hw-live-item" onClick={closeSearch}>

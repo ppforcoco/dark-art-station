@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 
 function checkAuth(req: NextRequest) {
   const pw = req.headers.get("x-admin-password");
-  return pw === (process.env.ADMIN_PASSWORD ?? "haunted-admin-2025");
+  return pw === (process.env.ADMIN_PASSWORD ?? "");
 }
 
 export async function POST(req: NextRequest) {

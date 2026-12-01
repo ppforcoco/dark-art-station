@@ -8,8 +8,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import "./homepage.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
-const CDN      = "https://assets.hauntedwallpapers.com";
-const OG_IMAGE = `${CDN}/haunted-wallpapers-hero-image.avif`;
+const OG_IMAGE = "https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/og-image.webp";
 
 // ─── Cached DB queries — all revalidate every 5 minutes ──────────────────────
 
@@ -28,9 +27,9 @@ const getCachedPageContent = unstable_cache(
 export async function generateMetadata(): Promise<Metadata> {
   const pageContent = await getCachedPageContent();
   const desc = pageContent?.metaDesc ??
-    "Dark fantasy wallpapers for iPhone and Android. Gothic, horror, cosmic art.";
+    "Free dark 4K wallpapers for iPhone, Android & PC. Black AMOLED lock screen backgrounds, ghost, gangster skull & Brawl Stars wallpapers — download instantly.";
   const title = pageContent?.title ??
-    "MR4K Walls | Dark Fantasy & Horror Wallpapers";
+    "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC";
   return {
     title,
     description: desc,
@@ -38,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title, description: desc, url: SITE_URL,
       siteName: "MR4K Walls", type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Dark 4K Wallpapers" }],
     },
     twitter: { card: "summary_large_image", title, description: desc, images: [OG_IMAGE] },
     alternates: { canonical: SITE_URL },
@@ -46,6 +45,22 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const revalidate = 3600;
+
+// ─── SEO hub links — internal linking to the main category pages ─────────────
+const SEO_HUBS = [
+  { href: "/iphone",                            label: "iPhone Wallpapers 4K" },
+  { href: "/android",                           label: "Android Wallpapers 4K" },
+  { href: "/pc",                                label: "PC Wallpapers 4K" },
+  { href: "/iphone/lock-screen-wallpapers",     label: "iPhone Lock Screen" },
+  { href: "/android/lock-screen-wallpapers",    label: "Android Lock Screen" },
+  { href: "/iphone/home-screen-wallpapers",     label: "iPhone Home Screen" },
+  { href: "/android/home-screen-wallpapers",    label: "Android Home Screen" },
+  { href: "/collections",                       label: "All Collections" },
+  { href: "/matching-wallpapers",               label: "Matching Wallpapers" },
+  { href: "/avatars/matching-pfp",              label: "Matching PFPs" },
+  { href: "/cool-wallpapers",                   label: "Cool Wallpapers" },
+  { href: "/blog",                              label: "Wallpaper Guides" },
+];
 
 export default async function Home() {
   let totalImages = 0;
@@ -85,7 +100,10 @@ export default async function Home() {
                 <br />
                 <span className="hp-hero-accent">some drip.</span>
               </h1>
-              <p className="hp-hero-sub">Premium 4K wallpapers for every screen.</p>
+              <p className="hp-hero-sub">
+                Free dark 4K wallpapers for iPhone, Android &amp; PC — lock screens,
+                home screens &amp; desktops.
+              </p>
               <p className="hp-hero-stat-line">
                 {fmt(totalImages)} wallpapers &middot; 4K quality &middot; zero cap
               </p>
@@ -98,6 +116,36 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* ══ SEO INTRO + HUB LINKS ════════════════════════════════════════ */}
+        <section className="hp-seo">
+          <h2 className="hp-seo-heading">
+            Dark <span className="hp-seo-accent">4K wallpapers</span> for every screen
+          </h2>
+          <p className="hp-seo-copy">
+            MR4K Walls is a free wallpaper site built for people who want their
+            screens to look dangerous. Every wallpaper is crafted in 4K —
+            black AMOLED lock screen backgrounds that save battery on Samsung,
+            Pixel and OnePlus, dark iPhone lock screen wallpapers tuned for the
+            Super Retina XDR display, and dark fantasy desktop wallpapers in
+            native 16:9 for 1080p to 4K monitors.
+          </p>
+          <p className="hp-seo-copy">
+            Browse gangster skull wallpapers, ghost and skeleton wallpapers,
+            cursed and gothic art, anime wallpapers, Brawl Stars wallpapers and
+            scary don&apos;t-touch-my-phone backgrounds. Tap any wallpaper to
+            preview it in full and download it instantly — no watermark, no
+            signup, no cap. Matching wallpapers and matching PFPs included for
+            you and your person.
+          </p>
+          <nav className="hp-seo-links" aria-label="Wallpaper categories">
+            {SEO_HUBS.map((hub) => (
+              <Link key={hub.href} prefetch={false} href={hub.href} className="hp-seo-chip">
+                {hub.label}
+              </Link>
+            ))}
+          </nav>
+        </section>
+
         {/* ══ NEWSLETTER ══════════════════════════════════════════════════ */}
         <section className="hp-newsletter">
           <h2>Get the drip (by email)</h2>
@@ -106,6 +154,56 @@ export default async function Home() {
         </section>
 
       </div>
+
+      <style>{`
+        .hp-seo {
+          max-width: 860px;
+          margin: 0 auto;
+          padding: 40px 24px 10px;
+          text-align: center;
+        }
+        .hp-seo-heading {
+          font-family: var(--font-cinzel, serif);
+          font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+          font-weight: 700;
+          color: #f3e8ff;
+          margin: 0 0 18px;
+          letter-spacing: 0.04em;
+        }
+        .hp-seo-accent { color: #ff2e9e; font-style: italic; }
+        .hp-seo-copy {
+          font-family: monospace;
+          font-size: 0.82rem;
+          line-height: 1.95;
+          color: #af98cf;
+          margin: 0 0 14px;
+        }
+        .hp-seo-links {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 22px;
+        }
+        .hp-seo-chip {
+          font-family: var(--font-space, monospace);
+          font-size: 0.58rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: rgba(237,228,255,0.7);
+          border: 1px solid rgba(255,255,255,0.12);
+          background: rgba(255,255,255,0.03);
+          padding: 9px 16px;
+          border-radius: 3px;
+          transition: all 0.2s ease;
+        }
+        .hp-seo-chip:hover {
+          border-color: rgba(255,46,158,0.6);
+          color: #fff;
+          background: rgba(255,46,158,0.08);
+        }
+      `}</style>
     </>
   );
 }

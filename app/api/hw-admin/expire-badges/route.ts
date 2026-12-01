@@ -10,7 +10,7 @@ const EXPIRING_BADGES = ["badge-premium", "badge-trending", "badge-hot", "badge-
 
 export async function GET(req: NextRequest) {
   const secret = req.nextUrl.searchParams.get("secret");
-  const cronSecret = process.env.CRON_SECRET ?? process.env.ADMIN_PASSWORD ?? "haunted-admin-2025";
+  const cronSecret = process.env.CRON_SECRET ?? process.env.ADMIN_PASSWORD ?? "";
 
   // Allow admin password or dedicated cron secret
   const adminPw = req.headers.get("x-admin-password");

@@ -1,5 +1,5 @@
 /**
- * public/sw.js — Haunted Wallpapers Service Worker
+ * public/sw.js — MR4K Walls Service Worker
  *
  * CRITICAL RULES for GA4 engagement time to work:
  *
