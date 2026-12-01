@@ -8,7 +8,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getPublicUrl } from "@/lib/r2";
+import { fetchGalleryPage } from "@/lib/gallery-server";
+import OnePageGallery from "@/components/OnePageGallery";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import "../gallery.css";
 
 export const revalidate = 60;
 
@@ -138,6 +141,14 @@ export default async function AvatarsHubPage() {
     console.error("[avatars/hub] DB error:", err);
   }
 
+  // One-page PFP gallery (below the hub cards) — SSR first page + client chips.
+  let pfpGallery: Awaited<ReturnType<typeof fetchGalleryPage>> = { images: [], total: 0 };
+  try {
+    pfpGallery = await fetchGalleryPage({ avatarOnly: true, limit: 48 });
+  } catch (err) {
+    console.error("[avatars/hub] gallery fetch error:", err);
+  }
+
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -197,6 +208,25 @@ export default async function AvatarsHubPage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* ── The PFP gallery — every avatar on one page ── */}
+      <section className="hw-pfp-gallery">
+        <h2 className="hw-pfp-gallery__title">
+          Every PFP. <span className="hw-pfp-gallery__accent">One page.</span>
+        </h2>
+        <p className="hw-pfp-gallery__sub">
+          Cat pfps, anime pfps, cool, y2k, gaming and more — tap any avatar to
+          see it big, read its story and download it free.
+        </p>
+        <div className="hw-pfp-gallery__wrap">
+          <OnePageGallery
+            initialImages={pfpGallery.images}
+            initialTotal={pfpGallery.total}
+            variant="pfp"
+            avatarOnly
+          />
         </div>
       </section>
 
@@ -318,6 +348,29 @@ export default async function AvatarsHubPage() {
           transition: color 0.2s ease;
         }
         .hw-cat-card:hover .hw-cat-card__cta { color: #ff2e9e; }
+
+        /* ── PFP gallery ── */
+        .hw-pfp-gallery {
+          max-width: 1440px;
+          margin: 0 auto;
+          padding: 0 clamp(16px, 4vw, 60px) 80px;
+        }
+        .hw-pfp-gallery__title {
+          font-family: var(--font-display, serif);
+          font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+          font-weight: 700;
+          color: var(--text-primary, #fdf0ff);
+          margin: 0 0 10px;
+        }
+        .hw-pfp-gallery__accent { color: #ff2e9e; font-style: italic; }
+        .hw-pfp-gallery__sub {
+          color: rgba(253, 240, 255, 0.65);
+          font-size: 0.95rem;
+          line-height: 1.6;
+          margin: 0 0 8px;
+          max-width: 640px;
+        }
+        .hw-pfp-gallery__wrap { margin-top: 6px; }
       `}</style>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />

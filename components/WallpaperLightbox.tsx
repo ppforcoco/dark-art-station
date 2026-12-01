@@ -19,6 +19,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -59,13 +60,54 @@ export function useLightbox(): LightboxContextValue {
 
 export default function LightboxProvider({
   children,
+  fetchDescription,
 }: {
   children: React.ReactNode;
+  /** Optional lazy hydrator for grids that don't embed descriptions
+   *  (infinite-scroll galleries): fetches sanitized admin HTML on open. */
+  fetchDescription?: (slug: string) => Promise<string | null>;
 }) {
   const [current, setCurrent] = useState<LightboxImage | null>(null);
   const [list, setList] = useState<LightboxImage[] | null>(null);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false); // for CSS transition
+
+  const fetchRef = useRef(fetchDescription);
+  fetchRef.current = fetchDescription;
+  const descCache = useRef<Map<string, string | null>>(new Map());
+
+  // Lazy-hydrate the admin HTML description when a card was opened without
+  // one. Cached per slug; also patches the sibling list so prev/next keep
+  // descriptions as the user navigates.
+  useEffect(() => {
+    const img = current;
+    if (!img || img.descriptionHtml || !fetchRef.current) return;
+    if (descCache.current.has(img.slug)) {
+      const html = descCache.current.get(img.slug) ?? null;
+      setCurrent((prev) =>
+        prev && prev.slug === img.slug ? { ...prev, descriptionHtml: html } : prev
+      );
+      return;
+    }
+    let alive = true;
+    fetchRef.current(img.slug)
+      .then((html) => {
+        if (!alive) return;
+        descCache.current.set(img.slug, html);
+        setCurrent((prev) =>
+          prev && prev.slug === img.slug ? { ...prev, descriptionHtml: html } : prev
+        );
+        setList((prev) =>
+          prev
+            ? prev.map((x) => (x.slug === img.slug ? { ...x, descriptionHtml: html } : x))
+            : prev
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [current]);
 
   const open = useCallback((image: LightboxImage, imageList?: LightboxImage[]) => {
     if (imageList && imageList.length > 0) {

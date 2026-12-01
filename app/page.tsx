@@ -4,8 +4,11 @@ import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { db, getPageContent } from "@/lib/db";
+import { fetchGalleryPage } from "@/lib/gallery-server";
 import NewsletterForm from "@/components/NewsletterForm";
+import OnePageGallery from "@/components/OnePageGallery";
 import "./homepage.css";
+import "./gallery.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 const OG_IMAGE = "https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/og-image.webp";
@@ -64,11 +67,21 @@ const SEO_HUBS = [
 
 export default async function Home() {
   let totalImages = 0;
+  let gallery: { images: Awaited<ReturnType<typeof fetchGalleryPage>>["images"]; total: number } = {
+    images: [],
+    total: 0,
+  };
 
   try {
     totalImages = await getCachedTotalImages();
   } catch (err) {
     console.error("[home/page] DB error:", err);
+  }
+
+  try {
+    gallery = await fetchGalleryPage({ limit: 48 });
+  } catch (err) {
+    console.error("[home/page] gallery fetch error:", err);
   }
 
   function fmt(n: number) {
@@ -146,6 +159,21 @@ export default async function Home() {
           </nav>
         </section>
 
+        {/* ══ THE ONE-PAGE GALLERY — every wallpaper, filterable ══════════ */}
+        <section className="hp-gallery-section">
+          <h2 className="hp-seo-heading">
+            Every wallpaper. <span className="hp-seo-accent">One page.</span>
+          </h2>
+          <p className="hp-seo-copy">
+            Filter by vibe — lock screen, AMOLED black, horror, skulls, Brawl
+            Stars, anime or funny PFPs — then tap any wallpaper to open it big
+            with its story and download it free.
+          </p>
+          <div className="hp-gallery-wrap">
+            <OnePageGallery initialImages={gallery.images} initialTotal={gallery.total} />
+          </div>
+        </section>
+
         {/* ══ NEWSLETTER ══════════════════════════════════════════════════ */}
         <section className="hp-newsletter">
           <h2>Get the drip (by email)</h2>
@@ -156,6 +184,14 @@ export default async function Home() {
       </div>
 
       <style>{`
+        .hp-gallery-section {
+          padding: 30px 0 10px;
+        }
+        .hp-gallery-wrap {
+          max-width: 1440px;
+          margin: 0 auto;
+          padding: 0 clamp(14px, 3vw, 32px);
+        }
         .hp-seo {
           max-width: 860px;
           margin: 0 auto;
