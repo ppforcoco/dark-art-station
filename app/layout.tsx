@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./theme-ruby-haunted.css";
 import "./theme-cartoon-fog.css";
+import "./theme.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ClientComponents from "@/components/ClientComponents";
@@ -17,22 +18,19 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "dark",
-  themeColor: "#190c30",
+  themeColor: "#08080b",
 };
 
 export const metadata: Metadata = {
-  title: "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
+  title: "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
   description:
-    "Free dark wallpapers in 4K for iPhone, Android & PC. Black AMOLED lock screen backgrounds, gangster skull, ghost, skeleton & Brawl Stars wallpapers — download instantly, no watermarks.",
+    "MR4K Walls — free 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No watermark.",
   keywords: [
-    "dark wallpaper 4k", "iphone lock screen dark wallpaper 4k",
-    "black android lock screen wallpaper", "dark wallpapers 4k for android",
-    "dark fantasy wallpaper for pc", "brawl stars wallpaper",
-    "gangster skull wallpaper 4k", "ghost wallpaper 4k",
-    "iphone skeleton wallpaper", "amoled pure black wallpaper 4k",
-    "cursed wallpaper", "dont touch my phone wallpaper scary",
-    "gothic wallpaper iphone", "matching wallpapers",
-    "cool wallpapers 4k", "hd wallpapers",
+    "wallpapers 4k", "free wallpapers", "phone wallpapers", "desktop wallpapers",
+    "dark wallpaper 4k", "iphone lock screen wallpaper", "black android lock screen wallpaper",
+    "anime wallpaper 4k", "brawl stars wallpaper", "horror wallpaper 4k",
+    "amoled black wallpaper", "funny wallpapers", "aesthetic wallpaper 4k",
+    "gaming wallpaper 4k", "funny pfp", "discord pfp",
   ],
   metadataBase: new URL(SITE_URL),
   robots: {
@@ -43,15 +41,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:       "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
-    description: "Free dark 4K wallpapers — black AMOLED lock screens, ghost, skull & Brawl Stars art for iPhone, Android & PC.",
+    title:       "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
+    description: "Free 4K wallpapers of every type — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No watermark.",
     url: SITE_URL, siteName: SITE_NAME, type: "website", locale: "en_US",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Dark 4K Wallpapers", type: "image/webp" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Free 4K Wallpapers", type: "image/webp" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MR4K Walls | Dark 4K Wallpapers for iPhone, Android & PC",
-    description: "Free dark 4K wallpapers — black AMOLED lock screens, ghost, skull & Brawl Stars art.",
+    title: "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
+    description: "Free 4K wallpapers of every type — dark, anime, gaming, aesthetic, funny and PFPs.",
     images: [OG_IMAGE], creator: "@mr4kwalls",
   },
   icons: {
@@ -70,31 +68,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#190c30", color: "#fdf0ff" }}>
+    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#08080b", color: "#f2f2f5" }}>
       <head>
-        {/* ── Critical inline CSS ─────────────────────────────────────────── */}
-        <style dangerouslySetInnerHTML={{ __html: `
-          @keyframes hw-flicker {
-            0%,100%{opacity:1}
-            8%{opacity:.85}
-            15%{opacity:1}
-            42%{opacity:.9}
-            45%{opacity:1}
-            70%{opacity:.88}
-            72%{opacity:1}
-          }
-        ` }} />
-
-        {/* ── Theme init — must run before paint ───────────────────────────── */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('hw-theme');if(t){document.documentElement.setAttribute('data-theme',t);if(t==='fog'){document.documentElement.style.backgroundColor='#fff3e0';document.documentElement.style.color='#35205c';}else if(t==='ghost'){document.documentElement.style.backgroundColor='#1a0b2e';document.documentElement.style.color='#ede4ff';}else{document.documentElement.style.backgroundColor='#190c30';document.documentElement.style.color='#fdf0ff';}}else{document.documentElement.style.backgroundColor='#190c30';document.documentElement.style.color='#fdf0ff';}}catch(e){}})();` }} />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var h=new Date().getHours();if(h>=20||h<6)document.documentElement.setAttribute('data-night','true');}catch(e){}})();` }} />
+        {/* ── Theme init — single dark identity, before paint ──────────────── */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#08080b';document.documentElement.style.color='#f2f2f5';}catch(e){}})();` }} />
 
         {/* ── PWA ─────────────────────────────────────────────────────────── */}
-        {/* ?v=2 cache-busts the rebranded mustache icon — browsers cache
-            favicons very aggressively (sometimes ignoring cache headers
-            entirely), so a plain filename swap alone can silently keep
-            showing the old icon for returning visitors. Bump this query
-            param again next time the icon files change. */}
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
@@ -106,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="b0081adf43b5553f44ff0be1b38995754b86db3d" content="b0081adf43b5553f44ff0be1b38995754b86db3d" />
         <meta name="clckd" content="92b4a62639498edfec7c4465cd7f19df" />
         <meta name="monetag" content="53e26003203fc193ee1c865da18679cf" />
-        <meta name="theme-color" content="#190c30" />
+        <meta name="theme-color" content="#08080b" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="MR4K Walls" />
@@ -129,14 +108,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: SITE_NAME, url: SITE_URL,
                 logo: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
                 sameAs: [],
-                description: "Dark fantasy wallpapers for iPhone, Android and PC. Bold original AI art.",
+                description: "Free 4K wallpapers for phone and desktop — every type: dark, anime, gaming, aesthetic, funny and PFPs.",
                 contactPoint: { "@type": "ContactPoint", url: `${SITE_URL}/contact`, contactType: "Customer Support", availableLanguage: "en" },
               },
               {
                 "@context": "https://schema.org", "@type": "WebSite",
                 "@id": `${SITE_URL}/#website`,
                 url: SITE_URL, name: SITE_NAME,
-                description: "Dark fantasy wallpapers. Download HD wallpapers for iPhone, Android and PC.",
+                description: "Free 4K wallpapers for iPhone, Android and desktop.",
                 publisher: { "@id": `${SITE_URL}/#organization` },
                 potentialAction: {
                   "@type": "SearchAction",

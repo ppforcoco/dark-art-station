@@ -1,50 +1,50 @@
+// components/Header.tsx — MR4K Walls chrome.
+// Categories dropdown (most-searched-first), live search, random, cart.
+// No shop link, no device links, no emojis — clean text brand.
+
 "use client";
+
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Menu, X, Search, Shuffle, ShoppingCart } from "lucide-react";
+import { Menu, X, Search, Shuffle, ShoppingCart, ChevronDown } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
-import ThemeToggle from "@/components/ThemeToggle";
-import MustacheCodeIcon from "@/components/icons/MustacheCodeIcon";
-
-const NAV_LINKS = [
-  { label: "Shop",          href: "/shop"       },
-  { label: "iPhone",        href: "/iphone"     },
-  { label: "Android",       href: "/android"    },
-  { label: "PC",            href: "/pc"         },
-  { label: "Matching Wallpapers", href: "/matching-wallpapers" },
-  { label: "Collections",   href: "/collections" },
-  { label: "Live Wallpapers", href: "/live-wallpapers" },
-  { label: "Tools",          href: "/tools"          },
-  { label: "Avatars",        href: "/avatars"       },
-];
+import { CATEGORY_NAV } from "@/lib/wallpaper-categories";
 
 export default function Header() {
   const router = useRouter();
   const { count: cartCount } = useCart();
-  const [menuOpen,   setMenuOpen]   = useState(false);
+  const [dropOpen, setDropOpen]     = useState(false);
+  const [menuOpen, setMenuOpen]     = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [query,      setQuery]      = useState("");
+  const [query, setQuery]           = useState("");
   const [randomSpin, setRandomSpin] = useState(false);
-  const [scrolled,   setScrolled]   = useState(false);
-  const overlayInputRef = useRef<HTMLInputElement>(null);
+  const overlayInputRef             = useRef<HTMLInputElement>(null);
   const [liveResults, setLiveResults] = useState<{id:string;title:string;slug:string;r2Key:string;deviceType:string|null;collectionSlug:string|null}[]>([]);
   const [liveLoading, setLiveLoading] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>|null>(null);
-  const scrollYRef = useRef(0);
+  const dropRef = useRef<HTMLDivElement | null>(null);
 
-  // REMOVED: the useEffect that forced data-theme="ghost" on every mount.
-  // That caused React hydration error #418 because the server rendered the
-  // theme from the inline script in layout.tsx, then the client immediately
-  // changed it — server HTML != client render = mismatch.
-  // The layout.tsx inline script already sets data-theme from localStorage
-  // before first paint, so this effect was both redundant and harmful.
-
+  // Close the dropdown on outside click / Escape
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!dropOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setDropOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDropOpen(false); };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [dropOpen]);
+
+  // Lock scroll while the mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   const handleRandom = useCallback(async () => {
     if (randomSpin) return;
@@ -60,26 +60,19 @@ export default function Header() {
       });
       clearTimeout(apiTimeout);
       const d = res.ok ? await res.json() : null;
-      const dest = d?.href ?? (() => {
-        const cats = ["iphone", "android", "pc"];
-        return "/" + cats[Math.floor(Math.random() * cats.length)];
-      })();
-      router.push(dest);
+      router.push(d?.href ?? "/c/dark");
     } catch {
-      const cats = ["iphone", "android", "pc"];
-      router.push("/" + cats[Math.floor(Math.random() * cats.length)]);
+      router.push("/c/dark");
     } finally {
       clearTimeout(resetTimer);
       setTimeout(() => setRandomSpin(false), 400);
     }
   }, [router, randomSpin]);
 
-  const closeMenu   = useCallback(() => setMenuOpen(false), []);
-  const toggleMenu  = useCallback(() => setMenuOpen(p => !p), []);
-
   const openSearch = useCallback(() => {
     setSearchOpen(true);
     setMenuOpen(false);
+    setDropOpen(false);
     setTimeout(() => overlayInputRef.current?.focus(), 80);
   }, []);
 
@@ -97,172 +90,153 @@ export default function Header() {
       setLiveLoading(true);
       try {
         const res = await fetch(`/api/search-live?q=${encodeURIComponent(val.trim())}&limit=6`);
-        if (res.ok) { const data = await res.json(); setLiveResults(data.results ?? []); }
-      } catch { setLiveResults([]); }
-      setLiveLoading(false);
-    }, 280);
+        const d = res.ok ? await res.json() : { results: [] };
+        setLiveResults(d.results ?? []);
+      } catch {
+        setLiveResults([]);
+      } finally {
+        setLiveLoading(false);
+      }
+    }, 260);
   }, []);
 
-  const handleSearch = useCallback((e: React.FormEvent) => {
+  const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    closeSearch();
-    closeMenu();
-    router.push(`/search?q=${encodeURIComponent(q)}`);
-  }, [query, router, closeSearch, closeMenu]);
-
-  /* Scroll lock — no layout shift */
-  useEffect(() => {
-    if (menuOpen) {
-      scrollYRef.current = window.scrollY;
-      document.body.style.setProperty("--hw-scroll-y", `-${scrollYRef.current}px`);
-      document.body.classList.add("hw-body-locked");
-    } else {
-      document.body.classList.remove("hw-body-locked");
-      window.scrollTo(0, scrollYRef.current);
+    if (query.trim()) {
+      closeSearch();
+      router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     }
-    return () => { document.body.classList.remove("hw-body-locked"); };
-  }, [menuOpen]);
+  };
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { closeMenu(); closeSearch(); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [closeMenu, closeSearch]);
+  const resultHref = (img: { title: string }) =>
+    `/search?q=${encodeURIComponent(img.title)}`;
 
   return (
     <>
-
-      {/* ── NAV ── */}
-      <nav className={`hw-nav${scrolled ? " hw-nav--scrolled" : ""}`} role="navigation" aria-label="Main navigation">
-        <div className="hw-nav__inner">
-          <Link href="/" prefetch={false} className="hw-nav__logo" onClick={closeMenu} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <MustacheCodeIcon size={20} />
-            <span className="hw-nav__logo-full">
-              MR4K<span className="hw-nav__logo-accent">WALLS</span>
-            </span>
-            <span className="hw-nav__logo-short">
-              MR<span className="hw-nav__logo-accent">4K</span>
-            </span>
+      <header className="mk-header">
+        <div className="mk-header__inner">
+          <Link href="/" className="mk-logo" aria-label="MR4K Walls home">
+            MR4K<span>WALLS</span>
           </Link>
 
-          <div className="hw-nav__links">
-            {NAV_LINKS.map(l => (
-              <Link
-                key={l.href}
-                href={l.href}
-                prefetch={false}
-                className={`hw-nav__link${l.href === "/matching-wallpapers" ? " hw-nav__link--sets" : ""}`}
+          <nav className="mk-nav" aria-label="Main navigation">
+            <div className="mk-drop" ref={dropRef}>
+              <button
+                type="button"
+                className={`mk-nav__trigger${dropOpen ? " mk-nav__trigger--open" : ""}`}
+                onClick={() => setDropOpen(o => !o)}
+                aria-expanded={dropOpen}
+                aria-haspopup="true"
               >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hw-nav__actions">
-            <ThemeToggle />
-            <button type="button" className="hw-nav__icon-btn" onClick={openSearch} aria-label="Search">
-              <Search size={17} />
-            </button>
-            <button
-              type="button"
-              className={`hw-nav__icon-btn${randomSpin ? " hw-nav__icon-btn--spin" : ""}`}
-              onClick={handleRandom}
-              aria-label="Random wallpaper"
-            >
-              <Shuffle size={17} />
-            </button>
-            <Link
-              href="/cart"
-              prefetch={false}
-              className="hw-nav__icon-btn"
-              style={{ position: "relative" }}
-              aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
-            >
-              <ShoppingCart size={17} />
-              {cartCount > 0 && (
-                <span
-                  style={{
-                    position: "absolute", top: "-4px", right: "-4px",
-                    background: "#ff2e9e", color: "#fff",
-                    fontFamily: "var(--font-space,monospace)",
-                    fontSize: "0.55rem", fontWeight: 700,
-                    minWidth: "16px", height: "16px", borderRadius: "999px",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    padding: "0 3px", lineHeight: 1,
-                  }}
-                >
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
+                Categories <ChevronDown className="mk-nav__chevron" size={14} />
+              </button>
+              {dropOpen && (
+                <div className="mk-drop__panel" role="menu">
+                  {CATEGORY_NAV.map(c => (
+                    <Link
+                      key={c.key}
+                      href={`/c/${c.slug}`}
+                      className="mk-drop__link"
+                      onClick={() => setDropOpen(false)}
+                      role="menuitem"
+                    >
+                      {c.name}
+                    </Link>
+                  ))}
+                  <Link href="/avatars" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">
+                    PFPs
+                  </Link>
+                </div>
               )}
+            </div>
+            <Link href="/avatars" className="mk-nav__link">PFPs</Link>
+            <button type="button" className={`mk-nav__link${randomSpin ? " mk-spin" : ""}`} onClick={handleRandom}>
+              <Shuffle size={15} /> Random
+            </button>
+          </nav>
+
+          <div className="mk-actions">
+            <button type="button" className="mk-iconbtn" onClick={openSearch} aria-label="Search wallpapers">
+              <Search size={19} />
+            </button>
+            <Link href="/cart" className="mk-iconbtn" aria-label={`Cart, ${cartCount} items`}>
+              <ShoppingCart size={19} />
+              {cartCount > 0 && <span className="mk-cart-badge">{cartCount}</span>}
             </Link>
             <button
               type="button"
-              className="hw-nav__hamburger"
-              onClick={toggleMenu}
+              className="mk-iconbtn mk-burger"
+              onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              aria-controls="hw-menu-panel"
             >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
+      </header>
 
-        <div className="hw-nav__drip" aria-hidden="true">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="hw-nav__drip-drop" style={{ "--di": i } as React.CSSProperties} />
-          ))}
+      {menuOpen && (
+        <div className="mk-mobile" role="dialog" aria-label="Site navigation">
+          <p className="mk-mobile__label">Categories</p>
+          <div className="mk-mobile__grid">
+            {CATEGORY_NAV.map(c => (
+              <Link key={c.key} href={`/c/${c.slug}`} className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
+                {c.name}
+              </Link>
+            ))}
+            <Link href="/avatars" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PFPs</Link>
+          </div>
+          <p className="mk-mobile__label">More</p>
+          <div className="mk-mobile__grid">
+            <button type="button" className="mk-mobile__link" onClick={() => { setMenuOpen(false); handleRandom(); }}>
+              Random wallpaper
+            </button>
+            <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
+          </div>
         </div>
-      </nav>
+      )}
 
-      {/* ── SEARCH OVERLAY ── */}
       {searchOpen && (
-        <div className="hw-search-overlay" onClick={closeSearch} role="dialog" aria-modal="true" aria-label="Search wallpapers">
-          <div className="hw-search-wrap" onClick={e => e.stopPropagation()}>
-            <form className="hw-search-form" onSubmit={handleSearch}>
+        <div className="mk-search" onClick={closeSearch} role="dialog" aria-label="Search wallpapers">
+          <div className="mk-search__box" onClick={e => e.stopPropagation()}>
+            <button type="button" className="mk-search__close" onClick={closeSearch} aria-label="Close search">✕</button>
+            <form className="mk-search__form" onSubmit={submitSearch}>
               <input
                 ref={overlayInputRef}
-                className="hw-search-input"
+                className="mk-search__input"
+                type="search"
+                placeholder="Search wallpapers…"
                 value={query}
                 onChange={e => handleLiveSearch(e.target.value)}
-                placeholder="Search wallpapers…"
-                autoComplete="off"
+                autoFocus
               />
-              <button type="submit" className="hw-search-submit">Search</button>
-              <button type="button" className="hw-search-close-btn" onClick={closeSearch} aria-label="Close search">✕</button>
+              <button type="submit" className="mk-search__submit">Search</button>
             </form>
             {(liveResults.length > 0 || liveLoading) && (
-              <div className="hw-live-results">
-                {liveLoading && <div className="hw-live-loading">Searching…</div>}
-                {liveResults.map(img => {
-                  // Per-image pages are gone — drop onto the category page.
-                  const href = img.collectionSlug
-                    ? `/collections/${img.collectionSlug}`
-                    : img.deviceType
-                      ? `/${img.deviceType.toLowerCase()}`
-                      : `/search?q=${encodeURIComponent(query)}`;
-                  return (
-                    <Link key={img.id} href={href} prefetch={false} className="hw-live-item" onClick={closeSearch}>
-                      <div className="hw-live-thumb">
-                        <img
-                          src={`https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/${img.r2Key}`}
-                          alt={img.title}
-                          loading="lazy"
-                          width="32"
-                          height="56"
-                        />
-                      </div>
-                      <span className="hw-live-title">{img.title}</span>
-                    </Link>
-                  );
-                })}
+              <div className="mk-results">
+                {liveLoading && <div className="mk-results__msg">Searching…</div>}
+                {liveResults.map(img => (
+                  <Link
+                    key={img.id}
+                    href={resultHref(img)}
+                    prefetch={false}
+                    className="mk-result"
+                    onClick={closeSearch}
+                  >
+                    <img
+                      src={`https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/${img.r2Key}`}
+                      alt={img.title}
+                      loading="lazy"
+                      width="34"
+                      height="60"
+                    />
+                    <span>{img.title}</span>
+                  </Link>
+                ))}
                 {!liveLoading && liveResults.length > 0 && (
-                  <Link href={`/search?q=${encodeURIComponent(query)}`} prefetch={false} className="hw-live-see-all" onClick={closeSearch}>
-                    See all results →
+                  <Link href={`/search?q=${encodeURIComponent(query)}`} className="mk-results__all" onClick={closeSearch}>
+                    See all results
                   </Link>
                 )}
               </div>
@@ -270,100 +244,6 @@ export default function Header() {
           </div>
         </div>
       )}
-
-      {menuOpen && <div className="hw-menu-backdrop" onClick={closeMenu} aria-hidden="true" />}
-
-      <div
-        id="hw-menu-panel"
-        className={`hw-menu-panel${menuOpen ? " hw-menu-panel--open" : ""}`}
-        aria-hidden={!menuOpen}
-        role="dialog"
-        aria-label="Site navigation"
-        aria-modal="true"
-      >
-        <div className="hw-menu-panel__top">
-          MR4K<span className="hw-menu-panel__top-accent">WALLS</span>
-        </div>
-        <nav className="hw-menu-panel__nav" aria-label="Mobile navigation">
-          {NAV_LINKS.map(l => (
-            <Link
-              key={l.href}
-              href={l.href}
-              prefetch={false}
-              className={`hw-menu-panel__link${l.href === "/matching-wallpapers" ? " hw-menu-panel__link--sets" : ""}`}
-              onClick={closeMenu}
-              tabIndex={menuOpen ? 0 : -1}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <button className="hw-menu-panel__link" onClick={handleRandom} tabIndex={menuOpen ? 0 : -1} type="button">
-            Surprise Me
-          </button>
-          <Link href="/favorites" prefetch={false} className="hw-menu-panel__link" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
-            Your Stash
-          </Link>
-          <Link href="/tools" prefetch={false} className="hw-menu-panel__link" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
-            Tools
-          </Link>
-        </nav>
-      </div>
-
-      {/* ── BOTTOM NAV ── */}
-      <nav className="hw-bottom-nav" aria-label="Quick navigation">
-        <Link href="/iphone" prefetch={false} className="hw-bottom-nav__item" onClick={closeMenu}>
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <rect x="7" y="2" width="10" height="20" rx="2" />
-            <line x1="12" y1="18" x2="12" y2="18" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          iPhone
-        </Link>
-        <Link href="/android" prefetch={false} className="hw-bottom-nav__item" onClick={closeMenu}>
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path d="M6 18V9a6 6 0 0 1 12 0v9" />
-            <path d="M4 19h16" />
-            <circle cx="9" cy="6" r="0.5" fill="currentColor" />
-            <circle cx="15" cy="6" r="0.5" fill="currentColor" />
-          </svg>
-          Android
-        </Link>
-        <Link href="/collections" prefetch={false} className="hw-bottom-nav__item" onClick={closeMenu}>
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <circle cx="12" cy="9" r="5" />
-            <path d="M9 9c0-1.7 1.3-3 3-3" />
-            <path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-          </svg>
-          Collections
-        </Link>
-        <Link href="/matching-wallpapers" prefetch={false} className="hw-bottom-nav__item" onClick={closeMenu}>
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <circle cx="9" cy="12" r="6" />
-            <circle cx="15" cy="12" r="6" />
-          </svg>
-          Matching
-        </Link>
-        <button
-          type="button"
-          className={`hw-bottom-nav__item${randomSpin ? " hw-bottom-nav__spin" : ""}`}
-          onClick={handleRandom}
-          aria-label="Random wallpaper"
-        >
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <polyline points="16 3 21 3 21 8" />
-            <line x1="4" y1="20" x2="21" y2="3" />
-            <polyline points="21 16 21 21 16 21" />
-            <line x1="15" y1="15" x2="21" y2="21" />
-          </svg>
-          Random
-        </button>
-        <button type="button" className="hw-bottom-nav__item" onClick={openSearch} aria-label="Search">
-          <svg className="hw-bottom-nav__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          Search
-        </button>
-      </nav>
     </>
   );
 }

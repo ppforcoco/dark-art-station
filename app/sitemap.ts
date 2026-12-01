@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { CATEGORIES } from "@/lib/wallpaper-categories";
 
 // ✅ CRITICAL: Prevents Next.js from calling the DB at build time.
 // Without this, `next build` tries to query Postgres — if DATABASE_URL
@@ -31,6 +32,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/iphone/home-screen-wallpapers`,          lastModified: now, changeFrequency: "daily"   as const, priority: 0.85 },
     { url: `${siteUrl}/android/lock-screen-wallpapers`,         lastModified: now, changeFrequency: "daily"   as const, priority: 0.85 },
     { url: `${siteUrl}/android/home-screen-wallpapers`,         lastModified: now, changeFrequency: "daily"   as const, priority: 0.85 },
+    // MR4K category pages — the primary navigation set
+    ...CATEGORIES.map((c) => ({
+      url: `${siteUrl}/c/${c.slug}`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    })),
     { url: `${siteUrl}/collections`,                            lastModified: now, changeFrequency: "daily"   as const, priority: 0.8  },
     { url: `${siteUrl}/cool-wallpapers`,                        lastModified: now, changeFrequency: "weekly"  as const, priority: 0.7  },
     { url: `${siteUrl}/blog`,                                   lastModified: now, changeFrequency: "weekly"  as const, priority: 0.7  },
