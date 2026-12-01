@@ -1,5 +1,5 @@
 // components/Header.tsx — MR4K Walls chrome.
-// Categories dropdown (most-searched-first), live search, random, cart.
+// Categories dropdown (most-searched-first), live search, cart.
 // No shop link, no device links, no emojis — clean text brand.
 
 "use client";
@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Menu, X, Search, Shuffle, ShoppingCart, ChevronDown } from "lucide-react";
+import { Menu, X, Search, ShoppingCart, ChevronDown } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { CATEGORY_NAV } from "@/lib/wallpaper-categories";
 
@@ -126,9 +126,6 @@ export default function Header() {
               )}
             </div>
             <Link href="/pfp" className="mk-nav__link">PFPs</Link>
-            <Link href="/random" className="mk-nav__link">
-              <Shuffle size={15} /> Random
-            </Link>
           </nav>
 
           <div className="mk-actions">
@@ -165,9 +162,6 @@ export default function Header() {
           </div>
           <p className="mk-mobile__label">More</p>
           <div className="mk-mobile__grid">
-            <Link href="/random" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
-              Random wallpaper
-            </Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
         </div>

@@ -81,6 +81,11 @@ export function middleware(req: NextRequest) {
     return movedResponse(req, `/pfp${rest}`);
   }
 
+  // Random feature removed — send the old URLs home (301).
+  if (pathname === "/random" || pathname === "/api/random-wallpaper") {
+    return movedResponse(req, "/");
+  }
+
   if (GONE_EXACT.has(pathname)) return goneResponse(pathname);
 
   const isGonePrefix =
@@ -119,6 +124,8 @@ export const config = {
   matcher: [
     "/c",
     "/c/:path*",
+    "/random",
+    "/api/random-wallpaper",
     "/avatars",
     "/avatars/:path*",
     "/all",

@@ -36,7 +36,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     ? `4K dark wallpapers for Android tagged #${tag}. Black AMOLED lock screen & home screen backgrounds for Samsung, Pixel & OnePlus.`
     : "Black Android wallpapers in 4K — AMOLED lock screen backgrounds with deep blacks and zero battery drain. Dark, gangster, ghost & anime art for Samsung, Pixel, OnePlus.";
 
-  const canonical = tag ? `${siteUrl}/android?tag=${tag}` : `${siteUrl}/android`;
+  const canonical = `${siteUrl}/android`;
+  // Param URLs (?tag=, ?page=) must never be indexed — canonical to the clean URL.
+  const noindex = Boolean(tag) || page > 1;
 
   // Pull a real, recent Android wallpaper to use as the social preview image —
   // without this, /android had no og:image at all, so previews showed nothing.
@@ -54,6 +56,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   }
 
   return {
+    robots: noindex ? { index: false, follow: true } : undefined,
     title,
     description,
     keywords: [

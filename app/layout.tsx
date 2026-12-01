@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "dark",
-  themeColor: "#f6f7f9",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -68,10 +68,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#f6f7f9", color: "#10141c" }}>
+    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#ffffff", color: "#09090b" }}>
       <head>
         {/* ── Theme init — single dark identity, before paint ──────────────── */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#f6f7f9';document.documentElement.style.color='#10141c';}catch(e){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#ffffff';document.documentElement.style.color='#09090b';}catch(e){}})();` }} />
 
         {/* ── PWA ─────────────────────────────────────────────────────────── */}
         <link rel="manifest" href="/manifest.webmanifest" />

@@ -7,12 +7,13 @@ export const revalidate = 900;
 
 interface Props {
   params: Promise<{ page: string }>;
-  searchParams: Promise<{ open?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { page } = await params;
-  return categoryMetadata("anime", parsePageParam(page));
+  const sp = await searchParams;
+  return categoryMetadata("anime", parsePageParam(page), Object.keys(sp).length > 0);
 }
 
 export default async function Page({ params, searchParams }: Props) {
@@ -21,5 +22,5 @@ export default async function Page({ params, searchParams }: Props) {
   const page = parsePageParam(raw);
   // /anime/page/1 is the same URL as /anime — keep one canonical form.
   if (page === 1) permanentRedirect("/anime");
-  return (await CategoryPageView({ slug: "anime", page, openSlug: open })) as React.ReactElement;
+  return (await CategoryPageView({ slug: "anime", page, openSlug: typeof open === "string" ? open : undefined })) as React.ReactElement;
 }

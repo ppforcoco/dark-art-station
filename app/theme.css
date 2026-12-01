@@ -10,40 +10,40 @@
   /* Palette override — every page (lightbox, hubs, shop, admin) shifts here.
      !important: the legacy ruby-haunted / cartoon-fog layers declare the same
      tokens with !important — this file loads last and must win. */
-  --void:         #f6f7f9 !important;
+  --void:         #ffffff !important;
   --black:        #ffffff !important;
   --deep:         #ffffff !important;
-  --ash:          #eef0f4 !important;
-  --smoke:        #6b7280 !important;
-  --ghost:        #3f4654 !important;
-  --pale:         #1b2230 !important;
-  --white:        #10141c !important;
-  --crimson:      #2563eb !important;
-  --blood:        #1d4ed8 !important;
-  --ember:        #60a5fa !important;
+  --ash:          #f4f4f5 !important;
+  --smoke:        #52525b !important;
+  --ghost:        #27272a !important;
+  --pale:         #18181b !important;
+  --white:        #09090b !important;
+  --crimson:      #09090b !important;
+  --blood:        #27272a !important;
+  --ember:        #52525b !important;
   --gold:         #f59e0b !important;
 
-  --bg-primary:   #f6f7f9 !important;
+  --bg-primary:   #ffffff !important;
   --bg-secondary: #ffffff !important;
-  --text-primary: #10141c !important;
-  --text-muted:   #5d6472 !important;
-  --border-dim:   #e3e6ec !important;
-  --nav-bg:       rgba(255, 255, 255, 0.92) !important;
+  --text-primary: #09090b !important;
+  --text-muted:   #3f3f46 !important;
+  --border-dim:   #d4d4d8 !important;
+  --nav-bg:       rgba(255, 255, 255, 0.95) !important;
 
   --mk-radius:    14px;
   --mk-pad:       clamp(16px, 4vw, 48px);
 }
 
-html { background-color: #f6f7f9 !important; color-scheme: light !important; }
+html { background-color: #ffffff !important; color-scheme: light !important; }
 
 /* Fog / night / world theme toggles (legacy) — pinned to the default identity */
 [data-theme="fog"],
 [data-night="true"],
 [data-world] {
-  --bg-primary: #f6f7f9 !important;
+  --bg-primary: #ffffff !important;
   --bg-secondary: #ffffff !important;
-  --text-primary: #10141c !important;
-  --text-muted: #5d6472 !important;
+  --text-primary: #09090b !important;
+  --text-muted: #3f3f46 !important;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -91,7 +91,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   background: none;
   border: none;
   color: var(--text-muted);
-  font: 600 0.92rem/1 system-ui, sans-serif;
+  font: 700 0.92rem/1 system-ui, sans-serif;
   padding: 10px 14px;
   border-radius: 10px;
   cursor: pointer;
@@ -172,7 +172,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   text-decoration: none;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.mk-drop__link:hover { background: rgba(37, 99, 235, 0.08); color: var(--crimson); }
+.mk-drop__link:hover { background: rgba(9, 9, 11, 0.06); color: var(--crimson); }
 .mk-drop__link span { color: var(--smoke); font: 500 0.72rem/1 system-ui, sans-serif; }
 
 /* ── Mobile menu ── */
@@ -180,7 +180,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   position: fixed;
   inset: 64px 0 0 0;
   z-index: 890;
-  background: #f6f7f9;
+  background: #ffffff;
   overflow-y: auto;
   padding: 20px clamp(16px, 5vw, 32px) 40px;
 }
@@ -242,7 +242,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   right: -180px;
   width: 560px;
   height: 560px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.10) 0%, transparent 62%);
+  background: radial-gradient(circle, rgba(9, 9, 11, 0.05) 0%, transparent 62%);
   pointer-events: none;
 }
 .mk-hero__eyebrow {
@@ -261,7 +261,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
 .mk-hero__title em { font-style: normal; color: var(--crimson); }
 .mk-hero__sub {
   color: var(--text-muted);
-  font: 400 clamp(1rem, 2.4vw, 1.15rem)/1.65 system-ui, sans-serif;
+  font: 500 clamp(1rem, 2.4vw, 1.15rem)/1.65 system-ui, sans-serif;
   max-width: 620px;
   margin: 0 0 28px;
 }
@@ -324,7 +324,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
 }
 .mk-cat:hover {
   transform: translateY(-3px);
-  border-color: rgba(37, 99, 235, 0.45);
+  border-color: rgba(9, 9, 11, 0.65);
   box-shadow: 0 12px 32px rgba(16, 20, 28, 0.08);
 }
 .mk-cat__thumbs {
@@ -372,7 +372,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
 }
 .mk-cat-head p {
   color: var(--text-muted);
-  font: 400 clamp(0.98rem, 2.2vw, 1.1rem)/1.65 system-ui, sans-serif;
+  font: 500 clamp(0.98rem, 2.2vw, 1.1rem)/1.65 system-ui, sans-serif;
   max-width: 680px;
   margin: 0;
 }
@@ -413,7 +413,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   text-decoration: none;
   transition: all 0.14s ease;
 }
-.mk-more a:hover { color: var(--crimson); border-color: rgba(37, 99, 235, 0.45); }
+.mk-more a:hover { color: var(--crimson); border-color: rgba(9, 9, 11, 0.65); }
 
 /* ── Pagination ── */
 .mk-pager { padding: 8px 0 clamp(40px, 6vw, 64px); }
@@ -471,7 +471,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
 }
 .pf-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(37, 99, 235, 0.45);
+  border-color: rgba(9, 9, 11, 0.65);
   box-shadow: 0 10px 26px rgba(16, 20, 28, 0.08);
 }
 .pf-img {
@@ -513,7 +513,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
 @media (max-width: 900px) { .mk-footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .mk-footer__grid { grid-template-columns: 1fr; } }
 .mk-footer__blurb {
-  color: #8b93a6;
+  color: #a1a7b3;
   font: 400 0.9rem/1.65 system-ui, sans-serif;
   margin: 12px 0 0;
   max-width: 300px;
@@ -531,7 +531,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   font: 500 0.9rem/1 system-ui, sans-serif;
   text-decoration: none;
 }
-.mk-footer__list a:hover { color: #7fb0ff; }
+.mk-footer__list a:hover { color: #ffffff; }
 .mk-footer__bottom {
   max-width: 1240px;
   margin: 36px auto 0;
@@ -611,7 +611,7 @@ html { background-color: #f6f7f9 !important; color-scheme: light !important; }
   border-bottom: 1px solid var(--border-dim);
 }
 .mk-result:last-child { border-bottom: none; }
-.mk-result:hover { background: rgba(37, 99, 235, 0.05); }
+.mk-result:hover { background: rgba(9, 9, 11, 0.04); }
 .mk-result img { width: 34px; height: 60px; object-fit: cover; border-radius: 6px; background: var(--ash); }
 .mk-result span { color: var(--text-primary); font: 500 0.9rem/1.3 system-ui, sans-serif; }
 .mk-results__all {

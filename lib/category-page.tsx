@@ -25,13 +25,18 @@ export function isValidCategorySlug(slug: string): boolean {
 
 const pageHref = (slug: string, page: number) => pagerHref(`/${slug}`, page);
 
-/** Metadata for /<slug> and /<slug>/page/N — keyword titles, canonical, rel prev/next. */
-export async function categoryMetadata(slug: string, page = 1): Promise<Metadata> {
+/**
+ * Metadata for /<slug> and /<slug>/page/N — keyword titles, canonical, rel prev/next.
+ * Any request with query params (?open=, ?fbclid=, ...) is noindexed and
+ * canonicals to the clean URL so param URLs can never rank.
+ */
+export async function categoryMetadata(slug: string, page = 1, hasParams = false): Promise<Metadata> {
   const cat = getCategoryBySlug(slug);
   if (!cat) return {};
   const url = pageHref(slug, page);
   const title = page > 1 ? `${cat.seo.title} — Page ${page}` : cat.seo.title;
   return {
+    robots: hasParams ? { index: false, follow: true } : undefined,
     title,
     description: cat.seo.metaDescription,
     alternates: {

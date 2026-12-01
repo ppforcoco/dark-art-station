@@ -36,7 +36,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     ? `4K dark wallpapers for iPhone tagged #${tag}. HD lock screen & home screen backgrounds — tap to preview.`
     : "Dark iPhone wallpapers in 4K HD. Black AMOLED lock screen backgrounds, ghost, skull & anime art — portrait 9:16, Super Retina XDR ready.";
 
-  const canonical = tag ? `${siteUrl}/iphone?tag=${tag}` : `${siteUrl}/iphone`;
+  const canonical = `${siteUrl}/iphone`;
+  // Param URLs (?tag=, ?page=) must never be indexed — canonical to the clean URL.
+  const noindex = Boolean(tag) || page > 1;
 
   // Pull a real, recent iPhone wallpaper to use as the social preview image —
   // without this, /iphone had no og:image at all, so Google/Discord/Facebook
@@ -55,6 +57,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   }
 
   return {
+    robots: noindex ? { index: false, follow: true } : undefined,
     title,
     description,
     keywords: [

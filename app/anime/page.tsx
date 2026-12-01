@@ -4,8 +4,13 @@ import CategoryPageView, { categoryMetadata, parsePageParam } from "@/lib/catego
 
 export const revalidate = 900;
 
-export async function generateMetadata(): Promise<Metadata> {
-  return categoryMetadata("anime");
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  return categoryMetadata("anime", 1, Object.keys(sp).length > 0);
 }
 
 export default async function Page({

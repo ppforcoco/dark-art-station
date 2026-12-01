@@ -23,6 +23,7 @@ export async function generateMetadata(
   const pageLabel = page > 1 ? ` — Page ${page}` : "";
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
   return {
+    robots: { index: false, follow: true },
     title: q
       ? `"${q}" — Search Results${pageLabel} | MR4K Walls`
       : "Search | MR4K Walls",

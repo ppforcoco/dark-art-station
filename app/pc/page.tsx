@@ -35,7 +35,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     ? `Dark desktop wallpapers tagged #${tag} in 4K. Dark fantasy PC backgrounds for 1080p, 1440p & 4K monitors.`
     : "Dark fantasy wallpapers for PC in 4K. Gothic, cyberpunk, cursed & cosmic horror desktop backgrounds — native 16:9 for 1080p to 4K monitors.";
 
-  const canonical = tag ? `${siteUrl}/pc?tag=${tag}` : `${siteUrl}/pc`;
+  const canonical = `${siteUrl}/pc`;
+  // Param URLs (?tag=, ?page=) must never be indexed — canonical to the clean URL.
+  const noindex = Boolean(tag) || page > 1;
 
   // Pull a real, recent PC wallpaper to use as the social preview image —
   // without this, /pc had no og:image at all, so Google/Discord/Facebook
@@ -54,6 +56,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   }
 
   return {
+    robots: noindex ? { index: false, follow: true } : undefined,
     title,
     description,
     keywords: [

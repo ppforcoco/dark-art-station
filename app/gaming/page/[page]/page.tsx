@@ -7,12 +7,13 @@ export const revalidate = 900;
 
 interface Props {
   params: Promise<{ page: string }>;
-  searchParams: Promise<{ open?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { page } = await params;
-  return categoryMetadata("gaming", parsePageParam(page));
+  const sp = await searchParams;
+  return categoryMetadata("gaming", parsePageParam(page), Object.keys(sp).length > 0);
 }
 
 export default async function Page({ params, searchParams }: Props) {
@@ -21,5 +22,5 @@ export default async function Page({ params, searchParams }: Props) {
   const page = parsePageParam(raw);
   // /gaming/page/1 is the same URL as /gaming — keep one canonical form.
   if (page === 1) permanentRedirect("/gaming");
-  return (await CategoryPageView({ slug: "gaming", page, openSlug: open })) as React.ReactElement;
+  return (await CategoryPageView({ slug: "gaming", page, openSlug: typeof open === "string" ? open : undefined })) as React.ReactElement;
 }
