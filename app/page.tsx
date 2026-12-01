@@ -2,7 +2,7 @@
 //
 // LIGHTWEIGHT BY DESIGN: no wallpaper grid here (that lived on the homepage
 // once and made it heavy). The homepage is the storefront — hero + category
-// grid with live previews — and every category has its own /c/<slug> page
+// grid with live previews — and every category has its own clean top-level page
 // with the full infinite-scroll gallery.
 
 import type { Metadata } from "next";
@@ -16,9 +16,9 @@ import "./theme.css";
 export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
-  const title = "MR4K Walls | Free 4K Wallpapers for Phone & Desktop";
+  const title = "MR4K Walls | 4K Wallpapers for Phone & Desktop";
   const desc =
-    "MR4K Walls — free 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No watermark.";
+    "MR4K Walls — 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.";
   return {
     title,
     description: desc,
@@ -67,7 +67,7 @@ export default async function Home() {
         key: cat.key,
         slug: cat.slug,
         name: cat.name,
-        href: `/c/${cat.slug}`,
+        href: `/${cat.slug}`,
         count: hit.length,
         thumbs: hit.slice(0, 3).map(im => `${CDN}/${im.r2Key}`),
       };
@@ -79,7 +79,7 @@ export default async function Home() {
       key: "pfps",
       slug: "pfps",
       name: "PFPs",
-      href: "/avatars",
+      href: "/pfp",
       count: pfpCount,
       thumbs: images.filter(im => im.isAvatar).slice(0, 3).map(im => `${CDN}/${im.r2Key}`),
     });
@@ -97,20 +97,19 @@ export default async function Home() {
           <h1 className="mk-hero__title">
             Every wallpaper.<br />
             Every screen.<br />
-            <em>Free in 4K.</em>
+            <em>In crisp 4K.</em>
           </h1>
           <p className="mk-hero__sub">
             Dark, anime, gaming, aesthetic, funny, PFPs and more — original art
-            for your phone lock screen and desktop, downloadable in one tap.
-            No watermark, no sign-up.
+            for your phone lock screen and desktop, set in one tap.
           </p>
           <div className="mk-hero__ctas">
             <Link href="#categories" className="mk-btn mk-btn--primary">Browse categories</Link>
-            <Link href="/avatars" className="mk-btn mk-btn--ghost">PFPs</Link>
+            <Link href="/pfp" className="mk-btn mk-btn--ghost">PFPs</Link>
           </div>
           {total > 0 && (
             <p className="mk-hero__stat">
-              {total.toLocaleString("en-US")} wallpapers · free 4K · new drops weekly
+              {total.toLocaleString("en-US")} wallpapers · 4K · new drops weekly
             </p>
           )}
         </div>
@@ -159,10 +158,10 @@ export default async function Home() {
             <h2 className="mk-section__title">Wallpapers built for 4K screens</h2>
           </div>
           <p style={{ color: "var(--text-muted)", lineHeight: 1.7, maxWidth: 760, margin: "0 0 14px", fontSize: "0.98rem" }}>
-            MR4K Walls is a free wallpaper site with one rule: everything looks
+            MR4K Walls is a wallpaper site with one rule: everything looks
             sharp on a real screen. Every image is upscaled to 4K, cut for the
             way you actually use your phone — lock screens, home screens and
-            desktops — and downloadable without a watermark. Black AMOLED
+            desktops. Black AMOLED
             backgrounds save battery, portrait drops fit Super Retina displays
             edge to edge, and desktop art is framed for 16:9 monitors.
           </p>

@@ -133,7 +133,7 @@ function ShopAdmin({ password }: { password: string }) {
     if (!confirm(`Delete "${p.name}"? This can't be undone.`)) return;
     try {
       await fetch("/api/hw-admin/shop", { method: "DELETE", headers: { "Content-Type": "application/json", "x-admin-password": password }, body: JSON.stringify({ slug: p.slug }) });
-      setMsg({ type: "ok", text: `✓ Deleted "${p.name}"` });
+ setMsg({ type: "ok", text: ` Deleted "${p.name}"` });
       load();
     } catch { setMsg({ type: "err", text: "Delete failed." }); }
   }
@@ -142,7 +142,7 @@ function ShopAdmin({ password }: { password: string }) {
     try {
       const res = await fetch("/api/hw-admin/shop", { method: "PATCH", headers: { "Content-Type": "application/json", "x-admin-password": password }, body: JSON.stringify({ slug: p.slug, isPublished: !p.isPublished }) });
       if (res.ok) {
-        setMsg({ type: "ok", text: !p.isPublished ? `✓ "${p.name}" is now LIVE on /shop` : `✓ "${p.name}" unpublished` });
+ setMsg({ type: "ok", text: !p.isPublished ? ` "${p.name}" is now LIVE on /shop` : ` "${p.name}" unpublished` });
         setProducts(prev => prev.map(x => x.slug === p.slug ? { ...x, isPublished: !p.isPublished } : x));
       }
     } catch { setMsg({ type: "err", text: "Toggle failed." }); }
@@ -188,7 +188,7 @@ function ShopAdmin({ password }: { password: string }) {
                           : <span style={{ fontSize: "0.6rem", color: C.textMut, border: `1px solid ${C.border}`, padding: "1px 6px" }}>DRAFT</span>}
                       </div>
                       <div style={{ fontSize: "0.75rem", color: C.textSec }}>
-                        {p.category} · ${p.price.toFixed(2)} · {p.variants.length} {p.variantLabel.toLowerCase()} option(s) · {p.thumbnailKey ? "✓ thumbnail" : "⚠ no thumbnail"} · {p.galleryKeys.length} gallery image(s) · {p.digitalFileKey ? "✓ download file" : "⚠ no download file (buyers can't receive anything)"}
+ {p.category} · ${p.price.toFixed(2)} · {p.variants.length} {p.variantLabel.toLowerCase()} option(s) · {p.thumbnailKey ? " thumbnail" : " no thumbnail"} · {p.galleryKeys.length} gallery image(s) · {p.digitalFileKey ? " download file" : " no download file (buyers can't receive anything)"}
                       </div>
                     </div>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -293,7 +293,7 @@ function ProductForm({
       });
       const j = await res.json();
       if (res.ok) {
-        setMsg({ type: "ok", text: `✓ ${isEdit ? "Updated" : "Created"} "${name}". Now upload a 9:16 thumbnail below.` });
+ setMsg({ type: "ok", text: ` ${isEdit ? "Updated" : "Created"} "${name}". Now upload a 9:16 thumbnail below.` });
         if (!isEdit) {
           // Keep the form open on the newly created product so images can be attached immediately
           onSaved();
@@ -317,7 +317,7 @@ function ProductForm({
       form.append("kind", "thumbnail");
       const res = await fetch("/api/hw-admin/shop/upload", { method: "POST", headers: { "x-admin-password": password }, body: form });
       const j = await res.json();
-      if (res.ok) { setMsg({ type: "ok", text: "✓ Thumbnail uploaded." }); onSaved(); }
+ if (res.ok) { setMsg({ type: "ok", text: " Thumbnail uploaded."}); onSaved(); }
       else setMsg({ type: "err", text: j.error ?? "Upload failed." });
     } catch { setMsg({ type: "err", text: "Network error." }); }
     setUploadingThumb(false);
@@ -333,7 +333,7 @@ function ProductForm({
       form.append("kind", "gallery");
       const res = await fetch("/api/hw-admin/shop/upload", { method: "POST", headers: { "x-admin-password": password }, body: form });
       const j = await res.json();
-      if (res.ok) { setMsg({ type: "ok", text: "✓ Gallery image added." }); onSaved(); }
+ if (res.ok) { setMsg({ type: "ok", text: " Gallery image added."}); onSaved(); }
       else setMsg({ type: "err", text: j.error ?? "Upload failed." });
     } catch { setMsg({ type: "err", text: "Network error." }); }
     setUploadingGallery(false);
@@ -349,7 +349,7 @@ function ProductForm({
       form.append("kind", "digital");
       const res = await fetch("/api/hw-admin/shop/upload", { method: "POST", headers: { "x-admin-password": password }, body: form });
       const j = await res.json();
-      if (res.ok) { setMsg({ type: "ok", text: "✓ Download file uploaded — buyers will receive this after checkout." }); onSaved(); }
+ if (res.ok) { setMsg({ type: "ok", text: " Download file uploaded — buyers will receive this after checkout."}); onSaved(); }
       else setMsg({ type: "err", text: j.error ?? "Upload failed." });
     } catch { setMsg({ type: "err", text: "Network error." }); }
     setUploadingDigital(false);
@@ -409,7 +409,7 @@ function ProductForm({
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
           {formatTags.map(tag => (
             <span key={tag} style={{ ...checkboxPill(true), cursor: "pointer" }} onClick={() => removeFormatTag(tag)}>
-              {tag} ✕
+ {tag} 
             </span>
           ))}
           {formatTags.length === 0 && <span style={{ fontSize: "0.7rem", color: C.textMut }}>No formats added yet.</span>}
@@ -458,7 +458,7 @@ function ProductForm({
             <div>
               <label style={lbl}>Thumbnail (9:16 — required, main product image)</label>
               {existing!.thumbnailKey && (
-                <p style={{ fontSize: "0.7rem", color: C.green, marginBottom: "8px" }}>✓ Thumbnail already set — uploading a new one replaces it.</p>
+ <p style={{ fontSize: "0.7rem", color: C.green, marginBottom: "8px"}}> Thumbnail already set — uploading a new one replaces it.</p>
               )}
               <input ref={thumbInputRef} type="file" accept="image/*" onChange={e => setThumbFile(e.target.files?.[0] ?? null)} style={{ marginBottom: "8px", fontSize: "0.75rem" }} />
               <Btn variant="ghost" onClick={handleUploadThumb} disabled={!thumbFile || uploadingThumb}>{uploadingThumb ? "Uploading…" : "Upload Thumbnail"}</Btn>
@@ -478,9 +478,9 @@ function ProductForm({
               which is storefront-display quality only and is never handed to the customer.
             </p>
             {existing!.digitalFileKey ? (
-              <p style={{ fontSize: "0.7rem", color: C.green, marginBottom: "8px" }}>✓ Download file set — uploading a new one replaces it.</p>
+ <p style={{ fontSize: "0.7rem", color: C.green, marginBottom: "8px"}}> Download file set — uploading a new one replaces it.</p>
             ) : (
-              <p style={{ fontSize: "0.7rem", color: C.red, marginBottom: "8px" }}>⚠ No download file yet — buyers can't receive anything until one is uploaded.</p>
+ <p style={{ fontSize: "0.7rem", color: C.red, marginBottom: "8px"}}> No download file yet — buyers can't receive anything until one is uploaded.</p>
             )}
             <input ref={digitalInputRef} type="file" accept=".zip" onChange={e => setDigitalFile(e.target.files?.[0] ?? null)} style={{ marginBottom: "8px", fontSize: "0.75rem" }} />
             <Btn variant="ghost" onClick={handleUploadDigital} disabled={!digitalFile || uploadingDigital}>{uploadingDigital ? "Uploading…" : "Upload ZIP"}</Btn>

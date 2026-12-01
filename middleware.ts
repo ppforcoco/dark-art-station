@@ -43,10 +43,10 @@ const DEVICE_LANDING_KEEP = new Set([
 function goneResponse(pathname: string): NextResponse {
   return new NextResponse(
     "<!DOCTYPE html><html><head><title>410 Gone</title></head>" +
-      "<body style=\"font-family:sans-serif;text-align:center;padding:80px 20px;background:#0d0616;color:#ede4ff;\">" +
+      "<body style=\"font-family:sans-serif;text-align:center;padding:80px 20px;background:#f6f7f9;color:#10141c;\">" +
       "<h1 style=\"font-size:2rem;margin-bottom:8px;\">410 — This page is gone</h1>" +
-      "<p style=\"color:#af98cf;\">This section was removed and won&rsquo;t be coming back. " +
-      "<a href=\"/\" style=\"color:#ff2e9e;\">Head back to the homepage</a>.</p>" +
+      "<p style=\"color:#5d6472;\">This section was removed and won&rsquo;t be coming back. " +
+      "<a href=\"/\" style=\"color:#2563eb;\">Head back to the homepage</a>.</p>" +
       "</body></html>",
     {
       status: 410,
@@ -55,8 +55,31 @@ function goneResponse(pathname: string): NextResponse {
   );
 }
 
+// Clean URL migration: the old /c/<slug> category prefix and /avatars are gone.
+const CATEGORY_SLUGS = new Set([
+  "dark", "lock-screen", "amoled", "anime", "horror", "brawl-stars",
+  "funny", "aesthetic", "gaming", "neon", "skulls", "animals",
+]);
+
+function movedResponse(req: NextRequest, location: string): NextResponse {
+  return NextResponse.redirect(new URL(location, req.url), 301);
+}
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // /c/<slug> → /<slug> (301 — the clean URLs rank now)
+  if (pathname === "/c" || pathname.startsWith("/c/")) {
+    const slug = pathname.slice(3).replace(/\/+$/, "");
+    if (slug && CATEGORY_SLUGS.has(slug)) return movedResponse(req, `/${slug}`);
+    return movedResponse(req, "/");
+  }
+
+  // /avatars → /pfp (301 — cleaner, matches "pfp" searches)
+  if (pathname === "/avatars" || pathname.startsWith("/avatars/")) {
+    const rest = pathname.slice("/avatars".length); // "" or "/discord-pfp"
+    return movedResponse(req, `/pfp${rest}`);
+  }
 
   if (GONE_EXACT.has(pathname)) return goneResponse(pathname);
 
@@ -94,6 +117,10 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
+    "/c",
+    "/c/:path*",
+    "/avatars",
+    "/avatars/:path*",
     "/all",
     "/mood",
     "/world",

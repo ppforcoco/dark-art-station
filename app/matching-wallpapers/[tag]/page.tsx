@@ -206,13 +206,13 @@ export default async function MatchingWallpaperTagPage({ params }: PageProps) {
       <section className="hw-mwtag-section">
         {dbError ? (
           <div className="hw-mwtag-empty">
-            <div className="hw-mwtag-empty__sigil">✦ ☽ ✦</div>
+ <div className="hw-mwtag-empty__sigil"> </div>
             <h2 className="hw-mwtag-empty__title">Something went wrong</h2>
             <p className="hw-mwtag-empty__sub">Couldn&apos;t load matching wallpapers right now. Try again shortly.</p>
           </div>
         ) : pairs.length === 0 ? (
           <div className="hw-mwtag-empty">
-            <div className="hw-mwtag-empty__sigil">✦ ☽ ✦</div>
+ <div className="hw-mwtag-empty__sigil"> </div>
             <h2 className="hw-mwtag-empty__title">{config.emptyTitle}</h2>
             <p className="hw-mwtag-empty__sub">{config.emptyBody}</p>
           </div>

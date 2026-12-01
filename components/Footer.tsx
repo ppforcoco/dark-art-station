@@ -25,8 +25,8 @@ export default function Footer(): JSX.Element {
             MR4K<span>WALLS</span>
           </Link>
           <p className="mk-footer__blurb">
-            Free 4K wallpapers for every screen — dark, anime, gaming, aesthetic,
-            funny and more. Original art, no watermark, no sign-up.
+            4K wallpapers for every screen — dark, anime, gaming, aesthetic,
+            funny and more. Original art, updated weekly.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function Footer(): JSX.Element {
             {catsB.map(c => (
               <li key={c.key}><Link href={`/c/${c.slug}`}>{c.name}</Link></li>
             ))}
-            <li><Link href="/avatars">PFPs</Link></li>
+            <li><Link href="/pfp">PFPs</Link></li>
           </ul>
         </div>
 

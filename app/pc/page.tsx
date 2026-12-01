@@ -28,12 +28,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Desktop Wallpapers 4K for PC — Free Downloads${pageLabel} | MR4K WALLS`
-    : `Dark Fantasy Wallpapers 4K for PC — Free Desktop Backgrounds | MR4K WALLS`;
+    ? `Dark #${tag} Desktop Wallpapers 4K for PC${pageLabel} | MR4K WALLS`
+    : `Dark Fantasy Wallpapers 4K for PC | MR4K WALLS`;
 
   const description = tag
-    ? `Free dark desktop wallpapers tagged #${tag} in 4K. Dark fantasy PC backgrounds for 1080p, 1440p & 4K monitors — download instantly.`
-    : "Free dark fantasy wallpapers for PC in 4K. Gothic, cyberpunk, cursed & cosmic horror desktop backgrounds — native 16:9 for 1080p to 4K monitors. No watermarks.";
+    ? `Dark desktop wallpapers tagged #${tag} in 4K. Dark fantasy PC backgrounds for 1080p, 1440p & 4K monitors.`
+    : "Dark fantasy wallpapers for PC in 4K. Gothic, cyberpunk, cursed & cosmic horror desktop backgrounds — native 16:9 for 1080p to 4K monitors.";
 
   const canonical = tag ? `${siteUrl}/pc?tag=${tag}` : `${siteUrl}/pc`;
 
@@ -176,7 +176,7 @@ export default async function PcPage({ searchParams }: PageProps) {
         {dbError && (
           <div style={{ padding: "20px", border: "1px solid rgba(255,46,158,0.3)", background: "rgba(255,46,158,0.05)", marginTop: "12px" }}>
             <p style={{ fontFamily: "var(--font-space, monospace)", fontSize: "0.7rem", color: "#ff2e9e", letterSpacing: "0.1em" }}>
-              ⚠ Could not load wallpapers — please try again in a moment.
+ Could not load wallpapers — please try again in a moment.
             </p>
           </div>
         )}
@@ -207,7 +207,7 @@ export default async function PcPage({ searchParams }: PageProps) {
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {!dbError && images.length === 0 ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">

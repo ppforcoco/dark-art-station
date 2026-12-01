@@ -85,7 +85,7 @@ function RelatedPosts({ posts, currentSlug }: { posts: Post[]; currentSlug: stri
   return (
     <section className="related-posts-section">
       <h2 className="related-posts-heading">
-        <span style={{ color: "#ff2e9e" }}>✦</span> More Posts You&apos;ll Like
+ <span style={{ color: "#ff2e9e"}}></span> More Posts You&apos;ll Like
       </h2>
       <div className="related-posts-grid">
         {related.map((p) => {
@@ -103,7 +103,7 @@ function RelatedPosts({ posts, currentSlug }: { posts: Post[]; currentSlug: stri
                   <img src={thumb} alt={p.title} className="related-post-thumb" loading="lazy" />
                 </div>
               ) : (
-                <div className="related-post-no-thumb">✦</div>
+ <div className="related-post-no-thumb"></div>
               )}
               <div className="related-post-body">
                 <span className="related-post-label" style={{ color: lc(p.label) }}>{p.label}</span>
@@ -182,7 +182,7 @@ export default function BlogPostClient({ post, allPosts }: { post: Post; allPost
           <p className="static-page-label">{post.label} · {dateStr} · {rt}</p>
           <h1 className="static-page-title">{post.title}</h1>
           <div className="blog-author-byline">
-            <span className="blog-author-avatar" aria-hidden="true">✦</span>
+ <span className="blog-author-avatar" aria-hidden="true"></span>
             <div className="blog-author-info">
               <span className="blog-author-name">MR4K Walls</span>
               <span className="blog-author-meta">

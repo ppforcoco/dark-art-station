@@ -72,7 +72,7 @@ export default function ProductDetailClient({
           {mainImage ? (
             <Image src={mainImage} alt={name} fill className="object-cover" priority sizes="(max-width: 768px) 100vw, 480px" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[3rem]">🖤</div>
+ <div className="w-full h-full flex items-center justify-center text-[3rem]"></div>
           )}
         </div>
         {images.length > 1 && (
@@ -149,7 +149,7 @@ export default function ProductDetailClient({
               letterSpacing: "0.15em", textTransform: "uppercase", cursor: "pointer",
             }}
           >
-            {added ? "Added ✓" : "Add to Cart"}
+ {added ? "Added " : "Add to Cart"}
           </button>
         </div>
 

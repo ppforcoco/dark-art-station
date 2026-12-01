@@ -29,12 +29,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} iPhone Wallpapers 4K — Free HD Downloads${pageLabel} | MR4K WALLS`
-    : `Dark iPhone Wallpapers 4K HD — Free Lock Screen Backgrounds | MR4K WALLS`;
+    ? `Dark #${tag} iPhone Wallpapers 4K${pageLabel} | MR4K WALLS`
+    : `Dark iPhone Wallpapers 4K HD — Lock Screen Backgrounds | MR4K WALLS`;
 
   const description = tag
-    ? `Free 4K dark wallpapers for iPhone tagged #${tag}. HD lock screen & home screen backgrounds — tap to preview, download instantly.`
-    : "Free dark iPhone wallpapers in 4K HD. Black AMOLED lock screen backgrounds, ghost, skull & anime art — portrait 9:16, Super Retina XDR ready. Download instantly.";
+    ? `4K dark wallpapers for iPhone tagged #${tag}. HD lock screen & home screen backgrounds — tap to preview.`
+    : "Dark iPhone wallpapers in 4K HD. Black AMOLED lock screen backgrounds, ghost, skull & anime art — portrait 9:16, Super Retina XDR ready.";
 
   const canonical = tag ? `${siteUrl}/iphone?tag=${tag}` : `${siteUrl}/iphone`;
 
@@ -217,7 +217,7 @@ export default async function IphonePage({ searchParams }: PageProps) {
               so you get maximum sharpness without jagged edges or compression artefacts.
             </p>
             <p>
-              Every wallpaper is available in HD. No watermarks.
+              Every wallpaper is available in HD.
               Tap any image to view it full-size and download directly to your Photos library.
               New collections drop regularly.
             </p>
@@ -247,7 +247,7 @@ export default async function IphonePage({ searchParams }: PageProps) {
               padding: "5px 12px",
               background: "rgba(255,46,158,0.08)",
               boxShadow: "0 0 12px rgba(255,46,158,0.15)",
-            }}>★ Certified Heat</span>
+ }}> Certified Heat</span>
             <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, rgba(255,46,158,0.35), transparent)" }} />
           </div>
           <IphoneImageGrid
@@ -266,14 +266,14 @@ export default async function IphonePage({ searchParams }: PageProps) {
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {dbError ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Something went wrong</h2>
             <p className="hw-coming-soon__sub">Could not load wallpapers. Please try again shortly.</p>
           </div>
         ) : images.length === 0 ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">

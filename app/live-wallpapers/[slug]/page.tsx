@@ -331,7 +331,7 @@ export default function LiveWallpaperPlayerPage() {
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
-        {soundEnabled ? "🔊" : "🔇"}
+ {soundEnabled ? "" : ""}
       </button>
 
       {/* Swipe hint */}
@@ -490,7 +490,7 @@ export default function LiveWallpaperPlayerPage() {
                       marginBottom: "6px",
                     }}
                   >
-                    🎵 has sound — tap 🔊
+ has sound — tap 
                   </span>
                 )}
 
@@ -524,7 +524,7 @@ export default function LiveWallpaperPlayerPage() {
                 />
                 <ActionBtn
                   label={isFav ? "Saved" : "Save"}
-                  icon={isFav ? "❤️" : "🤍"}
+ icon={isFav ? "" : ""}
                   bg={isFav ? "rgba(255,46,158,0.85)" : "rgba(255,255,255,0.12)"}
                   onClick={() => toggleFavorite(item.id)}
                 />

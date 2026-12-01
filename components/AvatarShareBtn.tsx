@@ -15,7 +15,7 @@ export default function AvatarShareBtn({ url, title }: Props) {
         // brief visual feedback via DOM (no state needed)
         const btn = document.activeElement as HTMLElement;
         const orig = btn?.textContent;
-        if (btn && orig) { btn.textContent = "✓ Copied"; setTimeout(() => { btn.textContent = orig; }, 1500); }
+ if (btn && orig) { btn.textContent = " Copied"; setTimeout(() => { btn.textContent = orig; }, 1500); }
       }
     } catch {}
   }

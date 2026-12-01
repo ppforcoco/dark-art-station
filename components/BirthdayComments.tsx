@@ -135,7 +135,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
           gap: "0.75rem",
           marginBottom: "0.5rem",
         }}>
-          <span style={{ color: "#c97b3e", fontSize: "1.2rem" }}>✦</span>
+ <span style={{ color: "#c97b3e", fontSize: "1.2rem"}}></span>
           <h2 style={{
             fontFamily: "var(--font-cinzel, serif)",
             fontSize: "clamp(1.1rem, 3vw, 1.4rem)",
@@ -147,7 +147,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
           }}>
             Comments
           </h2>
-          <span style={{ color: "#c97b3e", fontSize: "1.2rem" }}>✦</span>
+ <span style={{ color: "#c97b3e", fontSize: "1.2rem"}}></span>
         </div>
         <p style={{
           color: "#7a6a5a",
@@ -190,7 +190,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
             textTransform: "uppercase",
             whiteSpace: "nowrap",
           }}>
-            👑 Top Comment
+ Top Comment
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
             <div style={{ flex: 1 }}>
@@ -231,7 +231,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
                 flexShrink: 0,
               }}
             >
-              <span>♥</span>
+ <span></span>
               <span style={{ fontFamily: "var(--font-space, monospace)", fontSize: "0.7rem" }}>
                 {topComment.likes}
               </span>
@@ -291,7 +291,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
                   flexShrink: 0,
                 }}
               >
-                <span>♥</span>
+ <span></span>
                 <span style={{ fontFamily: "var(--font-space, monospace)", fontSize: "0.65rem" }}>
                   {comment.likes}
                 </span>
@@ -309,7 +309,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
           fontSize: "0.9rem",
           padding: "1.5rem 0",
         }}>
-          No comments yet. Be the first ✦ ✦
+ No comments yet. Be the first 
         </p>
       )}
 
@@ -338,7 +338,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
             borderRadius: "2px",
           }}>
             <p style={{ color: "#ffd23f", fontSize: "1rem", margin: "0 0 0.4rem", fontFamily: "var(--font-cinzel, serif)" }}>
-              ✦ Comment Received ✦
+ Comment Received 
             </p>
             <p style={{ color: "#7a6a5a", fontSize: "0.85rem", margin: 0, fontStyle: "italic" }}>
               Your comment is awaiting approval and will appear soon.
@@ -452,7 +452,7 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
                 width: "100%",
               }}
             >
-              {submitting ? "Sending..." : "✦ Post Comment ✦"}
+ {submitting ? "Sending..." : " Post Comment "}
             </button>
           </div>
         )}

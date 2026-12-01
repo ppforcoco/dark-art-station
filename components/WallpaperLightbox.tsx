@@ -35,6 +35,8 @@ export type LightboxImage = {
   downloadHref?: string | null;
   altText?: string | null;
   deviceType?: string | null; // IPHONE | ANDROID | PC
+  /** Square avatars render in natural mode (no phone/PC frame, never cropped). */
+  isAvatar?: boolean;
   collectionTitle?: string | null;
   collectionSlug?: string | null;
 };
@@ -177,23 +179,36 @@ export default function LightboxProvider({
               <div className="lb-media-count">
                 {list && list.length > 1 ? `${index + 1} / ${list.length}` : "4K"}
               </div>
-              <div
-                className={
-                  current.deviceType === "PC" ? "lb-frame lb-frame--pc" : "lb-frame lb-frame--mobile"
-                }
-              >
-                {current.deviceType !== "PC" && (
-                  <div className="lb-frame-notch" aria-hidden="true" />
-                )}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={current.imageUrl}
-                  alt={current.altText ?? current.title}
-                  className="lb-frame-img"
-                  loading="eager"
-                />
-                <div className="lb-frame-glass" aria-hidden="true" />
-              </div>
+              {current.isAvatar ? (
+                /* Square PFPs: show the full image, never crop it into a frame. */
+                <div className="lb-natural">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={current.imageUrl}
+                    alt={current.altText ?? current.title}
+                    className="lb-natural__img"
+                    loading="eager"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={
+                    current.deviceType === "PC" ? "lb-frame lb-frame--pc" : "lb-frame lb-frame--mobile"
+                  }
+                >
+                  {current.deviceType !== "PC" && (
+                    <div className="lb-frame-notch" aria-hidden="true" />
+                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={current.imageUrl}
+                    alt={current.altText ?? current.title}
+                    className="lb-frame-img"
+                    loading="eager"
+                  />
+                  <div className="lb-frame-glass" aria-hidden="true" />
+                </div>
+              )}
 
               {list && list.length > 1 && (
                 <>
@@ -224,9 +239,7 @@ export default function LightboxProvider({
                 className="lb-close"
                 aria-label="Close"
                 onClick={close}
-              >
-                ✕
-              </button>
+              >&times;</button>
 
               <p className="lb-eyebrow">
                 {current.deviceType
@@ -256,8 +269,8 @@ export default function LightboxProvider({
                 />
               ) : (
                 <p className="lb-desc lb-desc--empty">
-                  Free 4K wallpaper — tap download and set it as your lock
-                  screen or home screen background.
+                  Tap download and set it as your lock screen or home
+                  screen background.
                 </p>
               )}
 

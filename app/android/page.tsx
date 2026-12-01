@@ -29,12 +29,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Android Wallpapers 4K — Free HD Downloads${pageLabel} | MR4K WALLS`
+    ? `Dark #${tag} Android Wallpapers 4K${pageLabel} | MR4K WALLS`
     : `Black Android Wallpapers 4K — Dark AMOLED Lock Screen Backgrounds | MR4K WALLS`;
 
   const description = tag
-    ? `Free 4K dark wallpapers for Android tagged #${tag}. Black AMOLED lock screen & home screen backgrounds for Samsung, Pixel & OnePlus — download instantly.`
-    : "Free black Android wallpapers in 4K — AMOLED lock screen backgrounds with deep blacks and zero battery drain. Dark, gangster, ghost & anime art for Samsung, Pixel, OnePlus.";
+    ? `4K dark wallpapers for Android tagged #${tag}. Black AMOLED lock screen & home screen backgrounds for Samsung, Pixel & OnePlus.`
+    : "Black Android wallpapers in 4K — AMOLED lock screen backgrounds with deep blacks and zero battery drain. Dark, gangster, ghost & anime art for Samsung, Pixel, OnePlus.";
 
   const canonical = tag ? `${siteUrl}/android?tag=${tag}` : `${siteUrl}/android`;
 
@@ -216,7 +216,7 @@ export default async function AndroidPage({ searchParams }: PageProps) {
             </p>
             <p>
               Download is instant — tap any image, tap download, and it saves directly to your
-              gallery. No watermarks, no limits.
+              gallery, updated weekly.
             </p>
             <div className="device-page-guide-link">
               <span>Need help setting it up?</span>
@@ -244,7 +244,7 @@ export default async function AndroidPage({ searchParams }: PageProps) {
               padding: "5px 12px",
               background: "rgba(255,46,158,0.08)",
               boxShadow: "0 0 12px rgba(255,46,158,0.15)",
-            }}>★ Certified Heat</span>
+ }}> Certified Heat</span>
             <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, rgba(255,46,158,0.35), transparent)" }} />
           </div>
           <IphoneImageGrid
@@ -263,14 +263,14 @@ export default async function AndroidPage({ searchParams }: PageProps) {
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {dbError ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Something went wrong</h2>
             <p className="hw-coming-soon__sub">Could not load wallpapers. Please try again shortly.</p>
           </div>
         ) : images.length === 0 ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">

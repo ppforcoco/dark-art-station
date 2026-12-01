@@ -41,7 +41,7 @@ function KeepExploringBar({ visible }: { visible: boolean }) {
   return (
     <div className="keep-exploring-bar" role="complementary" aria-label="Keep exploring">
       <div className="keep-exploring-inner">
-        <span className="keep-exploring-text">🔥 Like this? Explore more dark wallpapers</span>
+ <span className="keep-exploring-text"> Like this? Explore more dark wallpapers</span>
         <div className="keep-exploring-links">
           <Link prefetch={false} href="/iphone"  className="keep-exploring-link">iPhone</Link>
           <Link prefetch={false} href="/android" className="keep-exploring-link">Android</Link>
@@ -54,7 +54,7 @@ function KeepExploringBar({ visible }: { visible: boolean }) {
           onClick={() => setDismissed(true)}
           aria-label="Dismiss"
         >
-          ✕
+ 
         </button>
       </div>
     </div>
@@ -116,9 +116,9 @@ export default function DownloadButton({ href, slug, viewCount, downloadCount, l
   }
 
   const resolvedLabel = children
-    ? (state === "loading" ? "Preparing…" : state === "done" ? "✓ Download Started" : children)
+ ? (state === "loading" ? "Preparing…" : state === "done" ? " Download Started" : children)
     : (state === "loading" ? "Preparing…"
-      : state === "done"   ? "✓ Download Started"
+ : state === "done" ? " Download Started"
       : label              ?? "↓ Download 4K");
 
   const bgColor =
@@ -183,10 +183,10 @@ export default function DownloadButton({ href, slug, viewCount, downloadCount, l
         <div className="download-stats-row">
           <span style={{ display: "flex", gap: "12px" }}>
             <span className="download-stat">↓ {fmtCount(displayDownloads)} downloads</span>
-            <span className="download-stat">👁 {fmtCount(displayViews)} views</span>
+ <span className="download-stat"> {fmtCount(displayViews)} views</span>
           </span>
           {state === "done" && (
-            <span className="download-saved-msg">✓ Saved</span>
+ <span className="download-saved-msg"> Saved</span>
           )}
         </div>
       </div>

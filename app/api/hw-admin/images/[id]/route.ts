@@ -82,7 +82,7 @@ export async function PATCH(
     });
 
     // Revalidate all correct image pages
-    revalidatePath("/avatars");
+    revalidatePath("/pfp");
     revalidatePath(`/pc/${updated.slug}`);
     revalidatePath(`/iphone/${updated.slug}`);
     revalidatePath(`/android/${updated.slug}`);

@@ -10,13 +10,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const DEFAULT_TEMPLATE = `<h3>{TITLE} — Free 4K Wallpaper Download</h3>
-<p><span style="color:#ff2e9e;"><strong>{TITLE}</strong></span> is a free 4K wallpaper from MR4K Walls — dark, high-contrast art built for crisp lock screens and home screens.</p>
+const DEFAULT_TEMPLATE = `<h3>{TITLE} — 4K Wallpaper</h3>
+<p><span style="color:#ff2e9e;"><strong>{TITLE}</strong></span> is a 4K wallpaper from MR4K Walls — dark, high-contrast art built for crisp lock screens and home screens.</p>
 <p>{DEVICE_LINE}</p>
 <ul>
 <li><strong>Resolution:</strong> 4K ultra HD — sharp on every display</li>
 <li><strong>Best for:</strong> lock screen wallpaper, home screen wallpaper, AMOLED backgrounds</li>
-<li><strong>Download:</strong> free, no watermark, no signup</li>
+<li><strong>Download:</strong> instant, full resolution</li>
 </ul>
 <p>Tap the download button to save <em>{TITLE}</em> in full quality, then set it as your lock screen or home screen background.</p>`;
 
@@ -75,7 +75,7 @@ export default function ImportPage() {
   async function handleImport() {
     const list = urls.split("\n").map((u) => u.trim()).filter(Boolean);
     if (list.length === 0) {
-      setLog((l) => [...l, "⚠ Paste at least one image URL first."]);
+ setLog((l) => [...l, " Paste at least one image URL first."]);
       return;
     }
     setBusy(true);
@@ -94,18 +94,18 @@ export default function ImportPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setLog((l) => [...l, `✗ ${data.error ?? "Import failed"}`]);
+ setLog((l) => [...l, ` ${data.error ?? "Import failed"}`]);
       } else {
         setLog((l) => [
           ...l,
-          `✓ Imported ${data.importedCount}, failed ${data.failedCount}.`,
+ ` Imported ${data.importedCount}, failed ${data.failedCount}.`,
           ...((data.imported ?? []).map((i: { slug: string }) => `   + /${i.slug}`)),
-          ...((data.failed ?? []).map((f: { url: string; error: string }) => `   ✗ ${f.url} — ${f.error}`)),
+ ...((data.failed ?? []).map((f: { url: string; error: string }) => ` ${f.url} — ${f.error}`)),
         ]);
         setUrls("");
       }
     } catch {
-      setLog((l) => [...l, "✗ Network error — check the server logs."]);
+ setLog((l) => [...l, " Network error — check the server logs."]);
     }
     setBusy(false);
   }
@@ -221,7 +221,7 @@ export default function ImportPage() {
         {log.length > 0 && (
           <section style={{ marginTop: 26, padding: 16, background: "#120826", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, maxHeight: 320, overflowY: "auto" }}>
             {log.map((line, i) => (
-              <p key={i} style={{ margin: "3px 0", fontSize: "0.68rem", color: line.startsWith("✗") ? "#ff2e9e" : line.startsWith("✓") ? "#7dd87d" : "#af98cf", whiteSpace: "pre-wrap" }}>
+ <p key={i} style={{ margin: "3px 0", fontSize: "0.68rem", color: line.startsWith("") ? "#ff2e9e" : line.startsWith("") ? "#7dd87d" : "#af98cf", whiteSpace: "pre-wrap"}}>
                 {line}
               </p>
             ))}

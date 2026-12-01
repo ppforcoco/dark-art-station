@@ -93,7 +93,7 @@ export default async function CollectionsPage() {
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {collections.length === 0 ? (
           <div className="hw-coming-soon" style={{ marginTop: "60px" }}>
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">Dark collections are being assembled. Check back soon.</p>
@@ -159,7 +159,7 @@ export default async function CollectionsPage() {
                               alignItems: "center", justifyContent: "center",
                               height: "100%", gap: "0.5rem",
                             }}>
-                              <span style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>{col.icon ?? "🖤"}</span>
+ <span style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)"}}>{col.icon ?? ""}</span>
                               <span style={{ fontSize: "0.6rem", letterSpacing: "0.12em", color: "rgba(255,255,255,0.3)", textTransform: "uppercase" }}>
                                 {hasImages ? col.tag : "Coming Soon"}
                               </span>

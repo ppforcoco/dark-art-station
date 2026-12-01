@@ -65,7 +65,7 @@ export default function FavoritesPage() {
 
         /* Empty state */
         <div className="fav-empty">
-          <span className="fav-empty-icon">🖤</span>
+ <span className="fav-empty-icon"></span>
           <h2 className="fav-empty-title">No saved wallpapers yet</h2>
           <p className="fav-empty-sub">
             Tap the heart on any wallpaper to save it here — your saves stay private on this device.
@@ -117,7 +117,7 @@ export default function FavoritesPage() {
                           onClick={() => handleRemove(item)}
                           aria-label="Remove from favorites"
                         >
-                          ✕
+                          &times;
                         </button>
                       </div>
                     </div>
@@ -155,7 +155,7 @@ export default function FavoritesPage() {
                           onClick={() => handleRemove(item)}
                           aria-label="Remove from favorites"
                         >
-                          ✕
+                          &times;
                         </button>
                       </div>
                     </div>
@@ -171,7 +171,7 @@ export default function FavoritesPage() {
       {showClearDialog && (
         <div className="fav-dialog-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setShowClearDialog(false); }}>
           <div className="fav-dialog" role="dialog" aria-modal="true" aria-labelledby="fav-dialog-title">
-            <span className="fav-dialog-icon">🖤</span>
+ <span className="fav-dialog-icon"></span>
             <h2 className="fav-dialog-title" id="fav-dialog-title">Clear All Saved Wallpapers?</h2>
             <p className="fav-dialog-body">
               This will remove all {items.length} saved wallpaper{items.length !== 1 ? "s" : ""} from your collection. This action cannot be undone.

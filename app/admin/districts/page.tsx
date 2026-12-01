@@ -14,7 +14,7 @@ const DISTRICTS = [
     id: "classic",
     tag: "classic-district",
     label: "The Classic District",
-    emoji: "🏚️",
+ emoji: "",
     desc: "Old houses, vintage portraits, Victorian furniture & traditional dark elegance.",
     accent: "#8B6914",
   },
@@ -22,7 +22,7 @@ const DISTRICTS = [
     id: "city",
     tag: "city-center",
     label: "The City Center",
-    emoji: "🌆",
+ emoji: "",
     desc: "Rainy streets, dark skyscrapers, neon signs & back alleys.",
     accent: "#1a6ecf",
   },
@@ -30,7 +30,7 @@ const DISTRICTS = [
     id: "bone",
     tag: "bone-street",
     label: "Bone Street",
-    emoji: "💀",
+ emoji: "",
     desc: "Skulls, skeletons & anatomical art.",
     accent: "#c0c0c0",
   },
@@ -38,7 +38,7 @@ const DISTRICTS = [
     id: "nature",
     tag: "nature-trail",
     label: "The Nature Trail",
-    emoji: "🌲",
+ emoji: "",
     desc: "Dark forests, fog-covered mountains, dead trees & winter landscapes.",
     accent: "#2d6a4f",
   },
@@ -54,7 +54,7 @@ const DISTRICTS = [
     id: "character",
     tag: "character-ward",
     label: "The Character Ward",
-    emoji: "🎭",
+ emoji: "",
     desc: "Hooded figures, masks, shadow people & dark armor illustrations.",
     accent: "#8b2fd9",
   },
@@ -133,7 +133,7 @@ export default function AdminDistrictsPage() {
         throw new Error(err.message ?? "Upload failed");
       }
       const result = await res.json();
-      setUploadStatus(`✓ Uploaded ${result.count} image${result.count !== 1 ? "s" : ""}`);
+ setUploadStatus(` Uploaded ${result.count} image${result.count !== 1 ? "s" : ""}`);
       await fetchDistrict(activeDistrict);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Upload failed";
@@ -250,7 +250,7 @@ export default function AdminDistrictsPage() {
           {/* Upload zone */}
           <div className="dt-admin-upload-zone">
             <div className="dt-admin-upload-zone__inner">
-              <span className="dt-admin-upload-zone__icon">📁</span>
+ <span className="dt-admin-upload-zone__icon"></span>
               <div className="dt-admin-upload-zone__text">
                 <strong>Drop images here</strong> or click to browse
                 <br />
@@ -276,7 +276,7 @@ export default function AdminDistrictsPage() {
             )}
             {uploadError && (
               <p className="dt-admin-upload-zone__status dt-admin-upload-zone__status--err">
-                ✗ {uploadError}
+ {uploadError}
               </p>
             )}
           </div>
@@ -330,7 +330,7 @@ export default function AdminDistrictsPage() {
 
                     {/* Selection checkbox overlay */}
                     <div className="dt-admin-img-card__check-overlay">
-                      <span className="dt-admin-img-card__check">{selected ? "✓" : ""}</span>
+ <span className="dt-admin-img-card__check">{selected ? "" : ""}</span>
                     </div>
 
                     {/* Info bar */}

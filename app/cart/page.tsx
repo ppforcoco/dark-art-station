@@ -23,7 +23,7 @@ export default function CartPage() {
 
         {items.length === 0 ? (
           <div className="hw-coming-soon" style={{ marginTop: "20px" }}>
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <h2 className="hw-coming-soon__title">Your cart is empty</h2>
             <p className="hw-coming-soon__sub" style={{ marginBottom: "20px" }}>
               Haunt your pockets and your walls.

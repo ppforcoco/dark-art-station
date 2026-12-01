@@ -174,14 +174,14 @@ export default async function AndroidHomeScreenPage({ searchParams }: PageProps)
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {dbError ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Something went wrong</h2>
             <p className="hw-coming-soon__sub">Could not load wallpapers. Please try again shortly.</p>
           </div>
         ) : images.length === 0 ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">
@@ -252,7 +252,7 @@ export default async function AndroidHomeScreenPage({ searchParams }: PageProps)
           text-align: center;
         }
         .device-page-description::before {
-          content: "✦";
+ content: "";
           display: block;
           color: #ffd23f;
           font-size: 0.9rem;

@@ -25,19 +25,19 @@ const AVATAR_CARD_STYLES = `
     .hw-avatars-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   }
   .hw-avatar-card {
-    background: #211038;
-    border: 1px solid #341a63;
+    background: var(--bg-secondary, #fff);
+    border: 1px solid var(--border-dim, #e3e6ea);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .hw-avatar-card:hover {
-    border-color: rgba(255,46,158,0.45);
-    box-shadow: 0 0 16px rgba(255,46,158,0.1);
+    border-color: rgba(37,99,235,0.45);
+    box-shadow: 0 0 16px rgba(37,99,235,0.12);
   }
   .hw-avatar-card__img-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #150a2a;
+    background: var(--ash, #eef0f3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,7 +145,7 @@ export const metadata: Metadata = {
     title: "Matching PFP 2026 | Dark Matching Avatars for Best Friends & Couples",
     description:
       "Matching pfp sets built for two. Download paired dark-aesthetic avatars for Discord, WhatsApp, and Steam — one for you, one for them.",
-    url: `${SITE_URL}/avatars/matching-pfp`,
+    url: `${SITE_URL}/pfp/matching-pfp`,
     siteName: "MR4K Walls",
     type: "website",
   },
@@ -154,7 +154,7 @@ export const metadata: Metadata = {
     title: "Matching PFP 2026 | Dark Matching Avatars for Best Friends & Couples",
     description: "Matching pfp sets built for two. One for you, one for them.",
   },
-  alternates: { canonical: `${SITE_URL}/avatars/matching-pfp` },
+  alternates: { canonical: `${SITE_URL}/pfp/matching-pfp` },
 };
 
 interface PairFrame { id: string; src: string; label: string }
@@ -200,12 +200,12 @@ export default async function MatchingAvatarsPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Matching PFP | MR4K Walls",
-    url: `${SITE_URL}/avatars/matching-pfp`,
+    url: `${SITE_URL}/pfp/matching-pfp`,
     numberOfItems: pairs.length,
     itemListElement: pairs.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${SITE_URL}/avatars/matching-pfp`,
+      url: `${SITE_URL}/pfp/matching-pfp`,
       name: p.title,
       image: p.frames[0]?.src,
     })),
@@ -216,7 +216,7 @@ export default async function MatchingAvatarsPage() {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Avatars", href: "/avatars" },
+          { label: "PFPs", href: "/pfp" },
           { label: "Matching PFP" },
         ]}
       />
@@ -224,7 +224,7 @@ export default async function MatchingAvatarsPage() {
       <section className="hw-match-hero">
         <div className="hw-match-hero__inner">
           <span className="hw-match-pill">Matching PFP</span>
-          <h1 className="hw-match-title">Matching PFP. One for you. One for them. Both haunted.</h1>
+          <h1 className="hw-match-title">Matching PFP. One for you. One for them.</h1>
           <p className="hw-match-desc">
             Download both. Set one each. No explanation needed.
           </p>
@@ -234,13 +234,13 @@ export default async function MatchingAvatarsPage() {
       <section className="hw-match-section">
         {dbError ? (
           <div className="hw-avatars-empty">
-            <div className="hw-avatars-empty__sigil">✦ ☽ ✦</div>
+            
             <h2 className="hw-avatars-empty__title">Something went wrong</h2>
             <p className="hw-avatars-empty__sub">Couldn&apos;t load matching avatars right now. Try again shortly.</p>
           </div>
         ) : pairs.length === 0 ? (
           <div className="hw-avatars-empty">
-            <div className="hw-avatars-empty__sigil">✦ ☽ ✦</div>
+            
             <h2 className="hw-avatars-empty__title">Coming soon</h2>
             <p className="hw-avatars-empty__sub">New matching pairs drop occasionally. Check back soon.</p>
           </div>

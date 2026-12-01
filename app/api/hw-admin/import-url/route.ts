@@ -68,13 +68,13 @@ function buildDescription(title: string, deviceType: string | null, template: st
       .replace(/\{DEVICE\}/g, deviceType ? titleize(deviceType.toLowerCase()) : "every screen");
   }
   return [
-    `<h3>${title} — Free 4K Wallpaper Download</h3>`,
-    `<p><span style="color:#ff2e9e;"><strong>${title}</strong></span> is a free 4K wallpaper from MR4K Walls — dark, high-contrast art built for crisp lock screens and home screens.</p>`,
+    `<h3>${title} — 4K Wallpaper</h3>`,
+    `<p><span style="color:#ff2e9e;"><strong>${title}</strong></span> is a 4K wallpaper from MR4K Walls — dark, high-contrast art built for crisp lock screens and home screens.</p>`,
     `<p>${deviceLine(deviceType)}</p>`,
     `<ul>`,
     `<li><strong>Resolution:</strong> 4K ultra HD — sharp on every display</li>`,
     `<li><strong>Best for:</strong> lock screen wallpaper, home screen wallpaper, AMOLED backgrounds</li>`,
-    `<li><strong>Download:</strong> free, no watermark, no signup</li>`,
+    `<li><strong>Download:</strong> instant, full resolution</li>`,
     `</ul>`,
     `<p>Tap the download button to save <em>${title}</em> in full quality, then set it as your lock screen or home screen background.</p>`,
   ].join("\n");
@@ -177,8 +177,8 @@ export async function POST(req: NextRequest) {
 
         // ── Required fields, all filled ────────────────────────────────────
         const descriptionHtml = buildDescription(title, deviceType, template);
-        const altText = `${title} — free 4K dark wallpaper for iPhone, Android & PC lock screen and home screen`.slice(0, 150);
-        const metaDescription = `${title} in 4K — free download. Dark lock screen & home screen wallpaper for iPhone, Android & PC. No watermark.`.slice(0, 155);
+        const altText = `${title} — 4K dark wallpaper for iPhone, Android & PC lock screen and home screen`.slice(0, 150);
+        const metaDescription = `${title} in 4K. Dark lock screen & home screen wallpaper for iPhone, Android & PC.`.slice(0, 155);
         const tags = Array.from(new Set([...defaultTags(deviceType), ...extraTags]));
 
         const image = await db.image.create({

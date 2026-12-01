@@ -12,10 +12,10 @@ interface Props {
 type ReactionKey = "skull" | "fire" | "heart" | "thumbsdown";
 
 const REACTIONS: { key: ReactionKey; label: string; emoji: string; baseMin: number; baseMax: number; zeroChance: number }[] = [
-  { key: "skull",      label: "Dead",    emoji: "💀", baseMin: 12, baseMax: 24, zeroChance: 0.08 },
-  { key: "fire",       label: "Fire",    emoji: "🔥", baseMin: 8,  baseMax: 15, zeroChance: 0.12 },
-  { key: "heart",      label: "Love",    emoji: "❤️", baseMin: 5,  baseMax: 10, zeroChance: 0.15 },
-  { key: "thumbsdown", label: "Meh",     emoji: "👎", baseMin: 0,  baseMax: 4,  zeroChance: 0.30 },
+ { key: "skull", label: "Dead", emoji: "", baseMin: 12, baseMax: 24, zeroChance: 0.08 },
+ { key: "fire", label: "Fire", emoji: "", baseMin: 8, baseMax: 15, zeroChance: 0.12 },
+ { key: "heart", label: "Love", emoji: "", baseMin: 5, baseMax: 10, zeroChance: 0.15 },
+ { key: "thumbsdown", label: "Meh", emoji: "", baseMin: 0, baseMax: 4, zeroChance: 0.30 },
 ];
 
 function seededRand(seed: string, salt: number): number {

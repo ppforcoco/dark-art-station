@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         title:       title.trim(),
         slug:        slug.trim(),
         category:    category?.trim()  || "General",
-        icon:        icon?.trim()      || "🖤",
+ icon: icon?.trim() || "",
         bgClass:     bgClass?.trim()   || "p-bg-1",
         tag:         tag?.trim()       || "Collection",
         featured:    featured === true,

@@ -195,7 +195,7 @@ function ResizerTool() {
         </div>
 
         <button className="tool-action" onClick={download}>
-          {done ? "✓ Downloaded!" : `↓ Download for ${preset.label}`}
+ {done ? " Downloaded!" : `↓ Download for ${preset.label}`}
         </button>
       </>}
     </div>
@@ -273,7 +273,7 @@ function DarkenerTool() {
           </div>
         ) : (
           <div className="tool-drop-empty">
-            <span className="tool-drop-icon">🎨</span>
+ <span className="tool-drop-icon"></span>
             <p className="tool-drop-label">Drop image here or click to upload</p>
             <p className="tool-drop-sub">Any image — add a dark overlay instantly</p>
           </div>
@@ -325,7 +325,7 @@ function DarkenerTool() {
         </div>
 
         <button className="tool-action" onClick={download}>
-          {done ? "✓ Downloaded!" : "↓ Download Darkened Image"}
+ {done ? " Downloaded!" : "↓ Download Darkened Image"}
         </button>
       </>}
     </div>
@@ -430,7 +430,7 @@ function UpscalerTool() {
           </div>
         ) : (
           <div className="tool-drop-empty">
-            <span className="tool-drop-icon">🔍</span>
+ <span className="tool-drop-icon"></span>
             <p className="tool-drop-label">Drop image here or click to upload</p>
             <p className="tool-drop-sub">JPG · PNG · WEBP — enlarged on your device</p>
           </div>
@@ -476,7 +476,7 @@ function UpscalerTool() {
             disabled={status === "processing"}
           >
             {status === "processing" ? "⏳ Upscaling…"
-              : status === "done"      ? "✓ Downloaded!"
+ : status === "done" ? " Downloaded!"
               : `↑ Enlarge ${factor}× & Download`}
           </button>
         </>
@@ -623,7 +623,7 @@ function TextTool() {
           </div>
         ) : (
           <div className="tool-drop-empty">
-            <span className="tool-drop-icon">✦</span>
+ <span className="tool-drop-icon"></span>
             <p className="tool-drop-label">Drop image here or click to upload</p>
             <p className="tool-drop-sub">Add your text on top of any image</p>
           </div>
@@ -732,7 +732,7 @@ function TextTool() {
         </div>
 
         <button className="tool-action" onClick={download}>
-          {done ? "✓ Downloaded!" : "↓ Download with Text"}
+ {done ? " Downloaded!" : "↓ Download with Text"}
         </button>
       </>}
     </div>
@@ -801,7 +801,7 @@ function BlurTool() {
           </div>
         ) : (
           <div className="tool-drop-empty">
-            <span className="tool-drop-icon">🌫</span>
+ <span className="tool-drop-icon"></span>
             <p className="tool-drop-label">Drop image here or click to upload</p>
             <p className="tool-drop-sub">Create frosted glass wallpaper effects</p>
           </div>
@@ -829,7 +829,7 @@ function BlurTool() {
         </div>
 
         <button className="tool-action" onClick={download}>
-          {done ? "✓ Downloaded!" : "↓ Download Blurred Image"}
+ {done ? " Downloaded!" : "↓ Download Blurred Image"}
         </button>
       </>}
     </div>
@@ -944,14 +944,14 @@ function SplitTool() {
 
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           <button className="tool-action" onClick={() => downloadSplit("lock")}>
-            {done === "lock" ? "✓ Downloaded!" : "↓ Lock Screen"}
+ {done === "lock" ? " Downloaded!" : "↓ Lock Screen"}
           </button>
           <button className="tool-action" onClick={() => downloadSplit("home")}>
-            {done === "home" ? "✓ Downloaded!" : "↓ Home Screen"}
+ {done === "home" ? " Downloaded!" : "↓ Home Screen"}
           </button>
           <button className="tool-action" style={{ background: "#341a63", borderColor: "#341a63" }}
             onClick={() => downloadSplit("both")}>
-            {done === "both" ? "✓ Both Downloaded!" : "↓ Download Both"}
+ {done === "both" ? " Both Downloaded!" : "↓ Download Both"}
           </button>
         </div>
       </>}
@@ -1046,7 +1046,7 @@ function OledTool() {
       </div>
 
       <div className="oled-tip">
-        <span className="oled-tip-icon">⚡</span>
+ <span className="oled-tip-icon"></span>
         <div>
           <p className="oled-tip-title">Get True Black Wallpapers</p>
           <p className="oled-tip-body">All wallpapers on this site use deep blacks and dark tones, making them naturally OLED-efficient. 
@@ -1127,7 +1127,7 @@ function LockScreenTool() {
           alignItems: "center",
           gap: "10px",
         }}>
-          <span style={{ fontSize: "1.1rem" }}>📱</span>
+ <span style={{ fontSize: "1.1rem"}}></span>
           <div>
             <p style={{ fontFamily: "var(--font-space), monospace", fontSize: "0.52rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#ff2e9e", margin: "0 0 2px" }}>Previewing</p>
             <p style={{ fontFamily: "var(--font-cormorant), serif", fontSize: "0.95rem", color: "#f6ecff", margin: 0, fontStyle: "italic" }}>{imgTitle}</p>
@@ -1152,9 +1152,9 @@ function LockScreenTool() {
           <input id="ls-input" type="file" accept="image/*" style={{ display: "none" }}
             onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
           <div className="tool-drop-empty">
-            <span className="tool-drop-icon">📱</span>
+ <span className="tool-drop-icon"></span>
             <p className="tool-drop-label">Drop wallpaper here or click to upload</p>
-            <p className="tool-drop-sub">Or click "📱 Preview" on any wallpaper on the site</p>
+ <p className="tool-drop-sub">Or click " Preview" on any wallpaper on the site</p>
           </div>
         </div>
       )}
@@ -1256,7 +1256,7 @@ function LockScreenTool() {
               display: "flex", alignItems: "center", gap: 8 * scale,
               zIndex: 6,
             }}>
-              <div style={{ width: 22 * scale, height: 22 * scale, background: "#ff2e9e", borderRadius: 6 * scale, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 * scale }}>👻</div>
+ <div style={{ width: 22 * scale, height: 22 * scale, background: "#ff2e9e", borderRadius: 6 * scale, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 * scale }}></div>
               <div style={{ display: "flex", flexDirection: "column", gap: 1 * scale }}>
                 <span style={{ fontFamily: "system-ui", fontSize: 10 * scale, fontWeight: 600, color: "#fff" }}>MR4K Walls</span>
                 <span style={{ fontFamily: "system-ui", fontSize: 9 * scale, color: "rgba(255,255,255,0.7)" }}>New wallpaper: something watches.</span>
@@ -1273,7 +1273,7 @@ function LockScreenTool() {
               display: "flex", justifyContent: "space-around",
               zIndex: 6,
             }}>
-              {["📷","📞","📩","🌐"].map((icon, i) => (
+ {["","","",""].map((icon, i) => (
                 <div key={i} style={{
                   width: 44 * scale, height: 44 * scale,
                   background: "rgba(30,28,40,0.75)",
@@ -1363,7 +1363,7 @@ function CursedNameTool() {
     ctx.font = "28px monospace";
     ctx.fillStyle = "rgba(255,46,158,0.7)";
     ctx.letterSpacing = "0.3em";
-    ctx.fillText("✦ HAUNTED NAME ✦", 540, 860);
+ ctx.fillText(" HAUNTED NAME ", 540, 860);
 
     // Footer
     ctx.font = "22px monospace";
@@ -1417,7 +1417,7 @@ function CursedNameTool() {
           <canvas ref={canvasRef} style={{ display:"none" }} />
 
           <button className="tool-action" onClick={download}>
-            {done ? "✓ Downloaded!" : "↓ Download as Wallpaper (1080×1920)"}
+ {done ? " Downloaded!" : "↓ Download as Wallpaper (1080×1920)"}
           </button>
         </>
       )}
@@ -1610,10 +1610,10 @@ function CollageTool() {
         <div className="tool-section">
           <div style={{ display:"flex", gap:"10px", flexWrap:"wrap" }}>
             <button className="tool-action" style={{ background:"#341a63", borderColor:"#341a63" }} onClick={buildPreview} disabled={previewing}>
-              {previewing ? "⏳ Rendering…" : "👁 Preview Collage"}
+ {previewing ? "⏳ Rendering…" : " Preview Collage"}
             </button>
             <button className="tool-action" onClick={download}>
-              {done ? "✓ Downloaded!" : `↓ Download ${currentLayout.label}`}
+ {done ? " Downloaded!" : `↓ Download ${currentLayout.label}`}
             </button>
           </div>
 
@@ -1698,13 +1698,13 @@ function TimerTool() {
       `DTSTART:${dtstart}`,
       `DTEND:${dtend}`,
       rrule,
-      "SUMMARY:👻 Change your wallpaper",
+ "SUMMARY: Change your wallpaper",
       `DESCRIPTION:Time to grab a fresh wallpaper. Browse at https://mr4kwalls.com/all — new drops every week.`,
       "URL:https://mr4kwalls.com/all",
       "BEGIN:VALARM",
       "TRIGGER:-PT0M",
       "ACTION:DISPLAY",
-      "DESCRIPTION:Change your wallpaper 👻",
+ "DESCRIPTION:Change your wallpaper ",
       "END:VALARM",
       "END:VEVENT",
       "END:VCALENDAR",
@@ -1731,7 +1731,7 @@ function TimerTool() {
 
       {/* How it works */}
       <div style={{ padding:"14px 16px", background:"rgba(255,210,63,0.07)", border:"1px solid rgba(255,210,63,0.2)", borderRadius:"6px", marginBottom:"24px", display:"flex", gap:"12px", alignItems:"flex-start" }}>
-        <span style={{ fontSize:"1.3rem", flexShrink:0 }}>📅</span>
+ <span style={{ fontSize:"1.3rem", flexShrink:0 }}></span>
         <div>
           <p style={{ fontFamily:"monospace", fontSize:"0.55rem", letterSpacing:"0.14em", textTransform:"uppercase", color:"#ffd23f", margin:"0 0 6px" }}>How it works</p>
           <p style={{ fontFamily:"monospace", fontSize:"0.6rem", color:"#c9a8e8", margin:0, lineHeight:1.8 }}>
@@ -1777,7 +1777,7 @@ function TimerTool() {
       </div>
 
       <button className="tool-action" onClick={downloadIcs}>
-        {done ? "✓ File downloaded — tap it on your phone!" : `↓ Download Calendar Reminder (${intervalLabel})`}
+ {done ? " File downloaded — tap it on your phone!" : `↓ Download Calendar Reminder (${intervalLabel})`}
       </button>
 
       <p style={{ fontFamily:"monospace", fontSize:"0.52rem", color:"#3a3452", marginTop:"14px", lineHeight:1.8 }}>
@@ -1791,16 +1791,16 @@ export default function ToolsPage() {
   const [active, setActive] = useState<ActiveTool>("resizer");
 
   const TOOLS = [
-    { id: "resizer"  as const, icon: "⬛", label: "Wallpaper Resizer", sub: "Resize to any device"  },
-    { id: "darkener" as const, icon: "🎨", label: "Color Darkener",    sub: "Darken any image"      },
-    { id: "upscaler" as const, icon: "🔍", label: "Image Enlarger",    sub: "Enlarge up to 4×"      },
-    { id: "text"     as const, icon: "✦",  label: "Add Text",          sub: "Overlay text & quotes" },
-    { id: "blur"     as const, icon: "🌫", label: "Blur Tool",         sub: "Frosted glass effect"  },
+ { id: "resizer" as const, icon: "", label: "Wallpaper Resizer", sub: "Resize to any device"},
+ { id: "darkener" as const, icon: "", label: "Color Darkener", sub: "Darken any image"},
+ { id: "upscaler" as const, icon: "", label: "Image Enlarger", sub: "Enlarge up to 4×"},
+ { id: "text" as const, icon: "", label: "Add Text", sub: "Overlay text & quotes"},
+ { id: "blur" as const, icon: "", label: "Blur Tool", sub: "Frosted glass effect"},
     { id: "split"    as const, icon: "⊟",  label: "Split Wallpaper",   sub: "Lock + home screen"    },
-    { id: "oled"     as const, icon: "🔋", label: "OLED Battery Calc", sub: "How much battery saved?" },
-    { id: "lockscreen" as const, icon: "📱", label: "Lock Screen Preview", sub: "See it before you set it" },
-    { id: "cursed-name" as const, icon: "💀", label: "Cursed Name", sub: "Your name, corrupted" },
-    { id: "collage"      as const, icon: "🖼", label: "Collage Maker", sub: "Multi-layout collages" },
+ { id: "oled" as const, icon: "", label: "OLED Battery Calc", sub: "How much battery saved?"},
+ { id: "lockscreen" as const, icon: "", label: "Lock Screen Preview", sub: "See it before you set it"},
+ { id: "cursed-name" as const, icon: "", label: "Cursed Name", sub: "Your name, corrupted"},
+ { id: "collage" as const, icon: "", label: "Collage Maker", sub: "Multi-layout collages"},
     { id: "timer"        as const, icon: "⏰", label: "Wallpaper Timer", sub: "Reminder to change it" },
   ];
 

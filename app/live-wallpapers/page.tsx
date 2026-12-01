@@ -497,10 +497,10 @@ export default function LiveWallpapersPage() {
                 {item.thumbnailUrl ? (
                   <img src={item.thumbnailUrl} alt={item.title} loading="lazy" />
                 ) : (
-                  <div className="lw-card-placeholder">🎃</div>
+ <div className="lw-card-placeholder"></div>
                 )}
                 {item.hasSound && (
-                  <span className="lw-card-sound">🔊</span>
+ <span className="lw-card-sound"></span>
                 )}
                 <div className="lw-card-overlay">
                   <p className="lw-card-title">{item.title}</p>

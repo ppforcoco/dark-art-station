@@ -109,13 +109,13 @@ export default function FeedbackWidget() {
             style={{ background: "transparent", border: "none", color: "#8670b3", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1, padding: "0 0 0 12px" }}
             aria-label="Close"
           >
-            ✕
+ 
           </button>
         </div>
 
         {step === "done" && (
           <div style={{ textAlign: "center", padding: "20px 0" }}>
-            <div style={{ fontSize: "2rem", marginBottom: "12px" }}>✓</div>
+ <div style={{ fontSize: "2rem", marginBottom: "12px"}}></div>
             <p style={{ color: "#ff2e9e", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", margin: 0 }}>
               Report received — thank you!
             </p>

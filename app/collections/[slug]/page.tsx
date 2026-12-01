@@ -168,7 +168,7 @@ export default async function CollectionPage({ params }: PageProps) {
 
   const fallbackDesc =
     `${collection.title} is a curated collection of dark art wallpapers from MR4K Walls. ` +
-    `Each piece is available as an instant download — no watermarks. ` +
+    `Each piece is available as an instant download in full resolution. ` +
     `Formatted for mobile portrait screens (9:16) and optimised for AMOLED displays.`;
 
   return (
@@ -461,7 +461,7 @@ export default async function CollectionPage({ params }: PageProps) {
             separate mobile markup was never actually necessary. ══ */}
         {mergedImages.length === 0 ? (
           <div className="hw-coming-soon">
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">Dark art is being assembled. Check back soon.</p>
@@ -515,7 +515,7 @@ export default async function CollectionPage({ params }: PageProps) {
         {/* DESCRIPTION */}
         <div className="coll-desc-section">
           <h2 className="coll-desc-heading">
-            <span className="coll-desc-accent">✦</span> About This Collection
+ <span className="coll-desc-accent"></span> About This Collection
           </h2>
           <div className="coll-desc-body">
             {collection.description ? (
@@ -543,7 +543,7 @@ export default async function CollectionPage({ params }: PageProps) {
               color: "#ffffff", marginBottom: "24px",
               display: "flex", alignItems: "center", gap: "10px",
             }}>
-              <span style={{ color: "#ff2e9e" }}>✦</span> You May Also Like
+ <span style={{ color: "#ff2e9e"}}></span> You May Also Like
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: "16px" }}>
               {relatedCollections.map((rc) => {
@@ -554,7 +554,7 @@ export default async function CollectionPage({ params }: PageProps) {
                       {thumb
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={thumb} alt={rc.thumbnailAlt ?? rc.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-                        : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,46,158,0.25)", fontSize: "2rem" }}>✦</div>
+ : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,46,158,0.25)", fontSize: "2rem"}}></div>
                       }
                     </div>
                     <span style={{ fontFamily: "monospace", fontSize: "0.48rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "#ff2e9e", display: "block", marginBottom: "4px" }}>{rc.category}</span>
@@ -581,7 +581,7 @@ function LockedOverlay() {
       gap: "8px", textAlign: "center",
       background: "rgba(10,8,16,0.5)",
     }}>
-      <span style={{ fontSize: "1.6rem" }}>🔒</span>
+ <span style={{ fontSize: "1.6rem"}}></span>
       <span style={{ fontSize: "0.5rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#ffd23f", fontFamily: "monospace", fontWeight: 700 }}>Back in the Vault</span>
       <span style={{ fontSize: "0.45rem", color: "rgba(255,210,63,0.6)", fontFamily: "monospace" }}>Returns in 24h</span>
     </div>

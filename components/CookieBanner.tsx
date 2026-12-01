@@ -150,7 +150,7 @@ export default function CookieBanner() {
         aria-label="Cookie consent"
         aria-live="polite"
       >
-        <p className="cookie-title">🍪 Cookies</p>
+ <p className="cookie-title"> Cookies</p>
         <p className="cookie-desc">
           We use AdSense to display ads. Personalised ads use cookies.{" "}
           <Link prefetch={false} href="/privacy#cookies" className="cookie-link">Privacy</Link>

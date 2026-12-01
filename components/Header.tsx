@@ -18,7 +18,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen]     = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery]           = useState("");
-  const [randomSpin, setRandomSpin] = useState(false);
   const overlayInputRef             = useRef<HTMLInputElement>(null);
   const [liveResults, setLiveResults] = useState<{id:string;title:string;slug:string;r2Key:string;deviceType:string|null;collectionSlug:string|null}[]>([]);
   const [liveLoading, setLiveLoading] = useState(false);
@@ -45,29 +44,6 @@ export default function Header() {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
-
-  const handleRandom = useCallback(async () => {
-    if (randomSpin) return;
-    setRandomSpin(true);
-    setMenuOpen(false);
-    const resetTimer = setTimeout(() => setRandomSpin(false), 1500);
-    try {
-      const controller = new AbortController();
-      const apiTimeout = setTimeout(() => controller.abort(), 3000);
-      const res = await fetch(`/api/random-wallpaper?t=${Date.now()}`, {
-        signal: controller.signal,
-        cache: "no-store",
-      });
-      clearTimeout(apiTimeout);
-      const d = res.ok ? await res.json() : null;
-      router.push(d?.href ?? "/c/dark");
-    } catch {
-      router.push("/c/dark");
-    } finally {
-      clearTimeout(resetTimer);
-      setTimeout(() => setRandomSpin(false), 400);
-    }
-  }, [router, randomSpin]);
 
   const openSearch = useCallback(() => {
     setSearchOpen(true);
@@ -135,7 +111,7 @@ export default function Header() {
                   {CATEGORY_NAV.map(c => (
                     <Link
                       key={c.key}
-                      href={`/c/${c.slug}`}
+                      href={`/${c.slug}`}
                       className="mk-drop__link"
                       onClick={() => setDropOpen(false)}
                       role="menuitem"
@@ -143,16 +119,16 @@ export default function Header() {
                       {c.name}
                     </Link>
                   ))}
-                  <Link href="/avatars" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">
+                  <Link href="/pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">
                     PFPs
                   </Link>
                 </div>
               )}
             </div>
-            <Link href="/avatars" className="mk-nav__link">PFPs</Link>
-            <button type="button" className={`mk-nav__link${randomSpin ? " mk-spin" : ""}`} onClick={handleRandom}>
+            <Link href="/pfp" className="mk-nav__link">PFPs</Link>
+            <Link href="/random" className="mk-nav__link">
               <Shuffle size={15} /> Random
-            </button>
+            </Link>
           </nav>
 
           <div className="mk-actions">
@@ -181,17 +157,17 @@ export default function Header() {
           <p className="mk-mobile__label">Categories</p>
           <div className="mk-mobile__grid">
             {CATEGORY_NAV.map(c => (
-              <Link key={c.key} href={`/c/${c.slug}`} className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
+              <Link key={c.key} href={`/${c.slug}`} className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
                 {c.name}
               </Link>
             ))}
-            <Link href="/avatars" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PFPs</Link>
+            <Link href="/pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PFPs</Link>
           </div>
           <p className="mk-mobile__label">More</p>
           <div className="mk-mobile__grid">
-            <button type="button" className="mk-mobile__link" onClick={() => { setMenuOpen(false); handleRandom(); }}>
+            <Link href="/random" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
               Random wallpaper
-            </button>
+            </Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
         </div>
@@ -200,7 +176,7 @@ export default function Header() {
       {searchOpen && (
         <div className="mk-search" onClick={closeSearch} role="dialog" aria-label="Search wallpapers">
           <div className="mk-search__box" onClick={e => e.stopPropagation()}>
-            <button type="button" className="mk-search__close" onClick={closeSearch} aria-label="Close search">✕</button>
+ <button type="button" className="mk-search__close" onClick={closeSearch} aria-label="Close search">&times;</button>
             <form className="mk-search__form" onSubmit={submitSearch}>
               <input
                 ref={overlayInputRef}

@@ -18,15 +18,15 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "dark",
-  themeColor: "#08080b",
+  themeColor: "#f6f7f9",
 };
 
 export const metadata: Metadata = {
-  title: "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
+  title: "MR4K Walls | 4K Wallpapers for Phone & Desktop",
   description:
-    "MR4K Walls — free 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No watermark.",
+    "MR4K Walls — 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.",
   keywords: [
-    "wallpapers 4k", "free wallpapers", "phone wallpapers", "desktop wallpapers",
+    "wallpapers 4k", "phone wallpapers", "desktop wallpapers",
     "dark wallpaper 4k", "iphone lock screen wallpaper", "black android lock screen wallpaper",
     "anime wallpaper 4k", "brawl stars wallpaper", "horror wallpaper 4k",
     "amoled black wallpaper", "funny wallpapers", "aesthetic wallpaper 4k",
@@ -41,15 +41,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:       "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
-    description: "Free 4K wallpapers of every type — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No watermark.",
+    title:       "MR4K Walls | 4K Wallpapers for Phone & Desktop",
+    description: "4K wallpapers of every type — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.",
     url: SITE_URL, siteName: SITE_NAME, type: "website", locale: "en_US",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — Free 4K Wallpapers", type: "image/webp" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — 4K Wallpapers", type: "image/webp" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MR4K Walls | Free 4K Wallpapers for Phone & Desktop",
-    description: "Free 4K wallpapers of every type — dark, anime, gaming, aesthetic, funny and PFPs.",
+    title: "MR4K Walls | 4K Wallpapers for Phone & Desktop",
+    description: "4K wallpapers of every type — dark, anime, gaming, aesthetic, funny and PFPs.",
     images: [OG_IMAGE], creator: "@mr4kwalls",
   },
   icons: {
@@ -68,10 +68,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#08080b", color: "#f2f2f5" }}>
+    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#f6f7f9", color: "#10141c" }}>
       <head>
         {/* ── Theme init — single dark identity, before paint ──────────────── */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#08080b';document.documentElement.style.color='#f2f2f5';}catch(e){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#f6f7f9';document.documentElement.style.color='#10141c';}catch(e){}})();` }} />
 
         {/* ── PWA ─────────────────────────────────────────────────────────── */}
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="b0081adf43b5553f44ff0be1b38995754b86db3d" content="b0081adf43b5553f44ff0be1b38995754b86db3d" />
         <meta name="clckd" content="92b4a62639498edfec7c4465cd7f19df" />
         <meta name="monetag" content="53e26003203fc193ee1c865da18679cf" />
-        <meta name="theme-color" content="#08080b" />
+        <meta name="theme-color" content="#f6f7f9" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="MR4K Walls" />
@@ -108,14 +108,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: SITE_NAME, url: SITE_URL,
                 logo: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
                 sameAs: [],
-                description: "Free 4K wallpapers for phone and desktop — every type: dark, anime, gaming, aesthetic, funny and PFPs.",
+                description: "4K wallpapers for phone and desktop — every type: dark, anime, gaming, aesthetic, funny and PFPs.",
                 contactPoint: { "@type": "ContactPoint", url: `${SITE_URL}/contact`, contactType: "Customer Support", availableLanguage: "en" },
               },
               {
                 "@context": "https://schema.org", "@type": "WebSite",
                 "@id": `${SITE_URL}/#website`,
                 url: SITE_URL, name: SITE_NAME,
-                description: "Free 4K wallpapers for iPhone, Android and desktop.",
+                description: "4K wallpapers for iPhone, Android and desktop.",
                 publisher: { "@id": `${SITE_URL}/#organization` },
                 potentialAction: {
                   "@type": "SearchAction",

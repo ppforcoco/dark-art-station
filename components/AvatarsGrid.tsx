@@ -54,7 +54,7 @@ export default function AvatarsGrid({ entries }: AvatarsGridProps) {
           className={`hw-av-tab${tab === "pairs" ? " hw-av-tab--active" : ""}`}
           onClick={() => setTab("pairs")}
         >
-          💞 Matching Avatars <span className="hw-av-tab-count">{pairs.length}</span>
+ Matching Avatars <span className="hw-av-tab-count">{pairs.length}</span>
         </button>
       </div>
 
@@ -75,7 +75,7 @@ export default function AvatarsGrid({ entries }: AvatarsGridProps) {
       {/* ── Grid (or empty state for this tab) ── */}
       {visible.length === 0 ? (
         <div className="hw-avatars-empty">
-          <div className="hw-avatars-empty__sigil">✦ ☽ ✦</div>
+ <div className="hw-avatars-empty__sigil"> </div>
           <h2 className="hw-avatars-empty__title">
             {tab === "singles" ? "No single avatars yet" : "No matching pairs yet"}
           </h2>

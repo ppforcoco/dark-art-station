@@ -137,7 +137,7 @@ const TRENDING = [
 function EmptyState({ query }: { query: string }) {
   return (
     <div className="search-empty">
-      <p className="search-empty-glyph">✦</p>
+ <p className="search-empty-glyph"></p>
       <h2 className="search-empty-heading">
         No answers found for <em>&ldquo;{query}&rdquo;</em>
       </h2>
@@ -232,7 +232,7 @@ export default async function SearchPage({
               <em className="search-query-em">&ldquo;{query}&rdquo;</em>
             </h1>
             <Link href="/search" className="search-clear-btn" aria-label="Clear search">
-              ✕
+              Clear
             </Link>
           </div>
         ) : (

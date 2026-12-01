@@ -72,7 +72,7 @@ function LockScreenModal({
 
       <div className="lsp-overlay" onClick={onClose}>
         <div className="lsp-panel" onClick={(e) => e.stopPropagation()}>
-          <button className="lsp-close" onClick={onClose} aria-label="Close">✕</button>
+ <button className="lsp-close" onClick={onClose} aria-label="Close"></button>
 
           {/* ── Phone mockup ── */}
           <div className="lsp-preview">
@@ -94,17 +94,17 @@ function LockScreenModal({
 
               {showNotif && (
                 <div className="lsp-notif">
-                  <div className="lsp-notif-icon">👻</div>
+ <div className="lsp-notif-icon"></div>
                   <div className="lsp-notif-text">
                     <div className="lsp-notif-app">MR4K Walls</div>
-                    <div className="lsp-notif-msg">New dark art just dropped 🩸</div>
+ <div className="lsp-notif-msg">New dark art just dropped </div>
                   </div>
                 </div>
               )}
 
               {showDock && isIphone && (
                 <div className="lsp-dock">
-                  {["📞","📷","📧","🎵"].map((icon, i) => (
+ {["","","",""].map((icon, i) => (
                     <div key={i} className="lsp-dock-icon">{icon}</div>
                   ))}
                 </div>

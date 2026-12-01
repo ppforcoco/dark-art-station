@@ -43,13 +43,13 @@ export default function ScreenStyleFilters({ rootPath, currentPath, currentTag, 
             href={withTag(`${rootPath}/lock-screen-wallpapers`, currentTag)}
             className={`hw-tag-pill ${activeScreen === "lock-screen" ? "hw-tag-pill--active" : ""}`}
           >
-            🔒 Lock Screen
+ Lock Screen
           </Link>
           <Link
             href={withTag(`${rootPath}/home-screen-wallpapers`, currentTag)}
             className={`hw-tag-pill ${activeScreen === "home-screen" ? "hw-tag-pill--active" : ""}`}
           >
-            🏠 Home Screen
+ Home Screen
           </Link>
         </div>
       </div>

@@ -82,7 +82,7 @@ export default async function ShopPage() {
       <section className="max-w-7xl mx-auto px-6 md:px-[60px] py-10">
         {products.length === 0 ? (
           <div className="hw-coming-soon" style={{ marginTop: "60px" }}>
-            <div className="hw-coming-soon__sigil">✦ ☽ ✦</div>
+ <div className="hw-coming-soon__sigil"> </div>
             <div className="hw-coming-soon__bar" />
             <h2 className="hw-coming-soon__title">Coming Soon</h2>
             <p className="hw-coming-soon__sub">The shop is being stocked. Check back soon.</p>

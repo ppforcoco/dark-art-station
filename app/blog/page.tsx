@@ -149,7 +149,7 @@ export default async function BlogPage() {
 
         {posts.length === 0 ? (
           <div className="blog-index-empty">
-            <p className="blog-index-empty-glyph">✦</p>
+ <p className="blog-index-empty-glyph"></p>
             <p className="blog-index-empty-text">No posts yet. Check back soon.</p>
           </div>
         ) : (
@@ -174,7 +174,7 @@ export default async function BlogPage() {
                           <div className="blog-featured-thumb-overlay" />
                         </>
                       ) : (
-                        <div className="blog-featured-thumb-placeholder">✦</div>
+ <div className="blog-featured-thumb-placeholder"></div>
                       )}
                     </div>
                     <div className="blog-featured-body">
@@ -208,7 +208,7 @@ export default async function BlogPage() {
                           <img src={thumb} alt={post.title} className="blog-post-card-thumb-img" loading="lazy" />
                         </div>
                       ) : (
-                        <div className="blog-post-card-thumb-placeholder"><span>✦</span></div>
+ <div className="blog-post-card-thumb-placeholder"><span></span></div>
                       )}
                       <div className="blog-post-card-content">
                         <span className="blog-post-card-label" style={{ color: getLabelColor(post.label) }}>

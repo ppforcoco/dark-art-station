@@ -18,12 +18,12 @@ const ALL_LABELS=["Wallpaper Guides","How-To & Tutorials","Device Setup","iPhone
 const ALL_TAGS=["dark","gothic","horror","fantasy","minimal","amoled","neon","cyberpunk","nature","abstract","skull","moon","forest","city","demon","angel","witch","fire","ice","space","ocean","halloween","anime","street","pattern","texture","portrait","landscape","skeleton","smoke","rose","blood","darkness","void","crimson","black","white","aesthetic","edgy","rebel","grunge","punk","metal","vampire","ghost","reaper","creepy","mysterious","shadow","ethereal","art","illustration","wallpaper","phone","lockscreen","HD","hd","purple","red","green","blue","gold","silver","neon-green"];
 
 const BADGE_TAGS = [
-  { tag: "badge-premium",   label: "⭐ Premium",   color: "#ffd23f", bg: "rgba(255,210,63,0.15)",  tip: "High-quality exclusive art" },
-  { tag: "badge-trending",  label: "🔥 Trending",  color: "#ff8c42", bg: "rgba(255,140,66,0.15)", tip: "Most downloaded this week" },
-  { tag: "badge-hot",       label: "💀 Hot",        color: "#e040fb", bg: "rgba(224,64,251,0.15)", tip: "Community favourite" },
-  { tag: "badge-exclusive", label: "🌙 Exclusive",  color: "#42a5f5", bg: "rgba(66,165,245,0.15)", tip: "Only on MR4K Walls" },
+ { tag: "badge-premium", label: " Premium", color: "#ffd23f", bg: "rgba(255,210,63,0.15)", tip: "High-quality exclusive art"},
+ { tag: "badge-trending", label: " Trending", color: "#ff8c42", bg: "rgba(255,140,66,0.15)", tip: "Most downloaded this week"},
+ { tag: "badge-hot", label: " Hot", color: "#e040fb", bg: "rgba(224,64,251,0.15)", tip: "Community favourite"},
+ { tag: "badge-exclusive", label: " Exclusive", color: "#42a5f5", bg: "rgba(66,165,245,0.15)", tip: "Only on MR4K Walls"},
   { tag: "badge-limited",   label: "⏳ Limited",    color: "#ff6b9d", bg: "rgba(255,107,157,0.15)",  tip: "Rare drop — grab it now" },
-  { tag: "badge-editors-pick", label: "🎖 Editor's Pick", color: "#e8c97a", bg: "rgba(232,201,122,0.15)", tip: "Hand-picked by the Haunted team" },
+ { tag: "badge-editors-pick", label: " Editor's Pick", color: "#e8c97a", bg: "rgba(232,201,122,0.15)", tip: "Hand-picked by the Haunted team"},
 ];
 const ADSENSE_CHECKLIST=[{done:true,item:"Original content — no copy-paste or AI spam"},{done:true,item:"Privacy Policy page live"},{done:true,item:"About page live"},{done:true,item:"Contact page live"},{done:false,item:"At least 15–20 blog posts published (800+ words each)"},{done:false,item:"Consistent posting — 2–3 posts per week minimum"},{done:false,item:"Site is at least 3–6 months old with traffic history"},{done:false,item:"No broken links, 404s, or console errors"},{done:false,item:"Mobile responsive on all pages"},{done:false,item:"Google Search Console verified + sitemap submitted"},{done:false,item:"No misleading navigation or hidden text"},{done:false,item:"Clear site purpose — wallpaper downloads, clearly stated"}];
 const ADULT_IMAGES_TO_MARK=[{title:"Seductive Reaper",device:"IPHONE"},{title:"Gothic Temptress",device:"ANDROID"},{title:"Dark Sensuality",device:"PC"},{title:"Occult Ritual",device:"IPHONE"},{title:"Blood Moon Ritual",device:"ANDROID"},{title:"Forbidden Darkness",device:"PC"}];
@@ -61,7 +61,7 @@ function Btn({children,onClick,disabled,variant="primary",style}:{children:React
 }
 function Card({children,style}:{children:React.ReactNode;style?:React.CSSProperties;}){return<div style={{background:C.surface,border:`1px solid ${C.border}`,padding:"24px",...style}}>{children}</div>;}
 function Msg({msg}:{msg:{type:"ok"|"err";text:string}|null}){if(!msg)return null;return<div style={{padding:"10px 14px",marginBottom:"16px",border:`1px solid ${msg.type==="ok"?C.green:C.red}`,color:msg.type==="ok"?C.green:"#ffd080",fontSize:"0.82rem",background:msg.type==="ok"?"rgba(74,222,128,0.08)":"rgba(255,46,158,0.08)"}}>{msg.text}</div>;}
-function AdultBadge(){return<span style={{display:"inline-flex",alignItems:"center",background:C.red,color:"#fff",fontFamily:"monospace",fontWeight:900,fontSize:"0.6rem",padding:"2px 7px",border:"1px solid #ff2040",textTransform:"uppercase"}}>⚠ 16+</span>;}
+function AdultBadge(){return<span style={{display:"inline-flex",alignItems:"center",background:C.red,color:"#fff",fontFamily:"monospace",fontWeight:900,fontSize:"0.6rem",padding:"2px 7px",border:"1px solid #ff2040",textTransform:"uppercase"}}> 16+</span>;}
 
 function HtmlToolbar({textareaId,value,onChange,password}:{textareaId:string;value:string;onChange:(v:string)=>void;password?:string;}){
   const tags=[{label:"B",wrap:["<strong>","</strong>"]},{label:"I",wrap:["<em>","</em>"]},{label:"H2",wrap:["<h2>","</h2>"]},{label:"H3",wrap:["<h3>","</h3>"]},{label:"P",wrap:["<p>","</p>"]},{label:"UL",wrap:["<ul>\n  <li>","</li>\n</ul>"]},{label:"LI",wrap:["<li>","</li>"]},{label:"A",wrap:['<a href="">','</a>']},{label:"Red",wrap:['<span style="color:#ff2e9e">','</span>']},{label:"Gold",wrap:['<span style="color:#ffd23f">','</span>']},{label:"BQ",wrap:['<blockquote style="border-left:3px solid #ff2e9e;padding:8px 16px;margin:12px 0;font-style:italic;">','</blockquote>']}];
@@ -85,7 +85,7 @@ function HtmlToolbar({textareaId,value,onChange,password}:{textareaId:string;val
   }
   return<div style={{display:"flex",flexWrap:"wrap",gap:"4px",marginBottom:"6px"}}>
     {tags.map(({label,wrap})=><button key={label} type="button" onClick={()=>{const el=document.getElementById(textareaId) as HTMLTextAreaElement|null;if(!el){onChange(value+wrap[0]+wrap[1]);return;}const start=el.selectionStart,end=el.selectionEnd;const selected=value.slice(start,end);const next=value.slice(0,start)+wrap[0]+selected+wrap[1]+value.slice(end);onChange(next);setTimeout(()=>{el.focus();const pos=start+wrap[0].length+selected.length+wrap[1].length;el.setSelectionRange(pos,pos);},10);}} style={{background:"rgba(147,51,234,0.15)",border:`1px solid ${C.border}`,color:C.purple,padding:"3px 9px",cursor:"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}>{label}</button>)}
-    {password&&<><input ref={imgInputRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)handleInlineImageUpload(f);}}/><button type="button" onClick={()=>imgInputRef.current?.click()} disabled={imgUploading} style={{background:imgUploading?"rgba(255,210,63,0.25)":"rgba(255,210,63,0.15)",border:`1px solid ${imgUploading?C.gold:"rgba(255,210,63,0.4)"}`,color:C.gold,padding:"3px 9px",cursor:imgUploading?"not-allowed":"pointer",fontSize:"0.62rem",fontFamily:"monospace",opacity:imgUploading?0.7:1}}>{imgUploading?"⏳":"📷 Img"}</button></>}
+ {password&&<><input ref={imgInputRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)handleInlineImageUpload(f);}}/><button type="button" onClick={()=>imgInputRef.current?.click()} disabled={imgUploading} style={{background:imgUploading?"rgba(255,210,63,0.25)":"rgba(255,210,63,0.15)",border:`1px solid ${imgUploading?C.gold:"rgba(255,210,63,0.4)"}`,color:C.gold,padding:"3px 9px",cursor:imgUploading?"not-allowed":"pointer",fontSize:"0.62rem",fontFamily:"monospace",opacity:imgUploading?0.7:1}}>{imgUploading?"⏳":" Img"}</button></>}
   </div>;
 }
 
@@ -127,22 +127,22 @@ function AnalyticsTab({password}:{password:string}){
       <div style={{display:"flex",justifyContent:"space-between",marginTop:"4px"}}><span style={{color:C.textMut,fontSize:"0.58rem"}}>{data.downloadsPerDay[0]?.date}</span><span style={{color:C.textMut,fontSize:"0.58rem"}}>{data.downloadsPerDay[data.downloadsPerDay.length-1]?.date}</span></div>
     </Card>
     <div style={{display:"flex",gap:"6px",marginBottom:"20px",flexWrap:"wrap"}}>
-      {(["downloads","pages","blog","device"] as const).map(s=><button key={s} onClick={()=>setSection(s)} style={{background:section===s?C.red:"transparent",border:`1px solid ${section===s?C.red:C.border}`,color:section===s?"#fff":C.textSec,padding:"7px 16px",cursor:"pointer",fontSize:"0.7rem",fontFamily:"monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>{s==="downloads"?"🔽 Top Downloads":s==="pages"?"👁 Most Viewed":s==="blog"?"📖 Blog Posts":"📱 By Device"}</button>)}
+ {(["downloads","pages","blog","device"] as const).map(s=><button key={s} onClick={()=>setSection(s)} style={{background:section===s?C.red:"transparent",border:`1px solid ${section===s?C.red:C.border}`,color:section===s?"#fff":C.textSec,padding:"7px 16px",cursor:"pointer",fontSize:"0.7rem",fontFamily:"monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>{s==="downloads"?" Top Downloads":s==="pages"?" Most Viewed":s==="blog"?" Blog Posts":" By Device"}</button>)}
     </div>
     {section==="downloads"&&<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"20px",marginBottom:"24px"}}>
       <Card><p style={eyebrow}>Top Downloaded Wallpapers</p>{data.topWallpapers.map((w,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.82rem"}}><div><span style={{color:C.textPri}}>{w.title}</span>{w.device&&<span style={{color:C.textMut,fontSize:"0.6rem",marginLeft:"8px"}}>{w.device}</span>}</div><span style={{color:C.red,fontWeight:700,flexShrink:0,marginLeft:"8px"}}>{w.downloads}</span></div>)}</Card>
       <Card><p style={eyebrow}>Top Downloaded Collections</p>{data.topCollections.map((c,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.82rem"}}><span style={{color:C.textPri,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flex:1}}>{c.title}</span><span style={{color:C.red,fontWeight:700,flexShrink:0,marginLeft:"8px"}}>{c.downloads}</span></div>)}</Card>
     </div>}
     {section==="pages"&&<Card style={{marginBottom:"24px"}}><p style={eyebrow}>Most Viewed Wallpaper Pages</p><p style={{color:C.textMut,fontSize:"0.65rem",marginBottom:"12px"}}>View counts are incremented each time a wallpaper detail page loads.</p>{data.topPageViews.map((p,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"9px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.82rem"}}><div style={{flex:1,minWidth:0}}><span style={{color:C.textPri}}>{p.title}</span>{p.device&&<span style={{color:C.textMut,fontSize:"0.6rem",marginLeft:"8px"}}>{p.device}</span>}<br/><code style={{color:C.textMut,fontSize:"0.58rem"}}>/{p.device?.toLowerCase()??""}/{p.slug}</code></div><div style={{textAlign:"right",flexShrink:0,marginLeft:"12px"}}><span style={{color:C.gold,fontWeight:700}}>{p.views.toLocaleString()}</span><span style={{color:C.textMut,fontSize:"0.6rem",display:"block"}}>views</span></div></div>)}</Card>}
-    {section==="blog"&&<Card style={{marginBottom:"24px"}}><p style={eyebrow}>Blog Posts ({data.publishedBlogPosts} published)</p>{data.blogPosts.length===0?<p style={{color:C.textMut,padding:"20px 0",textAlign:"center"}}>No blog posts yet.</p>:data.blogPosts.map((p,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:`1px solid ${C.border}`,gap:"12px"}}><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontSize:"0.82rem",marginBottom:"3px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.title}</p><div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"1px 7px",fontSize:"0.58rem"}}>{p.label}</span><span style={{color:C.textMut,fontSize:"0.6rem"}}>{p.date}</span><span style={{color:p.wordCount>=800?C.green:C.gold,fontSize:"0.6rem"}}>{p.wordCount} words{p.wordCount>=800?" ✓":""}</span></div></div><a href={`${SITE_URL}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" style={{color:C.textMut,fontSize:"0.65rem",textDecoration:"none",flexShrink:0}}>↗</a></div>)}</Card>}
-    {section==="device"&&<Card style={{marginBottom:"24px"}}><p style={eyebrow}>Downloads by Device (last 30 days)</p><div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"16px",marginTop:"12px"}}>{[["📱 iPhone","IPHONE",C.red],["🤖 Android","ANDROID",C.purple],["🖥 PC","PC",C.gold],["❓ Other","OTHER",C.textMut]].map(([label,key,color])=>{const count=data.deviceBreakdown[key as keyof typeof data.deviceBreakdown];const pct=Math.round(count/devTotal*100);return<div key={key} style={{padding:"16px",border:`1px solid ${C.border}`,background:"rgba(255,255,255,0.02)"}}><p style={{color:C.textSec,fontSize:"0.7rem",marginBottom:"6px"}}>{label as string}</p><p style={{color:color as string,fontSize:"1.6rem",fontWeight:700,lineHeight:1}}>{count.toLocaleString()}</p><p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"4px"}}>{pct}% of total</p></div>;})}
+ {section==="blog"&&<Card style={{marginBottom:"24px"}}><p style={eyebrow}>Blog Posts ({data.publishedBlogPosts} published)</p>{data.blogPosts.length===0?<p style={{color:C.textMut,padding:"20px 0",textAlign:"center"}}>No blog posts yet.</p>:data.blogPosts.map((p,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:`1px solid ${C.border}`,gap:"12px"}}><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontSize:"0.82rem",marginBottom:"3px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.title}</p><div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"1px 7px",fontSize:"0.58rem"}}>{p.label}</span><span style={{color:C.textMut,fontSize:"0.6rem"}}>{p.date}</span><span style={{color:p.wordCount>=800?C.green:C.gold,fontSize:"0.6rem"}}>{p.wordCount} words{p.wordCount>=800?" ":""}</span></div></div><a href={`${SITE_URL}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" style={{color:C.textMut,fontSize:"0.65rem",textDecoration:"none",flexShrink:0}}>↗</a></div>)}</Card>}
+ {section==="device"&&<Card style={{marginBottom:"24px"}}><p style={eyebrow}>Downloads by Device (last 30 days)</p><div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"16px",marginTop:"12px"}}>{[[" iPhone","IPHONE",C.red],[" Android","ANDROID",C.purple],[" PC","PC",C.gold],[" Other","OTHER",C.textMut]].map(([label,key,color])=>{const count=data.deviceBreakdown[key as keyof typeof data.deviceBreakdown];const pct=Math.round(count/devTotal*100);return<div key={key} style={{padding:"16px",border:`1px solid ${C.border}`,background:"rgba(255,255,255,0.02)"}}><p style={{color:C.textSec,fontSize:"0.7rem",marginBottom:"6px"}}>{label as string}</p><p style={{color:color as string,fontSize:"1.6rem",fontWeight:700,lineHeight:1}}>{count.toLocaleString()}</p><p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"4px"}}>{pct}% of total</p></div>;})}
     </div></Card>}
     <Card style={{marginBottom:"24px"}}><p style={eyebrow}>Recent Downloads</p>{data.recentActivity.map((a,i)=><div key={i} style={{display:"flex",gap:"12px",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.78rem",alignItems:"center"}}><span style={{color:C.textMut,flexShrink:0,fontSize:"0.65rem"}}>{a.time}</span><span style={{flex:1,color:C.textPri,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{a.title}</span>{a.device&&<span style={{color:C.textMut,fontSize:"0.6rem",flexShrink:0}}>{a.device}</span>}<span style={{color:a.type==="image"?C.gold:C.purple,fontSize:"0.58rem",flexShrink:0}}>{a.type}</span></div>)}</Card>
     <div style={{display:"flex",gap:"12px",marginBottom:"32px"}}>
       <Btn onClick={load} variant="ghost">↻ Refresh</Btn>
       <a href="https://analytics.google.com" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",background:C.red,color:"#fff",padding:"10px 20px",textDecoration:"none",fontSize:"0.72rem",letterSpacing:"0.1em",textTransform:"uppercase",fontFamily:"monospace"}}>Open GA4 →</a>
     </div>
-    <Card><p style={eyebrow}>AdSense Approval Checklist</p>{ADSENSE_CHECKLIST.map((item,i)=><div key={i} style={{display:"flex",gap:"10px",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.82rem"}}><span style={{color:item.done?C.green:C.red,flexShrink:0}}>{item.done?"✅":"☐"}</span><span style={{color:item.done?"rgba(74,222,128,0.8)":C.textSec}}>{item.item}</span></div>)}<div style={{marginTop:"16px",background:"rgba(255,46,158,0.08)",padding:"12px 16px",borderLeft:`3px solid ${C.red}`,fontSize:"0.8rem",color:C.textSec}}>💡 <strong style={{color:C.gold}}>Pro tip:</strong> Publish 20 high-quality blog posts (800+ words) over 6–8 weeks before applying.</div></Card>
+ <Card><p style={eyebrow}>AdSense Approval Checklist</p>{ADSENSE_CHECKLIST.map((item,i)=><div key={i} style={{display:"flex",gap:"10px",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.82rem"}}><span style={{color:item.done?C.green:C.red,flexShrink:0}}>{item.done?"":""}</span><span style={{color:item.done?"rgba(74,222,128,0.8)":C.textSec}}>{item.item}</span></div>)}<div style={{marginTop:"16px",background:"rgba(255,46,158,0.08)",padding:"12px 16px",borderLeft:`3px solid ${C.red}`,fontSize:"0.8rem",color:C.textSec}}> <strong style={{color:C.gold}}>Pro tip:</strong> Publish 20 high-quality blog posts (800+ words) over 6–8 weeks before applying.</div></Card>
   </div>;
 }
 
@@ -180,7 +180,7 @@ function PageContentTab({password}:{password:string}){
     setSaving(true);setMsg(null);
     try{const res=await fetch("/api/hw-admin/page-content",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:activeSlug,title:title||null,body,metaDesc:metaDesc||null})});
       const j=await res.json();
-      if(res.ok){setMsg({type:"ok",text:`✓ Saved content for "${activeSlug}"`});setAllRecords(prev=>{const exists=prev.find(r=>r.slug===activeSlug);const updated={id:j.record?.id??activeSlug,slug:activeSlug,title:title||null,body,metaDesc:metaDesc||null,updatedAt:new Date().toISOString()};return exists?prev.map(r=>r.slug===activeSlug?updated:r):[...prev,updated];});}
+ if(res.ok){setMsg({type:"ok",text:` Saved content for "${activeSlug}"`});setAllRecords(prev=>{const exists=prev.find(r=>r.slug===activeSlug);const updated={id:j.record?.id??activeSlug,slug:activeSlug,title:title||null,body,metaDesc:metaDesc||null,updatedAt:new Date().toISOString()};return exists?prev.map(r=>r.slug===activeSlug?updated:r):[...prev,updated];});}
       else setMsg({type:"err",text:j.error??"Save failed."});}
     catch{setMsg({type:"err",text:"Network error."});}
     setSaving(false);
@@ -190,7 +190,7 @@ function PageContentTab({password}:{password:string}){
     if(!activeSlug||!confirm(`Delete content for "${activeSlug}"?`))return;
     setDeleting(true);
     try{const res=await fetch("/api/hw-admin/page-content",{method:"DELETE",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:activeSlug})});
-      if(res.ok){setMsg({type:"ok",text:`✓ Deleted content for "${activeSlug}"`});setBody("");setTitle("");setMetaDesc("");setAllRecords(prev=>prev.filter(r=>r.slug!==activeSlug));}}
+ if(res.ok){setMsg({type:"ok",text:` Deleted content for "${activeSlug}"`});setBody("");setTitle("");setMetaDesc("");setAllRecords(prev=>prev.filter(r=>r.slug!==activeSlug));}}
     catch{setMsg({type:"err",text:"Delete failed."});}
     setDeleting(false);
   }
@@ -225,7 +225,7 @@ function PageContentTab({password}:{password:string}){
           {liveUrl&&<a href={liveUrl} target="_blank" rel="noopener noreferrer" style={{marginLeft:"12px",color:C.textMut,fontSize:"0.65rem",textDecoration:"none"}}>↗ View Live</a>}
         </div>
         <div style={{display:"flex",gap:"8px"}}>
-          <Btn onClick={handleSave} disabled={saving||!activeSlug}>{saving?"Saving…":"💾 Save"}</Btn>
+ <Btn onClick={handleSave} disabled={saving||!activeSlug}>{saving?"Saving…":" Save"}</Btn>
           {hasContent(activeSlug)&&<Btn onClick={handleDelete} disabled={deleting} variant="ghost" style={{color:C.red,borderColor:"rgba(255,46,158,0.4)"}}>{deleting?"…":"Delete"}</Btn>}
         </div>
       </div>
@@ -241,9 +241,9 @@ function PageContentTab({password}:{password:string}){
         </Card>
         <Card style={{padding:"16px"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"10px",flexWrap:"wrap",gap:"8px"}}>
-            <label style={{...lbl,marginBottom:0}}>Page Body (HTML) <span style={{color:wordCount>=100?C.green:C.textMut}}>({wordCount} words{wordCount>=100?" ✓":" — aim for 100+"})</span></label>
+ <label style={{...lbl,marginBottom:0}}>Page Body (HTML) <span style={{color:wordCount>=100?C.green:C.textMut}}>({wordCount} words{wordCount>=100?" ":" — aim for 100+"})</span></label>
             <div style={{display:"flex",gap:"4px"}}>
-              {(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setViewMode(m)} style={{background:viewMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:viewMode===m?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?"👁 Preview":"HTML"}</button>)}
+ {(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setViewMode(m)} style={{background:viewMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:viewMode===m?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?" Preview":"HTML"}</button>)}
             </div>
           </div>
           <HtmlToolbar textareaId="page-body-ta" value={body} onChange={setBody}/>
@@ -251,7 +251,7 @@ function PageContentTab({password}:{password:string}){
           <p style={{color:C.textMut,fontSize:"0.62rem",marginTop:"6px"}}>ℹ HTML is saved and rendered on your website. Use &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;, etc.</p>
         </Card>
         <Card style={{padding:"14px 16px",background:"rgba(147,51,234,0.08)",borderColor:"rgba(147,51,234,0.3)"}}>
-          <p style={{color:C.purple,fontSize:"0.75rem",marginBottom:"4px"}}>✦ How this works</p>
+ <p style={{color:C.purple,fontSize:"0.75rem",marginBottom:"4px"}}> How this works</p>
           <p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.7}}>After saving, your page at <code style={{color:C.gold}}>/{activeSlug}</code> will automatically render this content. If no content is saved, the hardcoded default text shows instead.</p>
         </Card>
       </div>}
@@ -270,7 +270,7 @@ function ImageUploaderTab({password}:{password:string}){
   function handleFileSelect(f:File){setFile(f);setSlug(slugify(f.name));if(!title)setTitle(f.name.replace(/\.[^.]+$/,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()));setPreview(URL.createObjectURL(f));setMessage(null);setUploadedUrl("");}
   function onDrop(e:React.DragEvent){e.preventDefault();setDragging(false);const f=e.dataTransfer.files[0];if(f?.type.startsWith("image/"))handleFileSelect(f);}
   function toggleTag(tag:string){setSelectedTags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag]);}
-  async function handleGenerateAll(){if(!file)return;setGenerating(true);setMessage(null);try{const base64=await fileToBase64(file);const result=await analyzeImageWithClaude(base64,file.type,password,deviceType);if(result.title)setTitle(result.title);if(result.slug){setSlug(result.slug.toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,""));}else if(result.title){setSlug(result.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));}if(result.htmlCode)setDescription(result.htmlCode);if(result.altText)setAltText(result.altText);if(result.metaDescription)setMetaDescription(result.metaDescription);if(result.tags?.length)setSelectedTags(result.tags);if(file&&result.thumbnailFilename)setFile(renameFile(file,result.thumbnailFilename));if(highResFile&&result.highResFilename)setHighResFile(renameFile(highResFile,result.highResFilename));setMessage({type:"ok",text:"✓ AI generated title, slug, HTML card, alt text, meta description & tags!"});}catch(err){setMessage({type:"err",text:`⚠ AI generation failed: ${(err as Error).message}`});}setGenerating(false);}
+ async function handleGenerateAll(){if(!file)return;setGenerating(true);setMessage(null);try{const base64=await fileToBase64(file);const result=await analyzeImageWithClaude(base64,file.type,password,deviceType);if(result.title)setTitle(result.title);if(result.slug){setSlug(result.slug.toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,""));}else if(result.title){setSlug(result.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));}if(result.htmlCode)setDescription(result.htmlCode);if(result.altText)setAltText(result.altText);if(result.metaDescription)setMetaDescription(result.metaDescription);if(result.tags?.length)setSelectedTags(result.tags);if(file&&result.thumbnailFilename)setFile(renameFile(file,result.thumbnailFilename));if(highResFile&&result.highResFilename)setHighResFile(renameFile(highResFile,result.highResFilename));setMessage({type:"ok",text:" AI generated title, slug, HTML card, alt text, meta description & tags!"});}catch(err){setMessage({type:"err",text:` AI generation failed: ${(err as Error).message}`});}setGenerating(false);}
   async function postOneImage(f:File,hrFile:File|null,slugVal:string,titleVal:string,extra:{matchingGroupId?:string;matchingLabel?:string}={}){const form=new FormData();form.append("file",f);if(hrFile)form.append("highResFile",hrFile);form.append("slug",slugVal);form.append("title",titleVal);form.append("altText",altText);form.append("metaDescription",metaDescription);form.append("description",description);const tagsToSend=newTagInput.trim()?[...new Set([...selectedTags,newTagInput.trim()])]:selectedTags;form.append("tags",JSON.stringify(tagsToSend));form.append("isAdult",String(isAdult));form.append("commentsEnabled",String(commentsEnabled));form.append("isAvatar",String(isPair?true:isAvatar));if(extra.matchingGroupId)form.append("matchingGroupId",extra.matchingGroupId);if(extra.matchingLabel)form.append("matchingLabel",extra.matchingLabel);if(deviceType)form.append("deviceType",deviceType);if(collectionId.trim())form.append("collectionId",collectionId.trim());const res=await fetch("/api/hw-admin/upload-image",{method:"POST",headers:{"x-admin-password":password},body:form});const json=await res.json();if(!res.ok)throw new Error(json.error??"Upload failed.");return json;}
   function resetUploadForm(){setFile(null);setHighResFile(null);setPreview("");setPairFile(null);setPairPreview("");setPairHighResFile(null);setSlug("");setTitle("");setDescription("");setMetaDescription("");setAltText("");setDeviceType("");setSelectedTags([]);setCollectionId("");setIsAdult(false);setCommentsEnabled(false);setIsAvatar(false);setIsPair(false);setLabelA("Him");setLabelB("Her");if(fileInputRef.current)fileInputRef.current.value="";if(highResInputRef.current)highResInputRef.current.value="";if(pairFileInputRef.current)pairFileInputRef.current.value="";if(pairHighResInputRef.current)pairHighResInputRef.current.value="";}
   async function handleUpload(){
@@ -283,7 +283,7 @@ function ImageUploaderTab({password}:{password:string}){
         const jsonA=await postOneImage(file,highResFile,`${slug}-${slugBit(labelA)}`,`${title} — ${labelA}`,{matchingGroupId:groupId,matchingLabel:labelA});
         await postOneImage(pairFile,pairHighResFile,`${slug}-${slugBit(labelB)}`,`${title} — ${labelB}`,{matchingGroupId:groupId,matchingLabel:labelB});
         setUploadedUrl(jsonA.url);
-        setMessage({type:"ok",text:`✓ Matching pair uploaded! "${labelA}" + "${labelB}" will appear together as one slideshow card on /avatars.`});
+ setMessage({type:"ok",text:` Matching pair uploaded! "${labelA}" + "${labelB}" will appear together as one slideshow card on /avatars.`});
         resetUploadForm();
       }catch(err){setMessage({type:"err",text:(err as Error).message||"Upload failed."});}
       setUploading(false);
@@ -294,20 +294,20 @@ function ImageUploaderTab({password}:{password:string}){
     try{
       const json=await postOneImage(file,highResFile,slug,title);
       setUploadedUrl(json.url);
-      setMessage({type:"ok",text:`✓ Uploaded! Slug: ${json.slug}${json.hasHighRes?" | 4K upscaled stored":""}`});
+ setMessage({type:"ok",text:` Uploaded! Slug: ${json.slug}${json.hasHighRes?" | 4K upscaled stored":""}`});
       resetUploadForm();
     }catch(err){setMessage({type:"err",text:(err as Error).message||"Upload failed."});}
     setUploading(false);
   }
   const altOk=altText.length>=130&&altText.length<=150;const descWords=description.replace(/<[^>]*>/g," ").split(/\s+/).filter(Boolean).length;const descOk=descWords>=180&&descWords<=220;
   return<div style={{display:"flex",flexDirection:"column",gap:"20px"}}>
-    <Card style={{padding:"14px 18px",borderColor:C.red}}><strong style={{color:C.gold}}>📤 Image Uploader</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Drop thumbnail → optionally add 4K file → fill in details → upload.</span></Card>
+ <Card style={{padding:"14px 18px",borderColor:C.red}}><strong style={{color:C.gold}}> Image Uploader</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Drop thumbnail → optionally add 4K file → fill in details → upload.</span></Card>
     <Msg msg={message}/>
     <div>
       <label style={{...lbl,marginBottom:"8px"}}>{isPair?`Partner A — "${labelA||"first"}" Image (required)`:"Thumbnail Image (required — shown in gallery & cards)"}</label>
       <div ref={dropRef} onDragOver={e=>{e.preventDefault();setDragging(true);}} onDragLeave={()=>setDragging(false)} onDrop={onDrop} onClick={()=>fileInputRef.current?.click()} style={{border:`2px dashed ${dragging?C.red:file?C.green:C.border}`,background:dragging?"rgba(255,46,158,0.06)":C.surface,padding:"32px 24px",textAlign:"center",cursor:"pointer",transition:"all 0.2s"}}>
         <input ref={fileInputRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)handleFileSelect(f);}}/>
-        {preview?<div style={{display:"flex",gap:"24px",alignItems:"flex-start",justifyContent:"center",flexWrap:"wrap"}}><img src={preview} alt="Preview" style={{maxHeight:"180px",maxWidth:"160px",objectFit:"contain",border:`1px solid ${C.border}`}}/><div style={{textAlign:"left"}}><p style={{color:C.green,fontSize:"0.75rem",marginBottom:"6px"}}>✓ Thumbnail ready</p><p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"4px"}}>{file?.name}</p><p style={{color:C.textSec,fontSize:"0.75rem"}}>{file?(file.size/1024/1024).toFixed(2)+" MB":""}</p><p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"6px"}}>Used in gallery cards and image pages.<br/>Recommended: 720–1080px wide.</p><p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"4px"}}>Click to replace</p></div></div>:<><p style={{fontSize:"2rem",marginBottom:"10px"}}>🖼️</p><p style={{color:C.textPri,fontSize:"0.9rem",marginBottom:"6px"}}>{dragging?"Drop it!":"Drag & drop thumbnail here"}</p><p style={{color:C.textSec,fontSize:"0.75rem"}}>or click to browse · JPG, PNG, WEBP</p></>}
+ {preview?<div style={{display:"flex",gap:"24px",alignItems:"flex-start",justifyContent:"center",flexWrap:"wrap"}}><img src={preview} alt="Preview" style={{maxHeight:"180px",maxWidth:"160px",objectFit:"contain",border:`1px solid ${C.border}`}}/><div style={{textAlign:"left"}}><p style={{color:C.green,fontSize:"0.75rem",marginBottom:"6px"}}> Thumbnail ready</p><p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"4px"}}>{file?.name}</p><p style={{color:C.textSec,fontSize:"0.75rem"}}>{file?(file.size/1024/1024).toFixed(2)+" MB":""}</p><p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"6px"}}>Used in gallery cards and image pages.<br/>Recommended: 720–1080px wide.</p><p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"4px"}}>Click to replace</p></div></div>:<><p style={{fontSize:"2rem",marginBottom:"10px"}}></p><p style={{color:C.textPri,fontSize:"0.9rem",marginBottom:"6px"}}>{dragging?"Drop it!":"Drag & drop thumbnail here"}</p><p style={{color:C.textSec,fontSize:"0.75rem"}}>or click to browse · JPG, PNG, WEBP</p></>}
       </div>
     </div>
     <Card style={{padding:"16px",borderColor:highResFile?C.gold:C.border,background:highResFile?"rgba(255,210,63,0.05)":C.surface}}>
@@ -319,20 +319,20 @@ function ImageUploaderTab({password}:{password:string}){
         <div style={{flexShrink:0}}>
           <input ref={highResInputRef} type="file" accept="image/*" id="highres-input" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)setHighResFile(f);}}/>
           <label htmlFor="highres-input" style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"transparent",border:`1px solid ${highResFile?C.gold:C.border}`,color:highResFile?C.gold:C.textSec,padding:"8px 16px",cursor:"pointer",fontSize:"0.7rem",fontFamily:"monospace",letterSpacing:"0.08em"}}>
-            {highResFile?"✓ 4K Ready":"📁 Browse 4K File"}
+ {highResFile?" 4K Ready":" Browse 4K File"}
           </label>
         </div>
       </div>
       {highResFile&&<div style={{marginTop:"12px",display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
-        <p style={{color:C.gold,fontSize:"0.78rem"}}>✓ {highResFile.name}</p>
+ <p style={{color:C.gold,fontSize:"0.78rem"}}> {highResFile.name}</p>
         <p style={{color:C.textSec,fontSize:"0.72rem"}}>{(highResFile.size/1024/1024).toFixed(1)} MB</p>
         <button onClick={()=>{setHighResFile(null);if(highResInputRef.current)highResInputRef.current.value="";}} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.red,padding:"4px 10px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>Remove</button>
       </div>}
     </Card>
     {file&&<>
       <Card style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px",flexWrap:"wrap",padding:"16px 18px",borderColor:"rgba(255,46,158,0.4)",background:"rgba(255,46,158,0.06)"}}>
-        <div><p style={{color:C.gold,fontSize:"0.75rem",marginBottom:"4px"}}>✨ AI Auto-Fill (GLM Vision)</p><p style={{color:C.textSec,fontSize:"0.68rem"}}>Generates title, 200-word description, SEO alt text, meta description & tags.</p></div>
-        <Btn onClick={handleGenerateAll} disabled={generating}>{generating?"✨ Analysing…":"✨ Generate All Fields"}</Btn>
+ <div><p style={{color:C.gold,fontSize:"0.75rem",marginBottom:"4px"}}> AI Auto-Fill (GLM Vision)</p><p style={{color:C.textSec,fontSize:"0.68rem"}}>Generates title, 200-word description, SEO alt text, meta description & tags.</p></div>
+ <Btn onClick={handleGenerateAll} disabled={generating}>{generating?" Analysing…":" Generate All Fields"}</Btn>
       </Card>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px"}}>
         <Card style={{padding:"16px"}}><label style={lbl}>Image Title</label><input value={title} onChange={e=>{const v=e.target.value;setTitle(v);setSlug(v.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));}} placeholder="Dark Gothic Forest" style={inp}/></Card>
@@ -340,23 +340,23 @@ function ImageUploaderTab({password}:{password:string}){
       </div>
       <Card style={{padding:"16px"}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"8px",flexWrap:"wrap",gap:"8px"}}>
-          <label style={{...lbl,marginBottom:0}}>Description (HTML) <span style={{color:descOk?C.green:descWords>0?C.gold:C.textMut}}>({descWords} words{descOk?" ✓":" — aim for ~200"})</span></label>
-          <div style={{display:"flex",gap:"4px"}}>{(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setDescMode(m)} style={{background:descMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:descMode===m?C.white:C.textSec,padding:"3px 10px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?"👁 Preview":"HTML"}</button>)}</div>
+ <label style={{...lbl,marginBottom:0}}>Description (HTML) <span style={{color:descOk?C.green:descWords>0?C.gold:C.textMut}}>({descWords} words{descOk?" ":" — aim for ~200"})</span></label>
+ <div style={{display:"flex",gap:"4px"}}>{(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setDescMode(m)} style={{background:descMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:descMode===m?C.white:C.textSec,padding:"3px 10px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?" Preview":"HTML"}</button>)}</div>
         </div>
         <HtmlToolbar textareaId="img-desc-ta" value={description} onChange={setDescription}/>
         {descMode==="html"?<textarea id="img-desc-ta" value={description} onChange={e=>setDescription(e.target.value)} placeholder={"<h2>About This Wallpaper</h2>\n<p>Your description here...</p>"} rows={8} spellCheck={false} style={{...inp,resize:"vertical",lineHeight:"1.6",fontFamily:"monospace",fontSize:"0.8rem"}}/>:<div style={{minHeight:"200px",border:`1px solid ${C.border}`,padding:"20px",background:"#08060f",lineHeight:"1.9",color:C.textPri}} dangerouslySetInnerHTML={{__html:description||`<p style='color:${C.textMut}'>Nothing to preview yet…</p>`}}/>}
       </Card>
       <Card style={{padding:"16px"}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"8px",flexWrap:"wrap",gap:"8px"}}>
-          <label style={{...lbl,marginBottom:0}}>Alt Text (SEO) <span style={{color:altOk?C.green:altText.length>0?C.gold:C.textMut}}>({altText.length}/150{altOk?" ✓":" — aim for 130–150"})</span></label>
-          <Btn onClick={async()=>{if(!file)return;setGenerating(true);try{const{altText:at}=await analyzeImageWithClaude(await fileToBase64(file),file.type,password,deviceType);setAltText(at);}catch(err){setMessage({type:"err",text:(err as Error).message});}setGenerating(false);}} disabled={generating} variant="ghost" style={{fontSize:"0.65rem",padding:"5px 14px"}}>{generating?"✨ Analysing…":"✨ AI Generate"}</Btn>
+ <label style={{...lbl,marginBottom:0}}>Alt Text (SEO) <span style={{color:altOk?C.green:altText.length>0?C.gold:C.textMut}}>({altText.length}/150{altOk?" ":" — aim for 130–150"})</span></label>
+ <Btn onClick={async()=>{if(!file)return;setGenerating(true);try{const{altText:at}=await analyzeImageWithClaude(await fileToBase64(file),file.type,password,deviceType);setAltText(at);}catch(err){setMessage({type:"err",text:(err as Error).message});}setGenerating(false);}} disabled={generating} variant="ghost" style={{fontSize:"0.65rem",padding:"5px 14px"}}>{generating?" Analysing…":" AI Generate"}</Btn>
         </div>
         <input value={altText} onChange={e=>setAltText(e.target.value)} placeholder="Dark gothic forest wallpaper with moonlit trees — HD download" style={inp}/>
       </Card>
       <Card style={{padding:"16px"}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"8px",flexWrap:"wrap",gap:"8px"}}>
-          <label style={{...lbl,marginBottom:0}}>Meta Description (Google snippet) <span style={{color:metaDescription.length>155?C.red:metaDescription.length>=130?C.green:C.textMut}}>({metaDescription.length}/155{metaDescription.length>=130&&metaDescription.length<=155?" ✓":""})</span></label>
-          <Btn onClick={async()=>{if(!file)return;setGenerating(true);try{const{metaDescription:md}=await analyzeImageWithClaude(await fileToBase64(file),file.type,password);setMetaDescription(md);}catch(err){setMessage({type:"err",text:(err as Error).message});}setGenerating(false);}} disabled={generating} variant="ghost" style={{fontSize:"0.65rem",padding:"5px 14px"}}>{generating?"✨ Analysing…":"✨ AI Generate"}</Btn>
+ <label style={{...lbl,marginBottom:0}}>Meta Description (Google snippet) <span style={{color:metaDescription.length>155?C.red:metaDescription.length>=130?C.green:C.textMut}}>({metaDescription.length}/155{metaDescription.length>=130&&metaDescription.length<=155?" ":""})</span></label>
+ <Btn onClick={async()=>{if(!file)return;setGenerating(true);try{const{metaDescription:md}=await analyzeImageWithClaude(await fileToBase64(file),file.type,password);setMetaDescription(md);}catch(err){setMessage({type:"err",text:(err as Error).message});}setGenerating(false);}} disabled={generating} variant="ghost" style={{fontSize:"0.65rem",padding:"5px 14px"}}>{generating?" Analysing…":" AI Generate"}</Btn>
         </div>
         <input value={metaDescription} onChange={e=>setMetaDescription(e.target.value)} placeholder="130–155 chars · keyword-rich · what Google shows in search results" style={{...inp,borderColor:metaDescription.length>155?C.red:metaDescription.length>=130&&metaDescription.length<=155?C.green:C.border}}/>
         <p style={{color:C.textMut,fontSize:"0.62rem",marginTop:"6px"}}>Leave blank to auto-generate from the description. Visible in Google search results only.</p>
@@ -375,44 +375,44 @@ function ImageUploaderTab({password}:{password:string}){
       <Card style={{padding:"14px 18px",borderColor:isAdult?C.red:C.border,background:isAdult?"rgba(255,46,158,0.08)":C.surface}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px"}}>
           <div><p style={{color:C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}>{isAdult&&<><AdultBadge/>{" "}</>}16+ Adult / Mature Content</p><p style={{color:C.textMut,fontSize:"0.68rem"}}>Shows 16+ badge and requires age confirmation.</p></div>
-          <Btn onClick={()=>setIsAdult(!isAdult)} variant={isAdult?"danger":"ghost"} style={{flexShrink:0}}>{isAdult?"✓ 16+ ON":"Mark as 16+"}</Btn>
+ <Btn onClick={()=>setIsAdult(!isAdult)} variant={isAdult?"danger":"ghost"} style={{flexShrink:0}}>{isAdult?" 16+ ON":"Mark as 16+"}</Btn>
         </div>
       </Card>
       <Card style={{padding:"14px 18px",borderColor:commentsEnabled?"rgba(255,210,63,0.5)":C.border,background:commentsEnabled?"rgba(255,210,63,0.06)":C.surface}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px"}}>
           <div>
-            <p style={{color:commentsEnabled?C.gold:C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}>💬 Birthday Wishes / Comments Section</p>
+ <p style={{color:commentsEnabled?C.gold:C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}> Birthday Wishes / Comments Section</p>
             <p style={{color:C.textMut,fontSize:"0.68rem",lineHeight:1.6}}>Allow visitors to leave birthday wishes on this wallpaper&apos;s page.<br/>Wishes require your approval before appearing publicly.</p>
           </div>
-          <Btn onClick={()=>setCommentsEnabled(!commentsEnabled)} variant={commentsEnabled?"success":"ghost"} style={{flexShrink:0}}>{commentsEnabled?"✓ Comments ON":"Enable Comments"}</Btn>
+ <Btn onClick={()=>setCommentsEnabled(!commentsEnabled)} variant={commentsEnabled?"success":"ghost"} style={{flexShrink:0}}>{commentsEnabled?" Comments ON":"Enable Comments"}</Btn>
         </div>
       </Card>
       <Card style={{padding:"14px 18px",borderColor:isAvatar?"rgba(99,179,237,0.5)":C.border,background:isAvatar?"rgba(99,179,237,0.06)":C.surface}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px"}}>
           <div>
-            <p style={{color:isAvatar?"#63b3ed":C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}>🎭 Discord Avatar / Profile Picture</p>
+ <p style={{color:isAvatar?"#63b3ed":C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}> Discord Avatar / Profile Picture</p>
             <p style={{color:C.textMut,fontSize:"0.68rem",lineHeight:1.6}}>Show on <a href="/avatars" target="_blank" rel="noopener" style={{color:"#63b3ed"}}>/avatars</a> — displays as a perfect 1:1 square pfp.</p>
           </div>
-          <Btn onClick={()=>setIsAvatar(!isAvatar)} variant={isAvatar?"success":"ghost"} style={{flexShrink:0,borderColor:isAvatar?"#63b3ed":undefined,color:isAvatar?"#63b3ed":undefined}}>{isAvatar?"✓ Avatar ON":"Mark as Avatar"}</Btn>
+ <Btn onClick={()=>setIsAvatar(!isAvatar)} variant={isAvatar?"success":"ghost"} style={{flexShrink:0,borderColor:isAvatar?"#63b3ed":undefined,color:isAvatar?"#63b3ed":undefined}}>{isAvatar?" Avatar ON":"Mark as Avatar"}</Btn>
         </div>
       </Card>
       <Card style={{padding:"14px 18px",borderColor:selectedTags.includes("lock-screen-wallpaper")||selectedTags.includes("home-screen-wallpaper")?"rgba(255,210,63,0.5)":C.border,background:selectedTags.includes("lock-screen-wallpaper")||selectedTags.includes("home-screen-wallpaper")?"rgba(255,210,63,0.06)":C.surface}}>
         <div>
-          <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}>🔒🏠 Lock Screen / Home Screen Pages</p>
+ <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}> Lock Screen / Home Screen Pages</p>
           <p style={{color:C.textMut,fontSize:"0.68rem",lineHeight:1.6,marginBottom:"10px"}}>Show this wallpaper on the dedicated <code>/iphone/lock-screen-wallpapers</code> or <code>/home-screen-wallpapers</code> pages (and the Android equivalents). Pick one, both, or neither.</p>
           <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
-            <Btn onClick={()=>setSelectedTags(prev=>prev.includes("lock-screen-wallpaper")?prev.filter(t=>t!=="lock-screen-wallpaper"):[...prev,"lock-screen-wallpaper"])} variant={selectedTags.includes("lock-screen-wallpaper")?"success":"ghost"} style={{borderColor:selectedTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined,color:selectedTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined}}>{selectedTags.includes("lock-screen-wallpaper")?"🔒 Lock Screen ON":"Mark as Lock Screen"}</Btn>
-            <Btn onClick={()=>setSelectedTags(prev=>prev.includes("home-screen-wallpaper")?prev.filter(t=>t!=="home-screen-wallpaper"):[...prev,"home-screen-wallpaper"])} variant={selectedTags.includes("home-screen-wallpaper")?"success":"ghost"} style={{borderColor:selectedTags.includes("home-screen-wallpaper")?"#ffd23f":undefined,color:selectedTags.includes("home-screen-wallpaper")?"#ffd23f":undefined}}>{selectedTags.includes("home-screen-wallpaper")?"🏠 Home Screen ON":"Mark as Home Screen"}</Btn>
+ <Btn onClick={()=>setSelectedTags(prev=>prev.includes("lock-screen-wallpaper")?prev.filter(t=>t!=="lock-screen-wallpaper"):[...prev,"lock-screen-wallpaper"])} variant={selectedTags.includes("lock-screen-wallpaper")?"success":"ghost"} style={{borderColor:selectedTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined,color:selectedTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined}}>{selectedTags.includes("lock-screen-wallpaper")?" Lock Screen ON":"Mark as Lock Screen"}</Btn>
+ <Btn onClick={()=>setSelectedTags(prev=>prev.includes("home-screen-wallpaper")?prev.filter(t=>t!=="home-screen-wallpaper"):[...prev,"home-screen-wallpaper"])} variant={selectedTags.includes("home-screen-wallpaper")?"success":"ghost"} style={{borderColor:selectedTags.includes("home-screen-wallpaper")?"#ffd23f":undefined,color:selectedTags.includes("home-screen-wallpaper")?"#ffd23f":undefined}}>{selectedTags.includes("home-screen-wallpaper")?" Home Screen ON":"Mark as Home Screen"}</Btn>
           </div>
         </div>
       </Card>
       <Card style={{padding:"14px 18px",borderColor:isPair?"rgba(236,72,153,0.5)":C.border,background:isPair?"rgba(236,72,153,0.06)":C.surface}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px"}}>
           <div>
-            <p style={{color:isPair?"#ec48a9":C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}>💞 Matching Pair (soulmate / bestfriend avatars)</p>
+ <p style={{color:isPair?"#ec48a9":C.textSec,fontSize:"0.72rem",marginBottom:"4px"}}> Matching Pair (soulmate / bestfriend avatars)</p>
             <p style={{color:C.textMut,fontSize:"0.68rem",lineHeight:1.6}}>Upload two images that share one story. They show as a single card on <a href="/avatars" target="_blank" rel="noopener" style={{color:"#ec48a9"}}>/avatars</a> with a slideshow between them — each half downloads separately. Automatically marked as Avatar.</p>
           </div>
-          <Btn onClick={()=>{const next=!isPair;setIsPair(next);if(next)setIsAvatar(true);}} variant={isPair?"success":"ghost"} style={{flexShrink:0,borderColor:isPair?"#ec48a9":undefined,color:isPair?"#ec48a9":undefined}}>{isPair?"✓ Pair ON":"Mark as Matching Pair"}</Btn>
+ <Btn onClick={()=>{const next=!isPair;setIsPair(next);if(next)setIsAvatar(true);}} variant={isPair?"success":"ghost"} style={{flexShrink:0,borderColor:isPair?"#ec48a9":undefined,color:isPair?"#ec48a9":undefined}}>{isPair?" Pair ON":"Mark as Matching Pair"}</Btn>
         </div>
         {isPair&&<div style={{marginTop:"16px",display:"flex",flexDirection:"column",gap:"12px"}}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"12px"}}>
@@ -423,7 +423,7 @@ function ImageUploaderTab({password}:{password:string}){
             <label style={{...lbl,marginBottom:"8px"}}>{`Partner B — "${labelB||"second"}" Image (required)`}</label>
             <div onDragOver={e=>{e.preventDefault();setPairDragging(true);}} onDragLeave={()=>setPairDragging(false)} onDrop={onPairDrop} onClick={()=>pairFileInputRef.current?.click()} style={{border:`2px dashed ${pairDragging?"#ec48a9":pairFile?C.green:C.border}`,background:pairDragging?"rgba(236,72,153,0.06)":C.surface,padding:"28px 24px",textAlign:"center",cursor:"pointer",transition:"all 0.2s"}}>
               <input ref={pairFileInputRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)handlePairFileSelect(f);}}/>
-              {pairPreview?<div style={{display:"flex",gap:"24px",alignItems:"flex-start",justifyContent:"center",flexWrap:"wrap"}}><img src={pairPreview} alt="Partner B preview" style={{maxHeight:"160px",maxWidth:"140px",objectFit:"contain",border:`1px solid ${C.border}`}}/><div style={{textAlign:"left"}}><p style={{color:C.green,fontSize:"0.75rem",marginBottom:"6px"}}>✓ Partner B ready</p><p style={{color:C.textPri,fontSize:"0.85rem"}}>{pairFile?.name}</p><p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"6px"}}>Click to replace</p></div></div>:<><p style={{fontSize:"1.7rem",marginBottom:"8px"}}>🖼️</p><p style={{color:C.textPri,fontSize:"0.85rem"}}>{pairDragging?"Drop it!":`Drag & drop "${labelB||"Partner B"}"'s image here`}</p><p style={{color:C.textSec,fontSize:"0.72rem"}}>or click to browse</p></>}
+ {pairPreview?<div style={{display:"flex",gap:"24px",alignItems:"flex-start",justifyContent:"center",flexWrap:"wrap"}}><img src={pairPreview} alt="Partner B preview" style={{maxHeight:"160px",maxWidth:"140px",objectFit:"contain",border:`1px solid ${C.border}`}}/><div style={{textAlign:"left"}}><p style={{color:C.green,fontSize:"0.75rem",marginBottom:"6px"}}> Partner B ready</p><p style={{color:C.textPri,fontSize:"0.85rem"}}>{pairFile?.name}</p><p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"6px"}}>Click to replace</p></div></div>:<><p style={{fontSize:"1.7rem",marginBottom:"8px"}}></p><p style={{color:C.textPri,fontSize:"0.85rem"}}>{pairDragging?"Drop it!":`Drag & drop "${labelB||"Partner B"}"'s image here`}</p><p style={{color:C.textSec,fontSize:"0.72rem"}}>or click to browse</p></>}
             </div>
           </div>
           <p style={{color:C.textMut,fontSize:"0.62rem",lineHeight:1.6}}>Title, slug, description, tags, and badges above are shared by both halves — each just gets its label appended (e.g. &ldquo;{title||"Your Title"} — {labelA||"Him"}&rdquo;). Write the lore note once; it covers the whole pair.</p>
@@ -431,10 +431,10 @@ function ImageUploaderTab({password}:{password:string}){
             <label style={{...lbl,marginBottom:"6px",fontSize:"0.65rem"}}>4K / Upscaled Image for &ldquo;{labelB||"Her"}&rdquo; (optional)</label>
             <input ref={pairHighResInputRef} type="file" accept="image/*" id="pair-highres-input" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f)setPairHighResFile(f);}}/>
             <label htmlFor="pair-highres-input" style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"transparent",border:`1px solid ${pairHighResFile?C.gold:C.border}`,color:pairHighResFile?C.gold:C.textSec,padding:"7px 14px",cursor:"pointer",fontSize:"0.68rem",fontFamily:"monospace",letterSpacing:"0.08em"}}>
-              {pairHighResFile?"✓ 4K Ready — click to replace":"📁 Browse 4K File for Partner B"}
+ {pairHighResFile?" 4K Ready — click to replace":" Browse 4K File for Partner B"}
             </label>
             {pairHighResFile&&<div style={{marginTop:"8px",display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
-              <p style={{color:C.gold,fontSize:"0.75rem"}}>✓ {pairHighResFile.name}</p>
+ <p style={{color:C.gold,fontSize:"0.75rem"}}> {pairHighResFile.name}</p>
               <p style={{color:C.textSec,fontSize:"0.7rem"}}>{(pairHighResFile.size/1024/1024).toFixed(1)} MB</p>
               <button onClick={()=>{setPairHighResFile(null);if(pairHighResInputRef.current)pairHighResInputRef.current.value="";}} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.red,padding:"3px 10px",cursor:"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}>Remove</button>
             </div>}
@@ -444,7 +444,7 @@ function ImageUploaderTab({password}:{password:string}){
       <Card style={{padding:"16px"}}>
         <label style={lbl}>Device Type</label>
         <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
-          {(["","IPHONE","ANDROID","PC"] as const).map(d=><button key={d} type="button" onClick={()=>setDeviceType(d)} style={{background:deviceType===d?C.red:"transparent",border:`1px solid ${deviceType===d?C.red:C.border}`,color:deviceType===d?C.white:C.textSec,padding:"8px 20px",cursor:"pointer",fontSize:"0.7rem",letterSpacing:"0.1em",textTransform:"uppercase",fontFamily:"monospace"}}>{d===""?"Any":d==="IPHONE"?"📱 iPhone":d==="ANDROID"?"🤖 Android":"🖥️ PC"}</button>)}
+ {(["","IPHONE","ANDROID","PC"] as const).map(d=><button key={d} type="button" onClick={()=>setDeviceType(d)} style={{background:deviceType===d?C.red:"transparent",border:`1px solid ${deviceType===d?C.red:C.border}`,color:deviceType===d?C.white:C.textSec,padding:"8px 20px",cursor:"pointer",fontSize:"0.7rem",letterSpacing:"0.1em",textTransform:"uppercase",fontFamily:"monospace"}}>{d===""?"Any":d==="IPHONE"?" iPhone":d==="ANDROID"?" Android":" PC"}</button>)}
         </div>
       </Card>
       <Card style={{padding:"16px"}}>
@@ -455,7 +455,7 @@ function ImageUploaderTab({password}:{password:string}){
           </div>
           <ResidentTagPicker selectedTags={selectedTags} onToggle={(tag)=>setSelectedTags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} password={password}/>
           <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"10px"}}>
-          {[...ALL_TAGS,...customTags].map(tag=><button key={tag} type="button" onClick={()=>toggleTag(tag)} style={{background:selectedTags.includes(tag)?"rgba(255,46,158,0.2)":"transparent",border:`1px solid ${selectedTags.includes(tag)?C.red:C.border}`,color:selectedTags.includes(tag)?C.textPri:C.textSec,padding:"5px 12px",cursor:"pointer",fontSize:"0.65rem",letterSpacing:"0.08em",fontFamily:"monospace"}}>{selectedTags.includes(tag)?"✓ ":""}{tag}</button>)}
+ {[...ALL_TAGS,...customTags].map(tag=><button key={tag} type="button" onClick={()=>toggleTag(tag)} style={{background:selectedTags.includes(tag)?"rgba(255,46,158,0.2)":"transparent",border:`1px solid ${selectedTags.includes(tag)?C.red:C.border}`,color:selectedTags.includes(tag)?C.textPri:C.textSec,padding:"5px 12px",cursor:"pointer",fontSize:"0.65rem",letterSpacing:"0.08em",fontFamily:"monospace"}}>{selectedTags.includes(tag)?" ":""}{tag}</button>)}
         </div>
         <div style={{display:"flex",gap:"8px"}}>
           <input placeholder="Add custom tag…" value={newTagInput} onChange={e=>setNewTagInput(e.target.value.toLowerCase().replace(/\s+/g,"-"))} onKeyDown={e=>{if(e.key==="Enter"&&newTagInput.trim()){const v=newTagInput.trim();setCustomTags(prev=>prev.includes(v)?prev:[...prev,v]);setSelectedTags(prev=>prev.includes(v)?prev:[...prev,v]);setNewTagInput("");}}} style={{...inp,flex:1,fontSize:"0.75rem"}}/>
@@ -464,15 +464,15 @@ function ImageUploaderTab({password}:{password:string}){
       </Card>
       <Card style={{padding:"16px"}}><label style={lbl}>Collection (optional)</label><select value={collectionId} onChange={e=>setCollectionId(e.target.value)} style={{...inp,cursor:"pointer"}}><option value="">— Standalone (no collection) —</option>{collections.map(c=><option key={c.id} value={c.id}>{c.title} ({c.slug})</option>)}</select></Card>
       <Card style={{padding:"14px 16px",background:"rgba(147,51,234,0.06)",borderColor:"rgba(147,51,234,0.3)"}}>
-        <p style={{color:C.purple,fontSize:"0.72rem",marginBottom:"8px"}}>✦ Upload summary</p>
+ <p style={{color:C.purple,fontSize:"0.72rem",marginBottom:"8px"}}> Upload summary</p>
         <div style={{display:"flex",flexDirection:"column",gap:"4px",fontSize:"0.7rem",color:C.textSec}}>
-          <span>📷 {isPair?`Image 1 ("${labelA||"Him"}")`:"Thumbnail"}: {file?`${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`:"Not set"} → stored at <code style={{color:C.gold}}>thumbnails/{slug}/</code></span>
-          {isPair?<><span>📷 Image 2 (&ldquo;{labelB||"Her"}&rdquo;): {pairFile?`${pairFile.name} (${(pairFile.size/1024/1024).toFixed(1)} MB)`:"Not set"} → stored at <code style={{color:C.gold}}>thumbnails/{slug}-{(labelB||"her").toLowerCase()}/</code></span><span>{pairHighResFile?`🖼 4K for "${labelB||"Her"}": ${pairHighResFile.name} (${(pairHighResFile.size/1024/1024).toFixed(1)} MB)`:`4K for "${labelB||"Her"}": none — thumbnail used for downloads`} → stored at <code style={{color:C.gold}}>high-res/{slug}-{(labelB||"her").toLowerCase()}/</code></span></>:<span>{highResFile?`🖼 4K file: ${highResFile.name} (${(highResFile.size/1024/1024).toFixed(1)} MB)`:` 4K file: none — thumbnail will be used for downloads`} → stored at <code style={{color:C.gold}}>high-res/{slug}/</code></span>}
+ <span> {isPair?`Image 1 ("${labelA||"Him"}")`:"Thumbnail"}: {file?`${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`:"Not set"} → stored at <code style={{color:C.gold}}>thumbnails/{slug}/</code></span>
+ {isPair?<><span> Image 2 (&ldquo;{labelB||"Her"}&rdquo;): {pairFile?`${pairFile.name} (${(pairFile.size/1024/1024).toFixed(1)} MB)`:"Not set"} → stored at <code style={{color:C.gold}}>thumbnails/{slug}-{(labelB||"her").toLowerCase()}/</code></span><span>{pairHighResFile?` 4K for "${labelB||"Her"}": ${pairHighResFile.name} (${(pairHighResFile.size/1024/1024).toFixed(1)} MB)`:`4K for "${labelB||"Her"}": none — thumbnail used for downloads`} → stored at <code style={{color:C.gold}}>high-res/{slug}-{(labelB||"her").toLowerCase()}/</code></span></>:<span>{highResFile?` 4K file: ${highResFile.name} (${(highResFile.size/1024/1024).toFixed(1)} MB)`:` 4K file: none — thumbnail will be used for downloads`} → stored at <code style={{color:C.gold}}>high-res/{slug}/</code></span>}
           <span style={{color:C.textMut,fontSize:"0.65rem",marginTop:"4px"}}>{isPair?"Two image rows will be created, linked by a shared pair id, with the same title/description/tags and each label appended.":"Users see the thumbnail everywhere. Clicking Download serves the 4K file via a secure signed URL."}</span>
         </div>
       </Card>
-      <Btn onClick={handleUpload} disabled={uploading} style={{padding:"14px 32px",fontSize:"0.82rem"}}>{uploading?"⏳ Uploading…":isPair?"💞 Upload Matching Pair":"📤 Upload Image"}</Btn>
-      {uploadedUrl&&<Card style={{padding:"14px 16px",borderColor:C.green,background:"rgba(74,222,128,0.08)"}}><p style={{color:C.green,fontSize:"0.8rem",marginBottom:"6px"}}>✓ Uploaded successfully</p><a href={uploadedUrl} target="_blank" rel="noopener noreferrer" style={{color:C.gold,fontSize:"0.75rem",wordBreak:"break-all"}}>{uploadedUrl}</a></Card>}
+ <Btn onClick={handleUpload} disabled={uploading} style={{padding:"14px 32px",fontSize:"0.82rem"}}>{uploading?"⏳ Uploading…":isPair?" Upload Matching Pair":" Upload Image"}</Btn>
+ {uploadedUrl&&<Card style={{padding:"14px 16px",borderColor:C.green,background:"rgba(74,222,128,0.08)"}}><p style={{color:C.green,fontSize:"0.8rem",marginBottom:"6px"}}> Uploaded successfully</p><a href={uploadedUrl} target="_blank" rel="noopener noreferrer" style={{color:C.gold,fontSize:"0.75rem",wordBreak:"break-all"}}>{uploadedUrl}</a></Card>}
     </>}
   </div>;
 }
@@ -480,15 +480,15 @@ function ImageUploaderTab({password}:{password:string}){
 function BlogTab({password,prefillTitle,prefillLabel,onPrefillUsed}:{password:string;prefillTitle:string;prefillLabel:string;onPrefillUsed:()=>void}){
   const[mode,setMode]=useState<"list"|"new"|"edit">("list");const[posts,setPosts]=useState<Post[]>([]);const[loading,setLoading]=useState(true);const[editPost,setEditPost]=useState<Post|null>(null);const[title,setTitle]=useState("");const[slug,setSlug]=useState("");const[label,setLabel]=useState("Wallpaper Guides");const[content,setContent]=useState("");const[featImg,setFeatImg]=useState("");const[saving,setSaving]=useState(false);const[deleting,setDeleting]=useState<string|null>(null);const[msg,setMsg]=useState<{type:"ok"|"err";text:string}|null>(null);const[contentMode,setContentMode]=useState<"html"|"preview">("html");
   const[blogImgFile,setBlogImgFile]=useState<File|null>(null);const[blogImgUploading,setBlogImgUploading]=useState(false);const[blogImgMsg,setBlogImgMsg]=useState<{type:"ok"|"err";text:string}|null>(null);const blogImgInputRef=useRef<HTMLInputElement>(null);
-  async function handleBlogImageUpload(file:File){setBlogImgUploading(true);setBlogImgMsg(null);try{const form=new FormData();form.append("file",file);const res=await fetch("/api/hw-admin/upload-blog-image",{method:"POST",headers:{"x-admin-password":password},body:form});const j=await res.json();if(res.ok){setFeatImg(j.url);setBlogImgMsg({type:"ok",text:"✓ Image uploaded — URL filled in below"});}else setBlogImgMsg({type:"err",text:j.error??"Upload failed"});}catch{setBlogImgMsg({type:"err",text:"Network error."});}setBlogImgUploading(false);}
+ async function handleBlogImageUpload(file:File){setBlogImgUploading(true);setBlogImgMsg(null);try{const form=new FormData();form.append("file",file);const res=await fetch("/api/hw-admin/upload-blog-image",{method:"POST",headers:{"x-admin-password":password},body:form});const j=await res.json();if(res.ok){setFeatImg(j.url);setBlogImgMsg({type:"ok",text:" Image uploaded — URL filled in below"});}else setBlogImgMsg({type:"err",text:j.error??"Upload failed"});}catch{setBlogImgMsg({type:"err",text:"Network error."});}setBlogImgUploading(false);}
   const load=useCallback(async()=>{setLoading(true);try{const res=await fetch("/api/hw-admin/blogs",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();setPosts(j.posts??[]);}}catch{}setLoading(false);},[password]);
   useEffect(()=>{load();},[load]);
   useEffect(()=>{if(prefillTitle){setTitle(prefillTitle);setSlug(prefillTitle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));setLabel(prefillLabel||"Wallpaper Guides");setMode("new");onPrefillUsed();}},[prefillTitle,prefillLabel,onPrefillUsed]);
   function openNew(){setTitle("");setSlug("");setLabel("Wallpaper Guides");setContent("");setFeatImg("");setEditPost(null);setMsg(null);setMode("new");}
   function openEdit(p:Post){setEditPost(p);setTitle(p.title);setSlug(p.slug);setLabel(p.label);setContent(p.content??"");setFeatImg(p.featuredImage??"");setMsg(null);setMode("edit");}
-  async function handleSave(){if(!title||!slug||!content){setMsg({type:"err",text:"Title, slug, and content are required."});return;}setSaving(true);setMsg(null);const isEdit=mode==="edit"&&editPost;try{const res=await fetch("/api/hw-admin/blogs",{method:isEdit?"PATCH":"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug,title,content,label,featuredImage:featImg||null})});const j=await res.json();if(res.ok){await load();setMode("list");setMsg({type:"ok",text:`✓ ${isEdit?"Updated":"Published"}: "${title}"`});}else setMsg({type:"err",text:j.error??"Save failed."});}catch{setMsg({type:"err",text:"Network error."});}setSaving(false);}
+ async function handleSave(){if(!title||!slug||!content){setMsg({type:"err",text:"Title, slug, and content are required."});return;}setSaving(true);setMsg(null);const isEdit=mode==="edit"&&editPost;try{const res=await fetch("/api/hw-admin/blogs",{method:isEdit?"PATCH":"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug,title,content,label,featuredImage:featImg||null})});const j=await res.json();if(res.ok){await load();setMode("list");setMsg({type:"ok",text:` ${isEdit?"Updated":"Published"}: "${title}"`});}else setMsg({type:"err",text:j.error??"Save failed."});}catch{setMsg({type:"err",text:"Network error."});}setSaving(false);}
   async function handleDelete(p:Post){if(!confirm(`Delete "${p.title}"?`))return;setDeleting(p.slug);try{await fetch("/api/hw-admin/blogs",{method:"DELETE",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:p.slug})});load();}catch{}setDeleting(null);}
-  async function handleTogglePost(p:Post){setMsg(null);try{const newVal=!(p as Post&{published?:boolean}).published;const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:p.slug,published:newVal})});if(res.ok){setMsg({type:"ok",text:newVal?`✓ "${p.title}" is now LIVE`:`✓ "${p.title}" UNPUBLISHED`});setPosts(prev=>prev.map(x=>x.slug===p.slug?{...x,published:newVal}:x));}else setMsg({type:"err",text:"Toggle failed."});}catch{setMsg({type:"err",text:"Network error."});}}
+ async function handleTogglePost(p:Post){setMsg(null);try{const newVal=!(p as Post&{published?:boolean}).published;const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:p.slug,published:newVal})});if(res.ok){setMsg({type:"ok",text:newVal?` "${p.title}" is now LIVE`:` "${p.title}" UNPUBLISHED`});setPosts(prev=>prev.map(x=>x.slug===p.slug?{...x,published:newVal}:x));}else setMsg({type:"err",text:"Toggle failed."});}catch{setMsg({type:"err",text:"Network error."});}}
   const wordCount=content.replace(/<[^>]*>/g," ").split(/\s+/).filter(Boolean).length;
   if(mode==="new"||mode==="edit")return<div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
     <div style={{display:"flex",alignItems:"center",gap:"16px",marginBottom:"4px"}}><Btn onClick={()=>{setMode("list");setMsg(null);}} variant="ghost">← Back</Btn><h2 style={{color:C.textPri,fontSize:"1rem",fontWeight:400,margin:0}}>{mode==="edit"?`Editing: ${editPost?.title}`:"New Blog Post"}</h2></div>
@@ -500,13 +500,13 @@ function BlogTab({password,prefillTitle,prefillLabel,onPrefillUsed}:{password:st
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px"}}>
       <Card style={{padding:"16px"}}><label style={lbl}>Category Label</label><select value={label} onChange={e=>setLabel(e.target.value)} style={{...inp,appearance:"none"}}>{ALL_LABELS.map(l=><option key={l} value={l}>{l}</option>)}</select></Card>
       <Card style={{padding:"16px",borderColor:featImg?"rgba(255,210,63,0.4)":C.border,background:featImg?"rgba(255,210,63,0.04)":C.surface}}>
-        <label style={{...lbl,marginBottom:"10px",color:C.gold}}>🖼 Featured Image (optional)</label>
+ <label style={{...lbl,marginBottom:"10px",color:C.gold}}> Featured Image (optional)</label>
         <p style={{color:C.textMut,fontSize:"0.65rem",marginBottom:"12px",lineHeight:1.6}}>Upload directly from your local machine → gets stored in R2 → public URL filled in automatically.</p>
         {blogImgMsg&&<Msg msg={blogImgMsg}/>}
         <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"10px",flexWrap:"wrap"}}>
           <input ref={blogImgInputRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files?.[0];if(f){setBlogImgFile(f);handleBlogImageUpload(f);}}}/>
           <label onClick={()=>blogImgInputRef.current?.click()} style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"transparent",border:`1px solid ${blogImgFile?C.gold:C.border}`,color:blogImgFile?C.gold:C.textSec,padding:"8px 16px",cursor:"pointer",fontSize:"0.7rem",fontFamily:"monospace",letterSpacing:"0.08em",flexShrink:0}}>
-            {blogImgUploading?"⏳ Uploading…":blogImgFile?"✓ "+blogImgFile.name:"📁 Choose Image File"}
+ {blogImgUploading?"⏳ Uploading…":blogImgFile?" "+blogImgFile.name:" Choose Image File"}
           </label>
           {featImg&&<a href={featImg} target="_blank" rel="noopener noreferrer" style={{color:C.gold,fontSize:"0.65rem",textDecoration:"none",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:"240px"}}>↗ {featImg}</a>}
         </div>
@@ -516,22 +516,22 @@ function BlogTab({password,prefillTitle,prefillLabel,onPrefillUsed}:{password:st
     </div>
     <Card style={{padding:"16px"}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"8px",flexWrap:"wrap",gap:"8px"}}>
-        <label style={{...lbl,marginBottom:0}}>Content (HTML) <span style={{color:wordCount>=800?C.green:wordCount>0?C.gold:C.textMut}}>({wordCount} words{wordCount>=800?" ✓":" — aim for 800+"})</span></label>
-        <div style={{display:"flex",gap:"4px"}}>{(["html","preview"] as const).map(m=><button key={m} onClick={()=>setContentMode(m)} style={{background:contentMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:contentMode===m?C.white:C.textSec,padding:"3px 10px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?"👁 Preview":"HTML"}</button>)}</div>
+ <label style={{...lbl,marginBottom:0}}>Content (HTML) <span style={{color:wordCount>=800?C.green:wordCount>0?C.gold:C.textMut}}>({wordCount} words{wordCount>=800?" ":" — aim for 800+"})</span></label>
+ <div style={{display:"flex",gap:"4px"}}>{(["html","preview"] as const).map(m=><button key={m} onClick={()=>setContentMode(m)} style={{background:contentMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:contentMode===m?C.white:C.textSec,padding:"3px 10px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?" Preview":"HTML"}</button>)}</div>
       </div>
       <HtmlToolbar textareaId="blog-content-ta" value={content} onChange={setContent} password={password}/>
       {contentMode==="html"?<textarea id="blog-content-ta" value={content} onChange={e=>setContent(e.target.value)} placeholder={"<h2>Introduction</h2>\n<p>Your article content here…</p>"} rows={20} spellCheck={false} style={{...inp,resize:"vertical",lineHeight:"1.6",fontFamily:"monospace",fontSize:"0.8rem"}}/>:<div style={{minHeight:"400px",border:`1px solid ${C.border}`,padding:"24px",background:"#08060f",lineHeight:"1.9",color:C.textPri}} dangerouslySetInnerHTML={{__html:content||`<p style='color:${C.textMut}'>Nothing to preview yet…</p>`}}/>}
     </Card>
     <div style={{display:"flex",gap:"10px"}}>
-      <Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":"💾 Publish Post"}</Btn>
+ <Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":" Publish Post"}</Btn>
       <Btn onClick={()=>{setMode("list");setMsg(null);}} variant="ghost">Cancel</Btn>
-      {mode==="edit"&&editPost&&<a href={`${SITE_URL}/blog/${editPost.slug}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",padding:"10px 16px",border:`1px solid ${C.green}`,color:C.green,textDecoration:"none",fontSize:"0.7rem",fontFamily:"monospace"}}>👁 View Live →</a>}
+ {mode==="edit"&&editPost&&<a href={`${SITE_URL}/blog/${editPost.slug}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",padding:"10px 16px",border:`1px solid ${C.green}`,color:C.green,textDecoration:"none",fontSize:"0.7rem",fontFamily:"monospace"}}> View Live →</a>}
     </div>
   </div>;
   return<div>
     <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"24px"}}><div><p style={eyebrow}>Blog Posts</p><p style={{color:C.textSec,fontSize:"0.82rem"}}>{posts.length} posts published</p></div><Btn onClick={openNew}>+ New Post</Btn></div>
     <Msg msg={msg}/>
-    {loading?<p style={{color:C.textSec}}>Loading posts…</p>:posts.length===0?<Card style={{textAlign:"center",padding:"48px"}}><p style={{color:C.textMut,marginBottom:"16px"}}>No posts yet.</p><Btn onClick={openNew}>Write Your First Post</Btn></Card>:<div style={{display:"flex",flexDirection:"column",gap:"8px"}}>{posts.map(p=><Card key={p.slug} style={{padding:"16px 18px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px",flexWrap:"wrap",borderColor:p.published===false?"rgba(255,46,158,0.4)":C.border,background:p.published===false?"rgba(255,46,158,0.04)":C.surface}}><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontWeight:500,marginBottom:"4px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.title}</p><div style={{display:"flex",gap:"12px",fontSize:"0.7rem",color:C.textMut,flexWrap:"wrap"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"1px 8px"}}>{p.label}</span><span>{new Date(p.createdAt).toLocaleDateString()}</span><span>/blog/{p.slug}</span>{p.published===false&&<span style={{background:"rgba(255,46,158,0.15)",color:C.red,padding:"1px 8px",fontSize:"0.6rem"}}>● HIDDEN</span>}</div></div><div style={{display:"flex",gap:"8px",flexShrink:0}}><Btn onClick={()=>handleTogglePost(p)} variant={p.published===false?"success":"danger"} style={{padding:"7px 14px",fontSize:"0.68rem"}}>{p.published===false?"⬆ Publish":"⬇ Unpublish"}</Btn><Btn onClick={()=>openEdit(p)} variant="ghost" style={{padding:"7px 14px",fontSize:"0.68rem"}}>✏️ Edit</Btn><Btn onClick={()=>handleDelete(p)} disabled={deleting===p.slug} variant="danger" style={{padding:"7px 14px",fontSize:"0.68rem"}}>{deleting===p.slug?"…":"Delete"}</Btn></div></Card>)}</div>}
+ {loading?<p style={{color:C.textSec}}>Loading posts…</p>:posts.length===0?<Card style={{textAlign:"center",padding:"48px"}}><p style={{color:C.textMut,marginBottom:"16px"}}>No posts yet.</p><Btn onClick={openNew}>Write Your First Post</Btn></Card>:<div style={{display:"flex",flexDirection:"column",gap:"8px"}}>{posts.map(p=><Card key={p.slug} style={{padding:"16px 18px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"16px",flexWrap:"wrap",borderColor:p.published===false?"rgba(255,46,158,0.4)":C.border,background:p.published===false?"rgba(255,46,158,0.04)":C.surface}}><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontWeight:500,marginBottom:"4px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.title}</p><div style={{display:"flex",gap:"12px",fontSize:"0.7rem",color:C.textMut,flexWrap:"wrap"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"1px 8px"}}>{p.label}</span><span>{new Date(p.createdAt).toLocaleDateString()}</span><span>/blog/{p.slug}</span>{p.published===false&&<span style={{background:"rgba(255,46,158,0.15)",color:C.red,padding:"1px 8px",fontSize:"0.6rem"}}>● HIDDEN</span>}</div></div><div style={{display:"flex",gap:"8px",flexShrink:0}}><Btn onClick={()=>handleTogglePost(p)} variant={p.published===false?"success":"danger"} style={{padding:"7px 14px",fontSize:"0.68rem"}}>{p.published===false?" Publish":" Unpublish"}</Btn><Btn onClick={()=>openEdit(p)} variant="ghost" style={{padding:"7px 14px",fontSize:"0.68rem"}}> Edit</Btn><Btn onClick={()=>handleDelete(p)} disabled={deleting===p.slug} variant="danger" style={{padding:"7px 14px",fontSize:"0.68rem"}}>{deleting===p.slug?"…":"Delete"}</Btn></div></Card>)}</div>}
   </div>;
 }
 
@@ -546,11 +546,11 @@ function ResidentTagPicker({selectedTags,onToggle,password}:{selectedTags:string
   if(residents.length===0)return null;
   return(
     <div style={{marginTop:"12px",borderTop:"1px solid rgba(168,85,247,0.2)",paddingTop:"12px"}}>
-      <p style={{fontFamily:"monospace",fontSize:"0.62rem",letterSpacing:"0.15em",textTransform:"uppercase",color:"#a855f7",marginBottom:"8px"}}>👥 Assign to Resident</p>
+ <p style={{fontFamily:"monospace",fontSize:"0.62rem",letterSpacing:"0.15em",textTransform:"uppercase",color:"#a855f7",marginBottom:"8px"}}> Assign to Resident</p>
       <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>
         {residents.map(r=>{const tag=`resident:${r.slug}`;const active=selectedTags.includes(tag);return(
           <button key={r.slug} type="button" onClick={()=>onToggle(tag)} style={{background:active?"rgba(168,85,247,0.25)":"transparent",border:`1px solid ${active?"#a855f7":"rgba(168,85,247,0.3)"}`,color:active?"#c77dff":"rgba(168,85,247,0.7)",padding:"5px 14px",cursor:"pointer",fontSize:"0.68rem",fontFamily:"monospace"}}>
-            {active?"✓ ":""}{r.name}
+ {active?" ":""}{r.name}
           </button>
         );})}
       </div>
@@ -606,14 +606,14 @@ function PublishedImagesTab({password}:{password:string}){
   },[sortBy,password]);
 
   function openEdit(img:ImageRecord){setEditing(img);setETitle(img.title);setEDesc(img.description??"");setEAlt(img.altText??"");setEMetaDesc(img.metaDescription??"");setETags(img.tags.filter(t=>t!=="16plus"));setEAdult(img.isAdult);setEAvatar(img.isAvatar??false);setEDevice(img.deviceType??"");setMsg(null);}
-  async function handleAiRegenerate(){if(!editing)return;setAiLoading(true);try{const imgUrl=thumbUrl(editing.r2Key);const{data,mediaType}=await urlToBase64(imgUrl);const result=await analyzeImageWithClaude(data,mediaType,password);if(result.title)setETitle(result.title);if(result.htmlCode)setEDesc(result.htmlCode);if(result.altText)setEAlt(result.altText);if(result.metaDescription)setEMetaDesc(result.metaDescription);if(result.tags?.length)setETags(result.tags);setMsg({type:"ok",text:"✓ AI regenerated title, description, alt text, meta description & tags!"});}catch(err){setMsg({type:"err",text:`⚠ AI failed: ${(err as Error).message}`});}setAiLoading(false);}
-  async function handleSave(){if(!editing)return;setSaving(true);const tags=eTags;try{const res=await fetch(`/api/hw-admin/images/${editing.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:eTitle,description:eDesc,altText:eAlt,metaDescription:eMetaDesc||null,tags,isAdult:eAdult,isAvatar:eAvatar,deviceType:eDevice||null})});const json=await res.json().catch(()=>({}));if(!res.ok){setMsg({type:"err",text:json.error??`Save failed (${res.status})`});setSaving(false);return;}setMsg({type:"ok",text:`✓ Saved "${eTitle}"`});setEditing(null);load(page,q);}catch(err){setMsg({type:"err",text:`Network error: ${(err as Error).message}`});}setSaving(false);}
-  async function handleDelete(img:ImageRecord){if(!confirm(`Delete "${img.title}"?\n\nThis removes from R2 and database permanently.`))return;setDeleting(img.id);try{const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"DELETE",headers:{"x-admin-password":password}});if(!res.ok)throw new Error("Delete failed");setMsg({type:"ok",text:`✓ Deleted "${img.title}"`});load(page,q);}catch{setMsg({type:"err",text:"Delete failed."});}setDeleting(null);}
+ async function handleAiRegenerate(){if(!editing)return;setAiLoading(true);try{const imgUrl=thumbUrl(editing.r2Key);const{data,mediaType}=await urlToBase64(imgUrl);const result=await analyzeImageWithClaude(data,mediaType,password);if(result.title)setETitle(result.title);if(result.htmlCode)setEDesc(result.htmlCode);if(result.altText)setEAlt(result.altText);if(result.metaDescription)setEMetaDesc(result.metaDescription);if(result.tags?.length)setETags(result.tags);setMsg({type:"ok",text:" AI regenerated title, description, alt text, meta description & tags!"});}catch(err){setMsg({type:"err",text:` AI failed: ${(err as Error).message}`});}setAiLoading(false);}
+ async function handleSave(){if(!editing)return;setSaving(true);const tags=eTags;try{const res=await fetch(`/api/hw-admin/images/${editing.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:eTitle,description:eDesc,altText:eAlt,metaDescription:eMetaDesc||null,tags,isAdult:eAdult,isAvatar:eAvatar,deviceType:eDevice||null})});const json=await res.json().catch(()=>({}));if(!res.ok){setMsg({type:"err",text:json.error??`Save failed (${res.status})`});setSaving(false);return;}setMsg({type:"ok",text:` Saved "${eTitle}"`});setEditing(null);load(page,q);}catch(err){setMsg({type:"err",text:`Network error: ${(err as Error).message}`});}setSaving(false);}
+ async function handleDelete(img:ImageRecord){if(!confirm(`Delete "${img.title}"?\n\nThis removes from R2 and database permanently.`))return;setDeleting(img.id);try{const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"DELETE",headers:{"x-admin-password":password}});if(!res.ok)throw new Error("Delete failed");setMsg({type:"ok",text:` Deleted "${img.title}"`});load(page,q);}catch{setMsg({type:"err",text:"Delete failed."});}setDeleting(null);}
   const thumbUrl=(key:string)=>r2Base?`${r2Base}/${key}`:`/api/r2-proxy/${key}`;
   const altOk=eAlt.length>=130&&eAlt.length<=150;
 
   return<div>
-    <Card style={{padding:"14px 18px",marginBottom:"20px",borderColor:C.red}}><strong style={{color:C.gold}}>📸 Published Images</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>View, edit, or delete. Delete removes from R2 CDN + database permanently.</span></Card>
+ <Card style={{padding:"14px 18px",marginBottom:"20px",borderColor:C.red}}><strong style={{color:C.gold}}> Published Images</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>View, edit, or delete. Delete removes from R2 CDN + database permanently.</span></Card>
     <Msg msg={msg}/>
     <div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap",alignItems:"center"}}>
       <input value={q} onChange={e=>{setQ(e.target.value);setPage(1);}} onKeyDown={e=>e.key==="Enter"&&load(1,q)} placeholder="Search by title or slug…" style={{...inp,maxWidth:"320px",flex:1}}/>
@@ -621,9 +621,9 @@ function PublishedImagesTab({password}:{password:string}){
       {/* UPDATED: expanded sort dropdown with downloads option */}
       <select value={sortBy} onChange={e=>setSortBy(e.target.value as "default"|"views-desc"|"views-asc"|"downloads-desc")} style={{...inp,width:"auto",padding:"10px 12px",cursor:"pointer",color:sortBy!=="default"?C.gold:C.textSec,border:`1px solid ${sortBy!=="default"?"rgba(255,210,63,0.6)":C.border}`}}>
         <option value="default">Sort: Default</option>
-        <option value="views-desc">👁 Most Views First</option>
-        <option value="views-asc">👁 Least Views First</option>
-        <option value="downloads-desc">⬇ Most Downloads First</option>
+ <option value="views-desc"> Most Views First</option>
+ <option value="views-asc"> Least Views First</option>
+ <option value="downloads-desc"> Most Downloads First</option>
       </select>
       {loadingDownloads&&<span style={{color:C.textMut,fontSize:"0.7rem",fontFamily:"monospace"}}>Loading download data…</span>}
       <span style={{color:C.textMut,fontSize:"0.72rem",marginLeft:"auto",alignSelf:"center"}}>{total} images total</span>
@@ -631,38 +631,38 @@ function PublishedImagesTab({password}:{password:string}){
 
     {/* Download sort info banner */}
     {sortBy==="downloads-desc"&&!loadingDownloads&&<Card style={{padding:"10px 14px",marginBottom:"16px",borderColor:"rgba(255,46,158,0.3)",background:"rgba(255,46,158,0.06)"}}>
-      <p style={{color:C.textSec,fontSize:"0.7rem"}}>⬇ Showing your heroes — sorted by all-time downloads. Wallpapers with <span style={{color:C.red}}>0</span> may not appear in analytics yet or have no downloads recorded.</p>
+ <p style={{color:C.textSec,fontSize:"0.7rem"}}> Showing your heroes — sorted by all-time downloads. Wallpapers with <span style={{color:C.red}}>0</span> may not appear in analytics yet or have no downloads recorded.</p>
     </Card>}
 
     {editing&&<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.85)",zIndex:1000,display:"flex",alignItems:"flex-start",justifyContent:"center",padding:"40px 16px",overflowY:"auto"}}><div style={{background:C.surface,border:`1px solid ${C.border}`,width:"100%",maxWidth:"720px",padding:"28px",fontFamily:"monospace"}}>
-      <div style={{display:"flex",justifyContent:"space-between",marginBottom:"20px"}}><p style={{...eyebrow,marginBottom:0}}>✏️ Edit Image</p><button onClick={()=>setEditing(null)} style={{background:"none",border:"none",cursor:"pointer",color:C.textSec,fontSize:"1.4rem"}}>×</button></div>
+ <div style={{display:"flex",justifyContent:"space-between",marginBottom:"20px"}}><p style={{...eyebrow,marginBottom:0}}> Edit Image</p><button onClick={()=>setEditing(null)} style={{background:"none",border:"none",cursor:"pointer",color:C.textSec,fontSize:"1.4rem"}}>×</button></div>
       <div style={{display:"flex",gap:"16px",marginBottom:"20px",alignItems:"flex-start"}}>
         <img src={thumbUrl(editing.r2Key)} alt={editing.title} style={{width:"80px",height:"120px",objectFit:"cover",border:`1px solid ${C.border}`,flexShrink:0}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
         <div style={{flex:1}}>
           <p style={lbl}>Slug (read-only)</p>
           <p style={{color:C.purple,fontSize:"0.8rem",marginBottom:"12px"}}>{editing.slug}</p>
           <div style={{background:"rgba(255,46,158,0.06)",border:`1px solid rgba(255,46,158,0.25)`,padding:"12px 16px"}}>
-            <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}>✨ AI Auto-Fill (GLM Vision)</p>
+ <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}> AI Auto-Fill (GLM Vision)</p>
             <p style={{color:C.textSec,fontSize:"0.65rem",marginBottom:"10px"}}>Regenerates title, 200-word description, SEO alt text, meta description & tags from the image.</p>
-            <Btn onClick={handleAiRegenerate} disabled={aiLoading} style={{fontSize:"0.68rem",padding:"8px 16px"}}>{aiLoading?"✨ Analysing…":"✨ Regenerate All with AI"}</Btn>
+ <Btn onClick={handleAiRegenerate} disabled={aiLoading} style={{fontSize:"0.68rem",padding:"8px 16px"}}>{aiLoading?" Analysing…":" Regenerate All with AI"}</Btn>
           </div>
         </div>
       </div>
       <div style={{marginBottom:"14px"}}><label style={lbl}>Title</label><input value={eTitle} onChange={e=>setETitle(e.target.value)} style={inp}/></div>
       <div style={{marginBottom:"14px"}}><label style={lbl}>Device Type</label><div style={{display:"flex",gap:"8px"}}>{["","IPHONE","ANDROID","PC"].map(d=><button key={d} onClick={()=>setEDevice(d)} style={{background:eDevice===d?C.red:"transparent",border:`1px solid ${eDevice===d?C.red:C.border}`,color:eDevice===d?C.white:C.textSec,padding:"5px 14px",cursor:"pointer",fontSize:"0.7rem",fontFamily:"monospace"}}>{d||"Any"}</button>)}</div></div>
       <div style={{marginBottom:"14px"}}>
-        <label style={lbl}>Alt Text (SEO) <span style={{color:altOk?C.green:eAlt.length>0?C.gold:C.textMut}}>({eAlt.length}/150{altOk?" ✓":" — aim for 130–150"})</span></label>
+ <label style={lbl}>Alt Text (SEO) <span style={{color:altOk?C.green:eAlt.length>0?C.gold:C.textMut}}>({eAlt.length}/150{altOk?" ":" — aim for 130–150"})</span></label>
         <input value={eAlt} onChange={e=>setEAlt(e.target.value)} placeholder="Dark gothic forest wallpaper with moonlit trees — HD download" style={inp}/>
       </div>
       <div style={{marginBottom:"14px"}}>
-        <label style={lbl}>Meta Description (Google snippet) <span style={{color:eMetaDesc.length>155?C.red:eMetaDesc.length>=130?C.green:C.textMut}}>({eMetaDesc.length}/155{eMetaDesc.length>=130&&eMetaDesc.length<=155?" ✓":""})</span></label>
+ <label style={lbl}>Meta Description (Google snippet) <span style={{color:eMetaDesc.length>155?C.red:eMetaDesc.length>=130?C.green:C.textMut}}>({eMetaDesc.length}/155{eMetaDesc.length>=130&&eMetaDesc.length<=155?" ":""})</span></label>
         <input value={eMetaDesc} onChange={e=>setEMetaDesc(e.target.value)} placeholder="130–155 chars · keyword-rich · what Google shows in search results" style={{...inp,borderColor:eMetaDesc.length>155?C.red:eMetaDesc.length>=130&&eMetaDesc.length<=155?C.green:C.border}}/>
         <p style={{color:C.textMut,fontSize:"0.62rem",marginTop:"4px"}}>Leave blank to auto-generate from description.</p>
       </div>
       <div style={{marginBottom:"14px"}}><label style={lbl}>Description (HTML)</label><textarea value={eDesc} onChange={e=>setEDesc(e.target.value)} rows={6} style={{...inp,resize:"vertical",lineHeight:"1.6",fontSize:"0.82rem"}}/></div>
       <div style={{marginBottom:"14px"}}><label style={lbl}>SEO Tags ({eTags.length})</label>
         <div style={{display:"flex",gap:"8px",marginBottom:"8px"}}><input placeholder="Paste tags by commas: dark, gothic, horror…" style={{...inp,flex:1,fontSize:"0.72rem",borderColor:"rgba(255,210,63,0.4)"}} onKeyDown={e=>{if(e.key==="Enter"){const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);setETags(prev=>[...new Set([...prev,...parsed])]);(e.target as HTMLInputElement).value="";e.preventDefault();}}} onPaste={e=>{setTimeout(()=>{const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);if(parsed.length>1){setETags(prev=>[...new Set([...prev,...parsed])]);(e.target as HTMLInputElement).value="";}},50);}}/><Btn onClick={()=>setETags([])} variant="ghost" style={{fontSize:"0.65rem",padding:"6px 10px",flexShrink:0}}>Clear</Btn></div>
-        <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>{ALL_TAGS.map(tag=><button key={tag} onClick={()=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} style={{background:eTags.includes(tag)?C.red:"transparent",border:`1px solid ${eTags.includes(tag)?C.red:C.border}`,color:eTags.includes(tag)?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{eTags.includes(tag)?"✓ ":""}{tag}</button>)}</div><ResidentTagPicker selectedTags={eTags} onToggle={(tag)=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} password={password}/></div>
+ <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>{ALL_TAGS.map(tag=><button key={tag} onClick={()=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} style={{background:eTags.includes(tag)?C.red:"transparent",border:`1px solid ${eTags.includes(tag)?C.red:C.border}`,color:eTags.includes(tag)?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{eTags.includes(tag)?" ":""}{tag}</button>)}</div><ResidentTagPicker selectedTags={eTags} onToggle={(tag)=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} password={password}/></div>
       <div style={{marginBottom:"16px"}}>
         <label style={lbl}>FOMO Badges</label>
         <div style={{display:"flex",flexWrap:"wrap",gap:"8px",marginTop:"4px"}}>
@@ -672,15 +672,15 @@ function PublishedImagesTab({password}:{password:string}){
           })}
         </div>
       </div>
-      <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAdult(a=>!a)} variant={eAdult?"danger":"ghost"} style={{padding:"6px 16px"}}>{eAdult?"⚠ 16+ ON":"16+ OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Mark as adult/mature</span></div>
-      <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAvatar(a=>!a)} variant={eAvatar?"success":"ghost"} style={{padding:"6px 16px",borderColor:eAvatar?"#63b3ed":undefined,color:eAvatar?"#63b3ed":undefined}}>{eAvatar?"🎭 Avatar ON":"Avatar OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Show on /avatars Discord pfp page</span></div>
+ <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAdult(a=>!a)} variant={eAdult?"danger":"ghost"} style={{padding:"6px 16px"}}>{eAdult?" 16+ ON":"16+ OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Mark as adult/mature</span></div>
+ <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAvatar(a=>!a)} variant={eAvatar?"success":"ghost"} style={{padding:"6px 16px",borderColor:eAvatar?"#63b3ed":undefined,color:eAvatar?"#63b3ed":undefined}}>{eAvatar?" Avatar ON":"Avatar OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Show on /avatars Discord pfp page</span></div>
       <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
-        <Btn onClick={()=>setETags(prev=>prev.includes("lock-screen-wallpaper")?prev.filter(t=>t!=="lock-screen-wallpaper"):[...prev,"lock-screen-wallpaper"])} variant={eTags.includes("lock-screen-wallpaper")?"success":"ghost"} style={{padding:"6px 16px",borderColor:eTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined,color:eTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined}}>{eTags.includes("lock-screen-wallpaper")?"🔒 Lock Screen ON":"Lock Screen OFF"}</Btn>
-        <Btn onClick={()=>setETags(prev=>prev.includes("home-screen-wallpaper")?prev.filter(t=>t!=="home-screen-wallpaper"):[...prev,"home-screen-wallpaper"])} variant={eTags.includes("home-screen-wallpaper")?"success":"ghost"} style={{padding:"6px 16px",borderColor:eTags.includes("home-screen-wallpaper")?"#ffd23f":undefined,color:eTags.includes("home-screen-wallpaper")?"#ffd23f":undefined}}>{eTags.includes("home-screen-wallpaper")?"🏠 Home Screen ON":"Home Screen OFF"}</Btn>
+ <Btn onClick={()=>setETags(prev=>prev.includes("lock-screen-wallpaper")?prev.filter(t=>t!=="lock-screen-wallpaper"):[...prev,"lock-screen-wallpaper"])} variant={eTags.includes("lock-screen-wallpaper")?"success":"ghost"} style={{padding:"6px 16px",borderColor:eTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined,color:eTags.includes("lock-screen-wallpaper")?"#ffd23f":undefined}}>{eTags.includes("lock-screen-wallpaper")?" Lock Screen ON":"Lock Screen OFF"}</Btn>
+ <Btn onClick={()=>setETags(prev=>prev.includes("home-screen-wallpaper")?prev.filter(t=>t!=="home-screen-wallpaper"):[...prev,"home-screen-wallpaper"])} variant={eTags.includes("home-screen-wallpaper")?"success":"ghost"} style={{padding:"6px 16px",borderColor:eTags.includes("home-screen-wallpaper")?"#ffd23f":undefined,color:eTags.includes("home-screen-wallpaper")?"#ffd23f":undefined}}>{eTags.includes("home-screen-wallpaper")?" Home Screen ON":"Home Screen OFF"}</Btn>
         <span style={{color:C.textSec,fontSize:"0.7rem"}}>Show on the dedicated lock/home screen pages</span>
       </div>
       <Msg msg={msg}/>
-      <div style={{display:"flex",gap:"10px"}}><Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":"💾 Save"}</Btn><Btn onClick={()=>setEditing(null)} variant="ghost">Cancel</Btn></div>
+ <div style={{display:"flex",gap:"10px"}}><Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":" Save"}</Btn><Btn onClick={()=>setEditing(null)} variant="ghost">Cancel</Btn></div>
     </div></div>}
 
     {loading?<p style={{color:C.textSec,textAlign:"center",padding:"40px"}}>Loading images…</p>:images.length===0?<p style={{color:C.textSec}}>No images found.</p>:
@@ -694,7 +694,7 @@ function PublishedImagesTab({password}:{password:string}){
       ).map((img,rank)=><div key={img.id} style={{border:`1px solid ${C.border}`,background:C.surface}}>
         <div style={{position:"relative",aspectRatio:"9/16",background:"#180b2c",overflow:"hidden"}}>
           <img src={thumbUrl(img.r2Key)} alt={img.title} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
-          {img.isAdult&&<span style={{position:"absolute",top:"6px",left:"6px",background:C.red,color:"#fff",fontSize:"0.55rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}>16+</span>}{img.isAvatar&&<span style={{position:"absolute",top:"6px",right:"6px",background:"rgba(99,179,237,0.9)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}>🎭 PFP</span>}{img.matchingGroupId&&<span style={{position:"absolute",bottom:"6px",right:"6px",background:"rgba(236,72,153,0.92)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}>💞 {img.matchingLabel||"Pair"}</span>}
+ {img.isAdult&&<span style={{position:"absolute",top:"6px",left:"6px",background:C.red,color:"#fff",fontSize:"0.55rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}>16+</span>}{img.isAvatar&&<span style={{position:"absolute",top:"6px",right:"6px",background:"rgba(99,179,237,0.9)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}> PFP</span>}{img.matchingGroupId&&<span style={{position:"absolute",bottom:"6px",right:"6px",background:"rgba(236,72,153,0.92)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}> {img.matchingLabel||"Pair"}</span>}
           {/* NEW: rank badge when sorted by downloads */}
           {sortBy==="downloads-desc"&&(downloadCounts[img.slug]??0)>0&&<span style={{position:"absolute",top:"6px",left:"6px",background:"rgba(255,46,158,0.9)",color:"#fff",fontSize:"0.55rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px"}}>#{rank+1}</span>}
           {BADGE_TAGS.filter(b=>img.tags.includes(b.tag)).slice(0,2).map(b=><span key={b.tag} style={{position:"absolute",bottom:"6px",left:"6px",background:b.bg,border:`1px solid ${b.color}`,color:b.color,fontSize:"0.5rem",fontFamily:"monospace",padding:"2px 5px",marginBottom:`${BADGE_TAGS.filter(bx=>img.tags.includes(bx.tag)).indexOf(b)*18}px`}}>{b.label}</span>)}
@@ -705,12 +705,12 @@ function PublishedImagesTab({password}:{password:string}){
           <p style={{color:C.textPri,fontSize:"0.72rem",fontWeight:600,marginBottom:"4px",lineHeight:1.3,wordBreak:"break-word"}}>{img.title}</p>
           {/* UPDATED: show download count badge when in downloads sort mode */}
           <p style={{color:C.textMut,fontSize:"0.58rem",marginBottom:"6px"}}>
-            👁 {img.viewCount}
-            {sortBy==="downloads-desc"&&<span style={{color:(downloadCounts[img.slug]??0)>0?C.red:C.textMut,marginLeft:"8px",fontWeight:(downloadCounts[img.slug]??0)>0?700:400}}>⬇ {downloadCounts[img.slug]??0}</span>}
+ {img.viewCount}
+ {sortBy==="downloads-desc"&&<span style={{color:(downloadCounts[img.slug]??0)>0?C.red:C.textMut,marginLeft:"8px",fontWeight:(downloadCounts[img.slug]??0)>0?700:400}}> {downloadCounts[img.slug]??0}</span>}
           </p>
           <div style={{display:"flex",gap:"6px"}}>
-            <button onClick={()=>openEdit(img)} style={{flex:1,background:"rgba(147,51,234,0.1)",border:`1px solid ${C.border}`,color:C.textSec,padding:"6px",cursor:"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}>✏️ Edit</button>
-            <button onClick={()=>handleDelete(img)} disabled={deleting===img.id} style={{flex:1,background:"rgba(255,46,158,0.08)",border:"1px solid rgba(255,46,158,0.4)",color:C.red,padding:"6px",cursor:deleting===img.id?"not-allowed":"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}>{deleting===img.id?"…":"🗑 Del"}</button>
+ <button onClick={()=>openEdit(img)} style={{flex:1,background:"rgba(147,51,234,0.1)",border:`1px solid ${C.border}`,color:C.textSec,padding:"6px",cursor:"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}> Edit</button>
+ <button onClick={()=>handleDelete(img)} disabled={deleting===img.id} style={{flex:1,background:"rgba(255,46,158,0.08)",border:"1px solid rgba(255,46,158,0.4)",color:C.red,padding:"6px",cursor:deleting===img.id?"not-allowed":"pointer",fontSize:"0.62rem",fontFamily:"monospace"}}>{deleting===img.id?"…":" Del"}</button>
           </div>
         </div>
       </div>)}
@@ -722,14 +722,14 @@ function PublishedImagesTab({password}:{password:string}){
 
 function Manage18Tab({password}:{password:string}){
   const[results,setResults]=useState<Record<string,{status:string;msg:string}>>({});const[loadingMap,setLoadingMap]=useState<Record<string,boolean>>({});const[allDone,setAllDone]=useState(false);const[titleInput,setTitleInput]=useState("");const[manualResult,setManualResult]=useState<{status:string;msg:string}|null>(null);const[manualLoading,setManualLoading]=useState(false);
-  async function markAdult(title:string){setLoadingMap(prev=>({...prev,[title]:true}));try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title})});const json=await res.json();setResults(prev=>({...prev,[title]:res.ok?{status:"ok",msg:`✓ Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"}}));}catch{setResults(prev=>({...prev,[title]:{status:"err",msg:"Network error"}}));}setLoadingMap(prev=>({...prev,[title]:false}));}
+ async function markAdult(title:string){setLoadingMap(prev=>({...prev,[title]:true}));try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title})});const json=await res.json();setResults(prev=>({...prev,[title]:res.ok?{status:"ok",msg:` Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"}}));}catch{setResults(prev=>({...prev,[title]:{status:"err",msg:"Network error"}}));}setLoadingMap(prev=>({...prev,[title]:false}));}
   async function markAll(){setAllDone(false);for(const item of ADULT_IMAGES_TO_MARK){await markAdult(item.title);await new Promise(r=>setTimeout(r,300));}setAllDone(true);}
-  async function handleManual(){if(!titleInput.trim())return;setManualLoading(true);setManualResult(null);try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:titleInput.trim()})});const json=await res.json();setManualResult(res.ok?{status:"ok",msg:`✓ Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"});}catch{setManualResult({status:"err",msg:"Network error"});}setManualLoading(false);}
+ async function handleManual(){if(!titleInput.trim())return;setManualLoading(true);setManualResult(null);try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:titleInput.trim()})});const json=await res.json();setManualResult(res.ok?{status:"ok",msg:` Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"});}catch{setManualResult({status:"err",msg:"Network error"});}setManualLoading(false);}
   const doneCount=Object.values(results).filter(r=>r.status==="ok").length;
   return<div>
-    <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.5)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}>⚠ 16+ Content Manager</p><p style={{color:C.textSec,fontSize:"0.72rem"}}>Mark images as 16+ mature themes. Searches by title (partial match).</p></Card>
-    <div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap",alignItems:"center"}}><Btn onClick={markAll} variant="danger">⚠ Mark All as 16+</Btn>{doneCount>0&&<span style={{color:C.green,fontSize:"0.75rem"}}>✓ {doneCount} / {ADULT_IMAGES_TO_MARK.length} done{allDone?" — All done!":""}</span>}</div>
-    <div style={{display:"flex",flexDirection:"column",gap:"8px",marginBottom:"32px"}}>{ADULT_IMAGES_TO_MARK.map(item=>{const res=results[item.title];const isLoading=loadingMap[item.title];return<Card key={item.title} style={{padding:"14px 16px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:"16px",flexWrap:"wrap",borderColor:res?.status==="ok"?C.green:res?.status==="err"?C.red:C.border}}><div><p style={{color:C.textPri,marginBottom:"4px"}}>{item.title}</p><div style={{display:"flex",gap:"8px",alignItems:"center"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"2px 8px",fontSize:"0.62rem",fontFamily:"monospace"}}>{item.device}</span><AdultBadge/>{res&&<span style={{color:res.status==="ok"?C.green:"#ff8080",fontSize:"0.72rem"}}>{res.msg}</span>}</div></div><Btn onClick={()=>markAdult(item.title)} disabled={isLoading||res?.status==="ok"} variant={res?.status==="ok"?"success":"ghost"} style={{fontSize:"0.68rem"}}>{res?.status==="ok"?"✓ Done":isLoading?"Updating…":"Mark 16+"}</Btn></Card>;})}
+ <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.5)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}> 16+ Content Manager</p><p style={{color:C.textSec,fontSize:"0.72rem"}}>Mark images as 16+ mature themes. Searches by title (partial match).</p></Card>
+ <div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap",alignItems:"center"}}><Btn onClick={markAll} variant="danger"> Mark All as 16+</Btn>{doneCount>0&&<span style={{color:C.green,fontSize:"0.75rem"}}> {doneCount} / {ADULT_IMAGES_TO_MARK.length} done{allDone?" — All done!":""}</span>}</div>
+ <div style={{display:"flex",flexDirection:"column",gap:"8px",marginBottom:"32px"}}>{ADULT_IMAGES_TO_MARK.map(item=>{const res=results[item.title];const isLoading=loadingMap[item.title];return<Card key={item.title} style={{padding:"14px 16px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:"16px",flexWrap:"wrap",borderColor:res?.status==="ok"?C.green:res?.status==="err"?C.red:C.border}}><div><p style={{color:C.textPri,marginBottom:"4px"}}>{item.title}</p><div style={{display:"flex",gap:"8px",alignItems:"center"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"2px 8px",fontSize:"0.62rem",fontFamily:"monospace"}}>{item.device}</span><AdultBadge/>{res&&<span style={{color:res.status==="ok"?C.green:"#ff8080",fontSize:"0.72rem"}}>{res.msg}</span>}</div></div><Btn onClick={()=>markAdult(item.title)} disabled={isLoading||res?.status==="ok"} variant={res?.status==="ok"?"success":"ghost"} style={{fontSize:"0.68rem"}}>{res?.status==="ok"?" Done":isLoading?"Updating…":"Mark 16+"}</Btn></Card>;})}
     </div>
     <Card style={{padding:"20px"}}><p style={eyebrow}>Mark Any Image by Title</p><div style={{display:"flex",gap:"8px",flexWrap:"wrap",alignItems:"flex-end"}}><div style={{flex:1,minWidth:"200px"}}><label style={lbl}>Search by title (partial match)</label><input value={titleInput} onChange={e=>setTitleInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&handleManual()} placeholder="e.g. Skull King" style={inp}/></div><Btn onClick={handleManual} disabled={manualLoading}>{manualLoading?"Updating…":"Mark 16+"}</Btn>{manualResult&&<span style={{color:manualResult.status==="ok"?C.green:"#ff8080",fontSize:"0.78rem"}}>{manualResult.msg}</span>}</div></Card>
   </div>;
@@ -739,12 +739,12 @@ function BackdateTab({password}:{password:string}){
   const[posts,setPosts]=useState<Post[]>([]);const[loading,setLoading]=useState(true);const[saving,setSaving]=useState(false);const[message,setMessage]=useState<{type:"ok"|"err";text:string}|null>(null);const[dates,setDates]=useState<Record<string,string>>({});const[thumbEditing,setThumbEditing]=useState<string|null>(null);const[thumbUrl,setThumbUrl]=useState("");const[thumbSaving,setThumbSaving]=useState(false);
   function suggestDates(slugList:string[]){const start=new Date("2026-03-10T10:00:00Z"),end=new Date("2026-03-26T18:00:00Z");const range=end.getTime()-start.getTime();const step=slugList.length>1?range/(slugList.length-1):0;const map:Record<string,string>={};slugList.forEach((slug,i)=>{const d=new Date(start.getTime()+step*i);map[slug]=d.toISOString().slice(0,16);});return map;}
   useEffect(()=>{async function load(){setLoading(true);try{const res=await fetch("/api/hw-admin/blogs",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();const postList:Post[]=j.posts??[];setPosts(postList);setDates(suggestDates(postList.map(p=>p.slug)));}}catch{}setLoading(false);}load();},[password]);
-  async function handleSaveThumb(slug:string){setThumbSaving(true);try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug,featuredImage:thumbUrl.trim()||null})});if(res.ok){setPosts(prev=>prev.map(p=>p.slug===slug?{...p,featuredImage:thumbUrl.trim()||null}:p));setMessage({type:"ok",text:`✓ Thumbnail saved for "${slug}"`});setThumbEditing(null);setThumbUrl("");}else{const j=await res.json();setMessage({type:"err",text:j.error??"Failed."});}}catch{setMessage({type:"err",text:"Network error."});}setThumbSaving(false);}
-  async function handleApplyAll(){setSaving(true);setMessage(null);const updates=posts.map(p=>({slug:p.slug,createdAt:new Date(dates[p.slug]??p.createdAt).toISOString()}));try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({updates})});const json=await res.json();if(res.ok||res.status===207){const failed=(json.results??[]).filter((r:{ok:boolean})=>!r.ok);setMessage(failed.length===0?{type:"ok",text:`✓ All ${updates.length} posts backdated!`}:{type:"err",text:`⚠ ${failed.length} failed.`});}else setMessage({type:"err",text:json.error??"Failed."});}catch{setMessage({type:"err",text:"Network error."});}setSaving(false);}
+ async function handleSaveThumb(slug:string){setThumbSaving(true);try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug,featuredImage:thumbUrl.trim()||null})});if(res.ok){setPosts(prev=>prev.map(p=>p.slug===slug?{...p,featuredImage:thumbUrl.trim()||null}:p));setMessage({type:"ok",text:` Thumbnail saved for "${slug}"`});setThumbEditing(null);setThumbUrl("");}else{const j=await res.json();setMessage({type:"err",text:j.error??"Failed."});}}catch{setMessage({type:"err",text:"Network error."});}setThumbSaving(false);}
+ async function handleApplyAll(){setSaving(true);setMessage(null);const updates=posts.map(p=>({slug:p.slug,createdAt:new Date(dates[p.slug]??p.createdAt).toISOString()}));try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({updates})});const json=await res.json();if(res.ok||res.status===207){const failed=(json.results??[]).filter((r:{ok:boolean})=>!r.ok);setMessage(failed.length===0?{type:"ok",text:` All ${updates.length} posts backdated!`}:{type:"err",text:` ${failed.length} failed.`});}else setMessage({type:"err",text:json.error??"Failed."});}catch{setMessage({type:"err",text:"Network error."});}setSaving(false);}
   if(loading)return<p style={{color:C.textSec}}>Loading posts…</p>;
   return<div>
-    <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.4)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}>📅 Backdate Blog Posts</p><p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.6}}>Spread posts over the last few weeks. Pre-filled: <strong style={{color:C.textPri}}>March 10 → March 26</strong>.</p></Card>
-    {posts.length===0?<p style={{color:C.textSec}}>No blog posts found.</p>:<><div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap"}}><Btn onClick={handleApplyAll} disabled={saving}>{saving?"Saving…":`📅 Apply All ${posts.length} Dates`}</Btn><Btn onClick={()=>setDates(suggestDates(posts.map(p=>p.slug)))} variant="ghost">↺ Reset</Btn></div><Msg msg={message}/><div style={{display:"flex",flexDirection:"column",gap:"8px"}}>{posts.map((p,i)=><Card key={p.slug} style={{padding:"14px 16px"}}><div style={{display:"flex",alignItems:"center",gap:"16px",flexWrap:"wrap"}}><span style={{color:C.textMut,fontSize:"0.65rem",minWidth:"20px"}}>#{i+1}</span><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"2px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.title}</p><code style={{color:C.textMut,fontSize:"0.65rem"}}>/blog/{p.slug}</code></div><input type="datetime-local" value={dates[p.slug]??""} onChange={e=>setDates(prev=>({...prev,[p.slug]:e.target.value}))} style={{...inp,maxWidth:"200px",fontSize:"0.75rem",color:C.gold}}/><button onClick={()=>{setThumbEditing(thumbEditing===p.slug?null:p.slug);setThumbUrl(p.featuredImage??"");}} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textMut,padding:"6px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>🖼️ Thumb</button></div>{thumbEditing===p.slug&&<div style={{marginTop:"12px",display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap"}}><input value={thumbUrl} onChange={e=>setThumbUrl(e.target.value)} placeholder="https://..." style={{...inp,flex:1,fontSize:"0.75rem"}}/><Btn onClick={()=>handleSaveThumb(p.slug)} disabled={thumbSaving} style={{fontSize:"0.68rem",padding:"8px 14px"}}>{thumbSaving?"…":"Save"}</Btn></div>}</Card>)}</div></>}
+ <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.4)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}> Backdate Blog Posts</p><p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.6}}>Spread posts over the last few weeks. Pre-filled: <strong style={{color:C.textPri}}>March 10 → March 26</strong>.</p></Card>
+ {posts.length===0?<p style={{color:C.textSec}}>No blog posts found.</p>:<><div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap"}}><Btn onClick={handleApplyAll} disabled={saving}>{saving?"Saving…":` Apply All ${posts.length} Dates`}</Btn><Btn onClick={()=>setDates(suggestDates(posts.map(p=>p.slug)))} variant="ghost">↺ Reset</Btn></div><Msg msg={message}/><div style={{display:"flex",flexDirection:"column",gap:"8px"}}>{posts.map((p,i)=><Card key={p.slug} style={{padding:"14px 16px"}}><div style={{display:"flex",alignItems:"center",gap:"16px",flexWrap:"wrap"}}><span style={{color:C.textMut,fontSize:"0.65rem",minWidth:"20px"}}>#{i+1}</span><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"2px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.title}</p><code style={{color:C.textMut,fontSize:"0.65rem"}}>/blog/{p.slug}</code></div><input type="datetime-local" value={dates[p.slug]??""} onChange={e=>setDates(prev=>({...prev,[p.slug]:e.target.value}))} style={{...inp,maxWidth:"200px",fontSize:"0.75rem",color:C.gold}}/><button onClick={()=>{setThumbEditing(thumbEditing===p.slug?null:p.slug);setThumbUrl(p.featuredImage??"");}} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textMut,padding:"6px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}> Thumb</button></div>{thumbEditing===p.slug&&<div style={{marginTop:"12px",display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap"}}><input value={thumbUrl} onChange={e=>setThumbUrl(e.target.value)} placeholder="https://..." style={{...inp,flex:1,fontSize:"0.75rem"}}/><Btn onClick={()=>handleSaveThumb(p.slug)} disabled={thumbSaving} style={{fontSize:"0.68rem",padding:"8px 14px"}}>{thumbSaving?"…":"Save"}</Btn></div>}</Card>)}</div></>}
   </div>;
 }
 
@@ -753,11 +753,11 @@ function LivePreviewTab(){
   const QUICK_LINKS=[{label:"Home",url:"/"},{label:"Blog",url:"/blog"},{label:"iPhone",url:"/iphone"},{label:"Android",url:"/android"},{label:"PC",url:"/pc"},{label:"Collections",url:"/collections"},{label:"About",url:"/about"},{label:"FAQ",url:"/faq"},{label:"Contact",url:"/contact"},{label:"Tools",url:"/tools"}];
   function navigate(url:string){const full=url.startsWith("http")?url:`${SITE_URL}${url}`;setActiveUrl(url);if(iframeRef.current)iframeRef.current.src=full;}
   return<div>
-    <Card style={{padding:"14px 18px",marginBottom:"16px",borderColor:C.red}}><strong style={{color:C.gold}}>🌐 Live Site Preview</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Browse your live site in-panel.</span></Card>
+ <Card style={{padding:"14px 18px",marginBottom:"16px",borderColor:C.red}}><strong style={{color:C.gold}}> Live Site Preview</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Browse your live site in-panel.</span></Card>
     <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"12px"}}>{QUICK_LINKS.map(({label,url})=><button key={url} onClick={()=>navigate(url)} style={{background:activeUrl===url?C.red:"transparent",border:`1px solid ${activeUrl===url?C.red:C.border}`,color:activeUrl===url?C.white:C.textSec,padding:"5px 12px",cursor:"pointer",fontSize:"0.68rem",fontFamily:"monospace"}}>{label}</button>)}</div>
     <div style={{display:"flex",gap:"8px",marginBottom:"14px"}}><input value={customUrl} onChange={e=>setCustomUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&navigate(customUrl)} placeholder="/blog/your-slug or full URL" style={{...inp,flex:1}}/><Btn onClick={()=>navigate(customUrl||"/blog")}>Go →</Btn><a href={`${SITE_URL}${activeUrl.startsWith("/")?activeUrl:"/"+activeUrl}`} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",background:"transparent",border:`1px solid ${C.border}`,color:C.textSec,padding:"10px 14px",textDecoration:"none",fontSize:"0.7rem",fontFamily:"monospace"}}>↗</a></div>
     <div style={{border:`1px solid ${C.border}`,overflow:"hidden"}}><iframe ref={iframeRef} src={`${SITE_URL}/blog`} style={{width:"100%",height:"720px",border:"none",display:"block"}} title="Live site preview"/></div>
-    <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"8px"}}>⚠ Some pages may block iframe embedding. Use ↗ to open in a new tab.</p>
+ <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"8px"}}> Some pages may block iframe embedding. Use ↗ to open in a new tab.</p>
   </div>;
 }
 
@@ -779,7 +779,7 @@ function CollectionsTab({password}:{password:string}){
   const[createTitle,setCreateTitle]=useState("");
   const[createSlug,setCreateSlug]=useState("");
   const[createCategory,setCreateCategory]=useState("General");
-  const[createIcon,setCreateIcon]=useState("🖤");
+ const[createIcon,setCreateIcon]=useState("");
   const[createTag,setCreateTag]=useState("Collection");
   const[createFeatured,setCreateFeatured]=useState(false);
   const[createRootSlug,setCreateRootSlug]=useState(false);
@@ -798,9 +798,9 @@ function CollectionsTab({password}:{password:string}){
   async function handleCreate(){
     if(!createTitle.trim()||!createSlug.trim())return;
     setCreating(true);setCreateMsg(null);
-    try{const res=await fetch("/api/hw-admin/collections",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:createTitle.trim(),slug:createSlug.trim(),category:createCategory.trim()||"General",icon:createIcon.trim()||"🖤",tag:createTag.trim()||"Collection",featured:createFeatured,rootSlug:createRootSlug})});
+ try{const res=await fetch("/api/hw-admin/collections",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:createTitle.trim(),slug:createSlug.trim(),category:createCategory.trim()||"General",icon:createIcon.trim()||"",tag:createTag.trim()||"Collection",featured:createFeatured,rootSlug:createRootSlug})});
       const j=await res.json();
-      if(res.ok){setCreateMsg({type:"ok",text:`✓ Created "${createTitle}"`});setCreateTitle("");setCreateSlug("");setCreateCategory("General");setCreateIcon("🖤");setCreateTag("Collection");setCreateFeatured(false);setCreateRootSlug(false);setShowCreate(false);load();}
+ if(res.ok){setCreateMsg({type:"ok",text:` Created "${createTitle}"`});setCreateTitle("");setCreateSlug("");setCreateCategory("General");setCreateIcon("");setCreateTag("Collection");setCreateFeatured(false);setCreateRootSlug(false);setShowCreate(false);load();}
       else setCreateMsg({type:"err",text:j.error??"Create failed."});}
     catch{setCreateMsg({type:"err",text:"Network error."});}setCreating(false);
   }
@@ -828,7 +828,7 @@ function CollectionsTab({password}:{password:string}){
     if(!selected)return;setToggling(true);setMsg(null);
     try{const res=await fetch("/api/hw-admin/collections",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:selected.slug,isPublished:!selected.isPublished})});
       const j=await res.json();
-      if(res.ok){const newVal=!selected.isPublished;setMsg({type:"ok",text:newVal?`✓ "${selected.title}" is now LIVE`:`✓ "${selected.title}" UNPUBLISHED — hidden from site & sitemap`});setCollections(prev=>prev.map(c=>c.slug===selected.slug?{...c,isPublished:newVal}:c));setSelected(s=>s?{...s,isPublished:newVal}:null);}
+ if(res.ok){const newVal=!selected.isPublished;setMsg({type:"ok",text:newVal?` "${selected.title}" is now LIVE`:` "${selected.title}" UNPUBLISHED — hidden from site & sitemap`});setCollections(prev=>prev.map(c=>c.slug===selected.slug?{...c,isPublished:newVal}:c));setSelected(s=>s?{...s,isPublished:newVal}:null);}
       else setMsg({type:"err",text:j.error??"Toggle failed."});}
     catch{setMsg({type:"err",text:"Network error."});}setToggling(false);
   }
@@ -837,7 +837,7 @@ function CollectionsTab({password}:{password:string}){
     if(!selected)return;setSaving(true);setMsg(null);
     try{const res=await fetch("/api/hw-admin/collections",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:selected.slug,newSlug:editSlug!==selected.slug?editSlug:undefined,title:editTitle!==selected.title?editTitle:undefined,description:desc,metaDescription:metaDesc||null,rootSlug:editRootSlug})});
       const j=await res.json();
-      if(res.ok){setMsg({type:"ok",text:`✓ Saved "${editTitle}"`});setCollections(prev=>prev.map(c=>c.slug===selected.slug?{...c,title:editTitle,slug:editSlug,description:desc,metaDescription:metaDesc||null,rootSlug:editRootSlug}:c));setSelected(s=>s?{...s,title:editTitle,slug:editSlug,description:desc,metaDescription:metaDesc||null,rootSlug:editRootSlug}:null);}
+ if(res.ok){setMsg({type:"ok",text:` Saved "${editTitle}"`});setCollections(prev=>prev.map(c=>c.slug===selected.slug?{...c,title:editTitle,slug:editSlug,description:desc,metaDescription:metaDesc||null,rootSlug:editRootSlug}:c));setSelected(s=>s?{...s,title:editTitle,slug:editSlug,description:desc,metaDescription:metaDesc||null,rootSlug:editRootSlug}:null);}
       else setMsg({type:"err",text:j.error??"Save failed."});}
     catch{setMsg({type:"err",text:"Network error."});}setSaving(false);
   }
@@ -874,7 +874,7 @@ function CollectionsTab({password}:{password:string}){
       const res=await fetch("/api/hw-admin/collections/upload-thumbnail",{method:"POST",headers:{"x-admin-password":password},body:form});
       const j=await res.json();
       if(res.ok){
-        setThumbMsg({type:"ok",text:"✓ Thumbnail uploaded — live on homepage & obsessions page!"});
+ setThumbMsg({type:"ok",text:" Thumbnail uploaded — live on homepage & obsessions page!"});
         const newThumb=j.thumbnail;
         setCollections(prev=>prev.map(c=>c.slug===selected.slug?{...c,thumbnail:newThumb}:c));
         setSelected(s=>s?{...s,thumbnail:newThumb}:null);
@@ -894,7 +894,7 @@ function CollectionsTab({password}:{password:string}){
     <div><Card style={{padding:"0",overflow:"hidden"}}>
       <div style={{padding:"10px 14px",borderBottom:`1px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px"}}>
         <p style={{color:C.gold,fontSize:"0.72rem",fontWeight:700,margin:0}}>Collections</p>
-        <button onClick={()=>setShowCreate(v=>!v)} style={{background:showCreate?"#1a1625":C.purple,color:"#fff",border:"none",borderRadius:"5px",padding:"4px 10px",fontSize:"0.7rem",cursor:"pointer",fontWeight:600}}>{showCreate?"✕ Cancel":"＋ New"}</button>
+ <button onClick={()=>setShowCreate(v=>!v)} style={{background:showCreate?"#1a1625":C.purple,color:"#fff",border:"none",borderRadius:"5px",padding:"4px 10px",fontSize:"0.7rem",cursor:"pointer",fontWeight:600}}>{showCreate?" Cancel":"＋ New"}</button>
       </div>
       {showCreate&&<div style={{padding:"12px 14px",borderBottom:`1px solid ${C.border}`,background:"#0d0a1a"}}>
         <p style={{color:C.purple,fontSize:"0.65rem",fontWeight:700,margin:"0 0 8px",letterSpacing:"0.1em",textTransform:"uppercase"}}>Create Collection</p>
@@ -902,7 +902,7 @@ function CollectionsTab({password}:{password:string}){
         <input value={createSlug} onChange={e=>setCreateSlug(e.target.value)} placeholder="slug (auto-filled)" style={{...inp,fontSize:"0.78rem",fontFamily:"monospace",marginBottom:"6px"}}/>
         <input value={createCategory} onChange={e=>setCreateCategory(e.target.value)} placeholder="Category (e.g. Themes, Aesthetic)" style={{...inp,fontSize:"0.78rem",marginBottom:"6px"}}/>
         <div style={{display:"flex",gap:"6px",marginBottom:"6px"}}>
-          <input value={createIcon} onChange={e=>setCreateIcon(e.target.value)} placeholder="Icon emoji 🖤" style={{...inp,fontSize:"0.85rem",width:"70px",textAlign:"center",flexShrink:0}}/>
+ <input value={createIcon} onChange={e=>setCreateIcon(e.target.value)} placeholder="Icon emoji " style={{...inp,fontSize:"0.85rem",width:"70px",textAlign:"center",flexShrink:0}}/>
           <input value={createTag} onChange={e=>setCreateTag(e.target.value)} placeholder="Tag label (e.g. Gothic)" style={{...inp,fontSize:"0.78rem",flex:1}}/>
         </div>
         <label style={{display:"flex",alignItems:"center",gap:"8px",cursor:"pointer",marginBottom:"8px"}}>
@@ -928,14 +928,14 @@ function CollectionsTab({password}:{password:string}){
             const hasHtml=/<[a-z][\s\S]*>/i.test(c.description??"");
             const hasThumb=!!c.thumbnail;
             return<button key={c.slug} onClick={()=>openCollection(c)} style={{display:"flex",alignItems:"center",gap:"10px",width:"100%",padding:"10px 14px",background:active?"rgba(255,46,158,0.15)":"transparent",border:"none",borderBottom:`1px solid ${C.border}`,borderLeft:`3px solid ${active?C.red:"transparent"}`,cursor:"pointer",textAlign:"left"}}>
-              {thumbUrl(c.thumbnail)?<img src={thumbUrl(c.thumbnail)} alt="" style={{width:"32px",height:"48px",objectFit:"cover",flexShrink:0,border:`1px solid ${C.border}`}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>:<div style={{width:"32px",height:"48px",background:"#1a1625",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.9rem",border:`1px dashed ${C.border}`}}>🖤</div>}
+ {thumbUrl(c.thumbnail)?<img src={thumbUrl(c.thumbnail)} alt="" style={{width:"32px",height:"48px",objectFit:"cover",flexShrink:0,border:`1px solid ${C.border}`}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>:<div style={{width:"32px",height:"48px",background:"#1a1625",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.9rem",border:`1px dashed ${C.border}`}}></div>}
               <div style={{flex:1,minWidth:0}}>
                 <p style={{color:active?C.textPri:C.textSec,fontSize:"0.78rem",fontWeight:active?600:400,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.title}</p>
                 <p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"2px"}}>{c._count.images} images · {c.category}</p>
                 <div style={{display:"flex",gap:"6px",marginTop:"2px",flexWrap:"wrap"}}>
                   {!c.isPublished&&<p style={{color:C.red,fontSize:"0.55rem",margin:0,background:"rgba(255,46,158,0.15)",padding:"1px 5px"}}>● HIDDEN</p>}
                   {c.rootSlug&&<p style={{color:C.gold,fontSize:"0.55rem",margin:0,background:"rgba(255,210,63,0.15)",padding:"1px 5px"}}>◆ ROOT</p>}
-                  {hasThumb&&<p style={{color:C.gold,fontSize:"0.55rem",margin:0}}>🖼 thumb</p>}
+ {hasThumb&&<p style={{color:C.gold,fontSize:"0.55rem",margin:0}}> thumb</p>}
                   {hasContent&&<p style={{color:hasHtml?C.purple:C.green,fontSize:"0.55rem",margin:0}}>{hasHtml?"● HTML":"● desc"}</p>}
                 </div>
               </div>
@@ -964,23 +964,23 @@ function CollectionsTab({password}:{password:string}){
           </div>
           <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
             <Btn onClick={handleTogglePublish} disabled={toggling} variant={selected.isPublished?"danger":"success"} style={{minWidth:"140px"}}>
-              {toggling?"…":selected.isPublished?"⬇ Unpublish":"⬆ Publish"}
+ {toggling?"…":selected.isPublished?" Unpublish":" Publish"}
             </Btn>
-            <Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":"💾 Save Description"}</Btn>
+ <Btn onClick={handleSave} disabled={saving}>{saving?"Saving…":" Save Description"}</Btn>
             <Btn onClick={handleDeleteCollection} disabled={deleting} variant="danger" style={{background:"transparent",color:C.red,borderColor:"rgba(255,46,158,0.5)"}}>
-              {deleting?"…":"🗑 Delete Collection"}
+ {deleting?"…":" Delete Collection"}
             </Btn>
           </div>
         </div>
         <Msg msg={msg}/>
         <Card style={{padding:"16px",borderColor:selected.thumbnail?C.gold:"rgba(255,210,63,0.3)",background:selected.thumbnail?"rgba(255,210,63,0.04)":C.surface}}>
-          <p style={{...lbl,marginBottom:"10px",color:C.gold}}>🖼 Obsession Card Thumbnail</p>
+ <p style={{...lbl,marginBottom:"10px",color:C.gold}}> Obsession Card Thumbnail</p>
           <p style={{color:C.textMut,fontSize:"0.65rem",marginBottom:"14px",lineHeight:1.6}}>This image appears on the <strong style={{color:C.textSec}}>Homepage grid</strong> and <strong style={{color:C.textSec}}>/collections</strong> page as the card background. Recommended: portrait 3:4 ratio, min 600px wide. JPG/PNG/WEBP.</p>
           {selected.thumbnail&&thumbUrl(selected.thumbnail)&&(
             <div style={{display:"flex",gap:"16px",alignItems:"flex-start",marginBottom:"16px",padding:"12px",background:"rgba(0,0,0,0.3)",border:`1px solid ${C.border}`}}>
               <img src={thumbUrl(selected.thumbnail)} alt="Current thumbnail" style={{width:"60px",height:"80px",objectFit:"cover",border:`1px solid ${C.gold}`,flexShrink:0}} onError={e=>{(e.target as HTMLImageElement).style.opacity="0.2";}}/>
               <div>
-                <p style={{color:C.gold,fontSize:"0.7rem",marginBottom:"4px"}}>✓ Current thumbnail</p>
+ <p style={{color:C.gold,fontSize:"0.7rem",marginBottom:"4px"}}> Current thumbnail</p>
                 <p style={{color:C.textMut,fontSize:"0.6rem",wordBreak:"break-all"}}>{selected.thumbnail}</p>
                 <p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"4px"}}>Upload a new image below to replace it.</p>
               </div>
@@ -1002,14 +1002,14 @@ function CollectionsTab({password}:{password:string}){
               ?<div style={{display:"flex",gap:"16px",alignItems:"flex-start",justifyContent:"center",flexWrap:"wrap"}}>
                   <img src={thumbPreview} alt="New thumbnail preview" style={{width:"80px",height:"106px",objectFit:"cover",border:`2px solid ${C.green}`}}/>
                   <div style={{textAlign:"left"}}>
-                    <p style={{color:C.green,fontSize:"0.72rem",marginBottom:"4px"}}>✓ Ready to upload</p>
+ <p style={{color:C.green,fontSize:"0.72rem",marginBottom:"4px"}}> Ready to upload</p>
                     <p style={{color:C.textPri,fontSize:"0.8rem",marginBottom:"3px"}}>{thumbFile?.name}</p>
                     <p style={{color:C.textSec,fontSize:"0.7rem"}}>{thumbFile?(thumbFile.size/1024/1024).toFixed(2)+" MB":""}</p>
                     <p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"6px"}}>Click to replace</p>
                   </div>
                 </div>
               :<>
-                <p style={{fontSize:"1.8rem",marginBottom:"8px"}}>🖼</p>
+ <p style={{fontSize:"1.8rem",marginBottom:"8px"}}></p>
                 <p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"4px"}}>{thumbDragging?"Drop it!":"Drag & drop obsession thumbnail"}</p>
                 <p style={{color:C.textSec,fontSize:"0.7rem"}}>or click to browse · JPG, PNG, WEBP · portrait preferred</p>
               </>
@@ -1019,7 +1019,7 @@ function CollectionsTab({password}:{password:string}){
           {thumbFile&&(
             <div style={{display:"flex",gap:"8px",alignItems:"center"}}>
               <Btn onClick={handleThumbUpload} disabled={thumbUploading} style={{background:C.gold,color:"#000"}}>
-                {thumbUploading?"Uploading…":"⬆ Upload Thumbnail"}
+ {thumbUploading?"Uploading…":" Upload Thumbnail"}
               </Btn>
               <Btn onClick={()=>{setThumbFile(null);setThumbPreview("");setThumbMsg(null);if(thumbInputRef.current)thumbInputRef.current.value="";}} variant="ghost" disabled={thumbUploading}>
                 Cancel
@@ -1027,7 +1027,7 @@ function CollectionsTab({password}:{password:string}){
             </div>
           )}
           {!thumbFile&&!selected.thumbnail&&(
-            <p style={{color:"rgba(255,46,158,0.7)",fontSize:"0.65rem",marginTop:"4px"}}>⚠ No thumbnail — card shows icon placeholder on homepage &amp; obsessions page.</p>
+ <p style={{color:"rgba(255,46,158,0.7)",fontSize:"0.65rem",marginTop:"4px"}}> No thumbnail — card shows icon placeholder on homepage &amp; obsessions page.</p>
           )}
         </Card>
         <Card style={{padding:"16px"}}>
@@ -1038,11 +1038,11 @@ function CollectionsTab({password}:{password:string}){
         <Card style={{padding:"16px"}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"10px",flexWrap:"wrap",gap:"8px"}}>
             <label style={{...lbl,marginBottom:0}}>
-              Description (HTML) <span style={{color:wordCount>=100?C.green:wordCount>0?C.gold:C.textMut}}>({wordCount} words{wordCount>=100?" ✓":" — aim for 100–200"})</span>
+ Description (HTML) <span style={{color:wordCount>=100?C.green:wordCount>0?C.gold:C.textMut}}>({wordCount} words{wordCount>=100?" ":" — aim for 100–200"})</span>
               {isHtml&&<span style={{color:C.purple,fontSize:"0.58rem",marginLeft:"8px"}}>● HTML active</span>}
             </label>
             <div style={{display:"flex",gap:"4px"}}>
-              {(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setDescMode(m)} style={{background:descMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:descMode===m?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?"👁 Preview":"HTML"}</button>)}
+ {(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setDescMode(m)} style={{background:descMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:descMode===m?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?" Preview":"HTML"}</button>)}
             </div>
           </div>
           <HtmlToolbar textareaId="coll-desc-ta" value={desc} onChange={setDesc}/>
@@ -1052,14 +1052,14 @@ function CollectionsTab({password}:{password:string}){
           <p style={{color:C.textMut,fontSize:"0.62rem",marginTop:"6px"}}>ℹ HTML renders directly on the collection page. Plain text also works. 100–200 words ideal for SEO.</p>
         </Card>
         <Card style={{padding:"14px 16px",background:"rgba(147,51,234,0.08)",borderColor:"rgba(147,51,234,0.3)"}}>
-          <p style={{color:C.purple,fontSize:"0.75rem",marginBottom:"4px"}}>✦ How this works</p>
+ <p style={{color:C.purple,fontSize:"0.75rem",marginBottom:"4px"}}> How this works</p>
           <p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.7}}>The <strong style={{color:C.gold}}>thumbnail</strong> shows as the card background on the homepage and /collections page. The <strong style={{color:C.gold}}>description</strong> renders at <code style={{color:C.gold}}>/collections/{selected.slug}</code> as the editorial intro. Meta description goes in &lt;head&gt; for Google only.</p>
         </Card>
       </div>}
   </div>;
 }
 
-const DISTRICTS_LIST=[{id:"classic",tag:"classic-district",label:"The Classic District",emoji:"🏚️",desc:"Old houses, vintage portraits, Victorian furniture.",accent:"#8B6914"},{id:"city",tag:"city-center",label:"The City Center",emoji:"🌆",desc:"Rainy streets, dark skyscrapers, neon signs.",accent:"#1a6ecf"},{id:"bone",tag:"bone-street",label:"Bone Street",emoji:"💀",desc:"Skulls, skeletons & anatomical art.",accent:"#c0c0c0"},{id:"nature",tag:"nature-trail",label:"The Nature Trail",emoji:"🌲",desc:"Dark forests, fog, dead trees.",accent:"#2d6a4f"},{id:"minimal",tag:"minimalist-row",label:"Minimalist Row",emoji:"◼",desc:"AMOLED blacks & thin lines.",accent:"#555555"},{id:"character",tag:"character-ward",label:"The Character Ward",emoji:"🎭",desc:"Hooded figures, masks, shadow people.",accent:"#8b2fd9"}] as const;
+const DISTRICTS_LIST=[{id:"classic",tag:"classic-district",label:"The Classic District",emoji:"",desc:"Old houses, vintage portraits, Victorian furniture.",accent:"#8B6914"},{id:"city",tag:"city-center",label:"The City Center",emoji:"",desc:"Rainy streets, dark skyscrapers, neon signs.",accent:"#1a6ecf"},{id:"bone",tag:"bone-street",label:"Bone Street",emoji:"",desc:"Skulls, skeletons & anatomical art.",accent:"#c0c0c0"},{id:"nature",tag:"nature-trail",label:"The Nature Trail",emoji:"",desc:"Dark forests, fog, dead trees.",accent:"#2d6a4f"},{id:"minimal",tag:"minimalist-row",label:"Minimalist Row",emoji:"◼",desc:"AMOLED blacks & thin lines.",accent:"#555555"},{id:"character",tag:"character-ward",label:"The Character Ward",emoji:"",desc:"Hooded figures, masks, shadow people.",accent:"#8b2fd9"}] as const;
 type DistrictId=typeof DISTRICTS_LIST[number]["id"];
 interface DistrictImg{id:string;title:string|null;slug:string;r2Key:string;tags:string[];}
 function DistrictsTab({password}:{password:string}){
@@ -1134,7 +1134,7 @@ function DistrictsTab({password}:{password:string}){
       </Card>
       <Card style={{padding:"16px",border:`2px dashed ${C.border}`}}>
         <div style={{display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
-          <span style={{fontSize:"1.6rem"}}>📁</span>
+ <span style={{fontSize:"1.6rem"}}></span>
           <div style={{flex:1,color:C.textSec,fontSize:"0.82rem",lineHeight:1.6}}><strong style={{color:C.textPri}}>Drop images here</strong> or click Choose Files<br/><small>PNG · JPEG · WEBP · Max 20MB · Auto-tagged as <code style={{color:C.purple}}>{active.tag}</code></small></div>
           <select value={districtDeviceType} onChange={e=>setDistrictDeviceType(e.target.value as "IPHONE"|"ANDROID"|"PC"|"")} style={{background:"#1a1020",border:`1px solid ${C.border}`,color:C.textPri,padding:"7px 10px",borderRadius:"6px",fontSize:"0.76rem",cursor:"pointer"}}><option value="">No Device</option><option value="IPHONE">iPhone</option><option value="ANDROID">Android</option><option value="PC">PC</option></select>
           <label style={{background:C.purple,color:"#fff",padding:"8px 16px",borderRadius:"6px",cursor:"pointer",fontSize:"0.78rem",fontWeight:600,display:"inline-block"}} htmlFor="district-upload-inline">Choose Files</label>
@@ -1156,7 +1156,7 @@ function DistrictsTab({password}:{password:string}){
               return <div key={img.id} onClick={()=>toggle(img.id)} style={{background:"#111",border:`2px solid ${isSel?"#8b2fd9":"#1e1e1e"}`,borderRadius:"8px",overflow:"hidden",cursor:"pointer",position:"relative",boxShadow:isSel?"0 0 0 2px #8b2fd955":"none",transition:"border-color 0.15s"}}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`${r2Base}/${img.r2Key}`} alt={img.title??img.slug} loading="lazy" style={{width:"100%",aspectRatio:"3/4",objectFit:"cover",display:"block"}}/>
-                <div style={{position:"absolute",top:"6px",right:"6px",width:"22px",height:"22px",borderRadius:"50%",border:"2px solid #fff",background:isSel?"#8b2fd9":"rgba(0,0,0,0.6)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.7rem",color:"#fff",fontWeight:700}}>{isSel?"✓":""}</div>
+ <div style={{position:"absolute",top:"6px",right:"6px",width:"22px",height:"22px",borderRadius:"50%",border:"2px solid #fff",background:isSel?"#8b2fd9":"rgba(0,0,0,0.6)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.7rem",color:"#fff",fontWeight:700}}>{isSel?"":""}</div>
                 <div style={{padding:"6px 8px"}}><p style={{color:C.textSec,fontSize:"0.7rem",margin:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{img.title??img.slug}</p></div>
               </div>;
             })}
@@ -1202,7 +1202,7 @@ function BulkAiTab({password}:{password:string}){
       if(st==="done")done++;else if(st==="err")failed++;
     }
     setRunning(false);
-    setOverallMsg({type:failed===0?"ok":"err",text:failed===0?`✓ All ${images.length} images updated!`:`⚠ ${images.length-failed} updated, ${failed} failed.`});
+ setOverallMsg({type:failed===0?"ok":"err",text:failed===0?` All ${images.length} images updated!`:` ${images.length-failed} updated, ${failed} failed.`});
   }
 
   async function handleRunOne(img:ImageRecord){await runOnImage(img);}
@@ -1237,10 +1237,10 @@ function BulkAiTab({password}:{password:string}){
           <p style={{color:C.gold,fontSize:"1rem",fontWeight:500}}>{selectedColl.title}</p>
           <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"4px"}}>{images.length} images · {doneCount} done · {errCount} errors {runningCount>0?`· ${runningCount} running…`:""}</p>
         </div>
-        <Btn onClick={handleRunAll} disabled={running||loadingImgs||images.length===0} style={{background:running?"rgba(255,46,158,0.4)":C.red}}>{running?`⏳ Running (${doneCount}/${images.length})…`:`✨ AI Update All ${images.length} Images`}</Btn>
+ <Btn onClick={handleRunAll} disabled={running||loadingImgs||images.length===0} style={{background:running?"rgba(255,46,158,0.4)":C.red}}>{running?`⏳ Running (${doneCount}/${images.length})…`:` AI Update All ${images.length} Images`}</Btn>
       </div>
       <Card style={{padding:"14px 16px",borderColor:"rgba(255,210,63,0.3)",background:"rgba(255,210,63,0.05)"}}>
-        <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}>⚠ What this does</p>
+ <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}> What this does</p>
         <p style={{color:C.textSec,fontSize:"0.68rem",lineHeight:1.7}}>GLM Vision analyses each image and <strong style={{color:C.textPri}}>overwrites</strong> the title, description (~200 words), alt text (130–150 chars), meta description, and tags. It processes them one by one with a short delay. This cannot be undone — use with care.</p>
       </Card>
       <Msg msg={overallMsg}/>
@@ -1252,13 +1252,13 @@ function BulkAiTab({password}:{password:string}){
           return<div key={img.id} style={{border:`1px solid ${borderColor}`,background:C.surface,transition:"border-color 0.3s"}}>
             <div style={{position:"relative",aspectRatio:"9/16",background:"#180b2c",overflow:"hidden"}}>
               <img src={thumbUrl(img.r2Key)} alt={img.title} style={{width:"100%",height:"100%",objectFit:"cover",display:"block",opacity:st.state==="running"?0.5:1,transition:"opacity 0.3s"}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
-              {st.state==="running"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.5)",fontSize:"1.4rem"}}>✨</div>}
-              {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",fontSize:"1.4rem"}}>✓</div>}
-              {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.25)",fontSize:"1.4rem"}}>✗</div>}
+ {st.state==="running"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.5)",fontSize:"1.4rem"}}></div>}
+ {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",fontSize:"1.4rem"}}></div>}
+ {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.25)",fontSize:"1.4rem"}}></div>}
             </div>
             <div style={{padding:"8px"}}>
-              <p style={{color:st.state==="done"?C.green:st.state==="err"?"#ff8080":C.textPri,fontSize:"0.65rem",fontWeight:600,lineHeight:1.3,wordBreak:"break-word",marginBottom:"6px"}}>{st.state==="done"?st.msg:st.state==="err"?`⚠ ${st.msg}`:img.title}</p>
-              {st.state==="idle"&&<button onClick={()=>handleRunOne(img)} style={{width:"100%",background:"rgba(147,51,234,0.1)",border:`1px solid ${C.border}`,color:C.textSec,padding:"5px",cursor:"pointer",fontSize:"0.58rem",fontFamily:"monospace"}}>✨ AI Update</button>}
+ <p style={{color:st.state==="done"?C.green:st.state==="err"?"#ff8080":C.textPri,fontSize:"0.65rem",fontWeight:600,lineHeight:1.3,wordBreak:"break-word",marginBottom:"6px"}}>{st.state==="done"?st.msg:st.state==="err"?` ${st.msg}`:img.title}</p>
+ {st.state==="idle"&&<button onClick={()=>handleRunOne(img)} style={{width:"100%",background:"rgba(147,51,234,0.1)",border:`1px solid ${C.border}`,color:C.textSec,padding:"5px",cursor:"pointer",fontSize:"0.58rem",fontFamily:"monospace"}}> AI Update</button>}
             </div>
           </div>;
         })}
@@ -1313,7 +1313,7 @@ function HighResUploadTab({password}:{password:string}){
     </Card></div>
     {!selectedColl
       ?<Card style={{padding:"48px",textAlign:"center"}}>
-        <p style={{fontSize:"2rem",marginBottom:"12px"}}>🖼️</p>
+ <p style={{fontSize:"2rem",marginBottom:"12px"}}></p>
         <p style={{color:C.textPri,fontSize:"0.9rem",marginBottom:"8px"}}>Upload 4K versions for existing images</p>
         <p style={{color:C.textMut,fontSize:"0.72rem",lineHeight:1.7}}>← Pick a collection, then drop a 4K file onto each image card.<br/>The upscaled version gets stored in R2 and users will download it instead of the thumbnail.</p>
       </Card>
@@ -1327,7 +1327,7 @@ function HighResUploadTab({password}:{password:string}){
         </div>
         <Card style={{padding:"14px 16px",borderColor:"rgba(255,210,63,0.3)",background:"rgba(255,210,63,0.04)"}}>
           <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}>ℹ How it works</p>
-          <p style={{color:C.textSec,fontSize:"0.68rem",lineHeight:1.7}}>Drop or click a 4K file on any image card below. It uploads to <code style={{color:C.purple}}>high-res/{"{slug}"}/{"{slug}"}-4k.ext</code> on R2 and updates the database. Users downloading that wallpaper will now receive the 4K version via signed URL. Images already with a 4K file are marked <span style={{color:C.green}}>✓ 4K</span>.</p>
+ <p style={{color:C.textSec,fontSize:"0.68rem",lineHeight:1.7}}>Drop or click a 4K file on any image card below. It uploads to <code style={{color:C.purple}}>high-res/{"{slug}"}/{"{slug}"}-4k.ext</code> on R2 and updates the database. Users downloading that wallpaper will now receive the 4K version via signed URL. Images already with a 4K file are marked <span style={{color:C.green}}> 4K</span>.</p>
         </Card>
         <Msg msg={overallMsg}/>
         {loadingImgs
@@ -1343,9 +1343,9 @@ function HighResUploadTab({password}:{password:string}){
                   <div style={{position:"relative",aspectRatio:"9/16",background:"#180b2c",overflow:"hidden"}}>
                     <img src={thumbUrl(img.r2Key)} alt={img.title} style={{width:"100%",height:"100%",objectFit:"cover",display:"block",opacity:st.state==="uploading"?0.4:1,transition:"opacity 0.3s"}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
                     {st.state==="uploading"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.6)",gap:"8px"}}><div style={{fontSize:"1.6rem"}}>⏳</div><p style={{color:C.gold,fontSize:"0.6rem",fontFamily:"monospace"}}>Uploading…</p></div>}
-                    {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",gap:"4px"}}><div style={{fontSize:"1.6rem"}}>✓</div><p style={{color:C.green,fontSize:"0.6rem",fontFamily:"monospace"}}>Uploaded!</p></div>}
-                    {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.35)",gap:"4px",padding:"8px"}}><div style={{fontSize:"1.4rem"}}>✗</div><p style={{color:"#ff8080",fontSize:"0.58rem",fontFamily:"monospace",textAlign:"center",wordBreak:"break-word"}}>{st.msg}</p></div>}
-                    {(already4k||st.state==="done")&&<span style={{position:"absolute",top:"6px",right:"6px",background:"rgba(74,222,128,0.9)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px",letterSpacing:"0.05em"}}>✓ 4K</span>}
+ {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",gap:"4px"}}><div style={{fontSize:"1.6rem"}}></div><p style={{color:C.green,fontSize:"0.6rem",fontFamily:"monospace"}}>Uploaded!</p></div>}
+ {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.35)",gap:"4px",padding:"8px"}}><div style={{fontSize:"1.4rem"}}></div><p style={{color:"#ff8080",fontSize:"0.58rem",fontFamily:"monospace",textAlign:"center",wordBreak:"break-word"}}>{st.msg}</p></div>}
+ {(already4k||st.state==="done")&&<span style={{position:"absolute",top:"6px",right:"6px",background:"rgba(74,222,128,0.9)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px",letterSpacing:"0.05em"}}> 4K</span>}
                     {img.deviceType&&<span style={{position:"absolute",top:"6px",left:"6px",background:"rgba(0,0,0,0.7)",color:C.gold,fontSize:"0.5rem",fontFamily:"monospace",padding:"2px 6px"}}>{img.deviceType}</span>}
                   </div>
                   <div style={{padding:"10px"}}>
@@ -1354,7 +1354,7 @@ function HighResUploadTab({password}:{password:string}){
                     <label style={{display:"block",border:`2px dashed ${st.state==="done"||already4k?C.green:C.border}`,padding:"10px 8px",textAlign:"center",cursor:st.state==="uploading"?"not-allowed":"pointer",background:st.state==="uploading"?"rgba(255,255,255,0.02)":"transparent",transition:"all 0.2s"}}>
                       <input type="file" accept="image/*" style={{display:"none"}} disabled={st.state==="uploading"} onChange={e=>{const f=e.target.files?.[0];if(f)handleFileUpload(img,f);e.target.value="";}}/>
                       <p style={{color:st.state==="done"||already4k?C.green:C.textSec,fontSize:"0.62rem",fontFamily:"monospace",lineHeight:1.5}}>
-                        {st.state==="uploading"?"Uploading…":st.state==="done"?"✓ Replace 4K":already4k?"✓ Has 4K — click to replace":"📁 Drop 4K file here"}
+ {st.state==="uploading"?"Uploading…":st.state==="done"?" Replace 4K":already4k?" Has 4K — click to replace":" Drop 4K file here"}
                       </p>
                       {!already4k&&st.state==="idle"&&<p style={{color:C.textMut,fontSize:"0.55rem",marginTop:"3px"}}>JPG · PNG · WEBP</p>}
                     </label>
@@ -1401,7 +1401,7 @@ function PinTab({password}:{password:string}){
     try{
       const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({sortOrder:so})});
       if(!res.ok)throw new Error("Failed");
-      setMsg({type:"ok",text:`✓ Pinned "${img.title}" as #${slot} for ${device}`});
+ setMsg({type:"ok",text:` Pinned "${img.title}" as #${slot} for ${device}`});
       load();
     }catch{setMsg({type:"err",text:"Pin failed."});}
     setSaving(null);
@@ -1412,7 +1412,7 @@ function PinTab({password}:{password:string}){
     try{
       const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({sortOrder:0})});
       if(!res.ok)throw new Error("Failed");
-      setMsg({type:"ok",text:`✓ Unpinned "${img.title}"`});
+ setMsg({type:"ok",text:` Unpinned "${img.title}"`});
       load();
     }catch{setMsg({type:"err",text:"Unpin failed."});}
     setSaving(null);
@@ -1422,7 +1422,7 @@ function PinTab({password}:{password:string}){
 
   return<div>
     <Card style={{padding:"14px 18px",marginBottom:"20px",borderColor:C.red}}>
-      <strong style={{color:C.gold}}>📌 Pin Wallpapers — The Most Haunted</strong>
+ <strong style={{color:C.gold}}> Pin Wallpapers — The Most Haunted</strong>
       <span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Pin up to 3 wallpapers per device. They appear at the top of the listing page under &quot;The Most Haunted&quot; heading.</span>
     </Card>
     <div style={{display:"flex",gap:"8px",marginBottom:"20px"}}>
@@ -1483,12 +1483,12 @@ function NukeTab({password}:{password:string}){
 
   async function handleNuke(){
     if(input!==PHRASE){setResult({type:"err",text:`Type exactly: ${PHRASE}`});return;}
-    if(!armed){setArmed(true);setResult({type:"err",text:"⚠ Click NUKE again to confirm. This is irreversible."});return;}
+ if(!armed){setArmed(true);setResult({type:"err",text:" Click NUKE again to confirm. This is irreversible."});return;}
     setNuking(true);setResult(null);
     try{
       const res=await fetch("/api/hw-admin/nuke-all",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({confirmPhrase:PHRASE})});
       const j=await res.json();
-      if(res.ok){setResult({type:"ok",text:`✓ Done. Deleted ${j.db.imagesDeleted} images, ${j.db.collectionsDeleted} collections, ${j.db.downloadsDeleted} downloads from DB. R2: ${j.r2.deleted} files deleted, ${j.r2.errors} errors.`});setArmed(false);setInput("");}
+ if(res.ok){setResult({type:"ok",text:` Done. Deleted ${j.db.imagesDeleted} images, ${j.db.collectionsDeleted} collections, ${j.db.downloadsDeleted} downloads from DB. R2: ${j.r2.deleted} files deleted, ${j.r2.errors} errors.`});setArmed(false);setInput("");}
       else setResult({type:"err",text:j.error??"Nuke failed."});
     }catch{setResult({type:"err",text:"Network error."});}
     setNuking(false);
@@ -1496,9 +1496,9 @@ function NukeTab({password}:{password:string}){
 
   return<div style={{maxWidth:"560px",display:"flex",flexDirection:"column",gap:"20px"}}>
     <Card style={{padding:"20px",borderColor:C.red,background:"rgba(255,46,158,0.08)"}}>
-      <p style={{color:C.red,fontSize:"0.85rem",fontWeight:600,marginBottom:"8px"}}>💣 Nuke Everything</p>
+ <p style={{color:C.red,fontSize:"0.85rem",fontWeight:600,marginBottom:"8px"}}> Nuke Everything</p>
       <p style={{color:C.textSec,fontSize:"0.78rem",lineHeight:1.7}}>This permanently deletes <strong style={{color:C.textPri}}>all images, all collections, and all download records</strong> from the database, and wipes every file from R2 storage.</p>
-      <p style={{color:C.red,fontSize:"0.72rem",marginTop:"8px",lineHeight:1.6}}>⚠ There is no undo. Back up your database before proceeding.</p>
+ <p style={{color:C.red,fontSize:"0.72rem",marginTop:"8px",lineHeight:1.6}}> There is no undo. Back up your database before proceeding.</p>
     </Card>
     <Msg msg={result}/>
     <Card style={{padding:"16px"}}>
@@ -1506,7 +1506,7 @@ function NukeTab({password}:{password:string}){
       <input value={input} onChange={e=>{setInput(e.target.value);setArmed(false);}} placeholder={PHRASE} style={{...inp,borderColor:input===PHRASE?C.red:C.border,color:input===PHRASE?C.red:C.textPri}}/>
     </Card>
     <button onClick={handleNuke} disabled={nuking||input!==PHRASE} style={{padding:"14px 32px",background:input===PHRASE?"rgba(255,46,158,0.9)":"rgba(80,0,0,0.3)",border:`1px solid ${input===PHRASE?C.red:"rgba(80,0,0,0.5)"}`,color:input===PHRASE?C.white:"rgba(255,255,255,0.3)",cursor:input===PHRASE&&!nuking?"pointer":"not-allowed",fontSize:"0.85rem",fontFamily:"monospace",letterSpacing:"0.12em",fontWeight:700,transition:"all 0.2s"}}>
-      {nuking?"💣 NUKING…":armed?"💣 CONFIRM — NUKE EVERYTHING":"💣 NUKE EVERYTHING"}
+ {nuking?" NUKING…":armed?" CONFIRM — NUKE EVERYTHING":" NUKE EVERYTHING"}
     </button>
   </div>;
 }
@@ -1531,7 +1531,7 @@ function CommentsTab({password}:{password:string}){
     setActing(id);setMsg(null);
     try{
       const res=await fetch("/api/admin/comments",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({id,action})});
-      if(res.ok){setMsg({type:"ok",text:action==="approve"?"✓ Wish approved and is now public!":"✓ Wish deleted."});setComments(prev=>prev.filter(c=>c.id!==id));}
+ if(res.ok){setMsg({type:"ok",text:action==="approve"?" Wish approved and is now public!":" Wish deleted."});setComments(prev=>prev.filter(c=>c.id!==id));}
       else setMsg({type:"err",text:"Action failed."});
     }catch{setMsg({type:"err",text:"Network error."});}
     setActing(null);
@@ -1543,12 +1543,12 @@ function CommentsTab({password}:{password:string}){
 
   return<div style={{display:"flex",flexDirection:"column",gap:"20px"}}>
     <Card style={{padding:"14px 18px",borderColor:"rgba(255,210,63,0.4)",background:"rgba(255,210,63,0.05)"}}>
-      <strong style={{color:C.gold}}>💬 Birthday Wishes Moderation</strong>
+ <strong style={{color:C.gold}}> Birthday Wishes Moderation</strong>
       <span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Approve or delete visitor wishes before they go public.</span>
     </Card>
     <Msg msg={msg}/>
     <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
-      {(["pending","approved","all"] as const).map(f=><button key={f} onClick={()=>setFilter(f)} style={{background:filter===f?"rgba(255,46,158,0.15)":"transparent",border:`1px solid ${filter===f?C.red:C.border}`,color:filter===f?C.textPri:C.textSec,padding:"8px 18px",cursor:"pointer",fontSize:"0.72rem",fontFamily:"monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>{f==="pending"?`⏳ Pending (${pending.length})`:f==="approved"?`✓ Approved (${approved.length})`:"All"}</button>)}
+ {(["pending","approved","all"] as const).map(f=><button key={f} onClick={()=>setFilter(f)} style={{background:filter===f?"rgba(255,46,158,0.15)":"transparent",border:`1px solid ${filter===f?C.red:C.border}`,color:filter===f?C.textPri:C.textSec,padding:"8px 18px",cursor:"pointer",fontSize:"0.72rem",fontFamily:"monospace",letterSpacing:"0.08em",textTransform:"uppercase"}}>{f==="pending"?`⏳ Pending (${pending.length})`:f==="approved"?` Approved (${approved.length})`:"All"}</button>)}
       <button onClick={load} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textSec,padding:"8px 14px",cursor:"pointer",fontSize:"0.72rem",fontFamily:"monospace",marginLeft:"auto"}}>↻ Refresh</button>
     </div>
     {loading&&<p style={{color:C.textSec,padding:"32px 0",textAlign:"center"}}>Loading wishes…</p>}
@@ -1560,14 +1560,14 @@ function CommentsTab({password}:{password:string}){
             <span style={{color:C.textPri,fontSize:"0.85rem",fontWeight:600}}>{c.name}</span>
             <span style={{color:C.textMut,fontSize:"0.65rem",fontFamily:"monospace"}}>{new Date(c.createdAt).toLocaleString()}</span>
             <span style={{background:c.status==="pending"?"rgba(255,210,63,0.15)":"rgba(74,222,128,0.15)",border:`1px solid ${c.status==="pending"?C.gold:C.green}`,color:c.status==="pending"?C.gold:C.green,fontSize:"0.6rem",padding:"2px 8px",fontFamily:"monospace",textTransform:"uppercase"}}>{c.status}</span>
-            <span style={{color:C.textMut,fontSize:"0.65rem"}}>♥ {c.likes}</span>
+ <span style={{color:C.textMut,fontSize:"0.65rem"}}> {c.likes}</span>
           </div>
           <p style={{color:C.textSec,fontSize:"0.88rem",lineHeight:1.65,fontStyle:"italic",margin:"0 0 8px"}}>"{c.message}"</p>
           {c.image&&<p style={{color:C.textMut,fontSize:"0.65rem",fontFamily:"monospace"}}>On: <a href={`/iphone/${c.image.slug}`} target="_blank" rel="noopener noreferrer" style={{color:C.gold,textDecoration:"none"}}>{c.image.title}</a></p>}
         </div>
         <div style={{display:"flex",gap:"8px",flexShrink:0}}>
-          {c.status==="pending"&&<Btn onClick={()=>act(c.id,"approve")} disabled={acting===c.id} variant="success" style={{fontSize:"0.68rem",padding:"8px 14px"}}>{acting===c.id?"…":"✓ Approve"}</Btn>}
-          <Btn onClick={()=>act(c.id,"delete")} disabled={acting===c.id} variant="danger" style={{fontSize:"0.68rem",padding:"8px 14px"}}>{acting===c.id?"…":"✕ Delete"}</Btn>
+ {c.status==="pending"&&<Btn onClick={()=>act(c.id,"approve")} disabled={acting===c.id} variant="success" style={{fontSize:"0.68rem",padding:"8px 14px"}}>{acting===c.id?"…":" Approve"}</Btn>}
+ <Btn onClick={()=>act(c.id,"delete")} disabled={acting===c.id} variant="danger" style={{fontSize:"0.68rem",padding:"8px 14px"}}>{acting===c.id?"…":" Delete"}</Btn>
         </div>
       </div>
     </Card>)}
@@ -1591,7 +1591,7 @@ function LiveWallpapersTab({password}:{password:string}){
     try{const form=new FormData();form.append("file",videoFile);if(thumbFile)form.append("thumbnail",thumbFile);form.append("title",title);form.append("slug",slug);form.append("description",description);form.append("hasSound",String(hasSound));form.append("tags",JSON.stringify(tags));
       const res=await fetch("/api/hw-admin/live-wallpapers/upload",{method:"POST",headers:{"x-admin-password":password},body:form});const json=await res.json();
       if(!res.ok)throw new Error(json.error??"Upload failed");
-      setUploadMsg({type:"ok",text:`✓ "${title}" uploaded!`});setTitle("");setSlug("");setDescription("");setVideoFile(null);setThumbFile(null);setHasSound(false);setTags([]);setProgress("");
+ setUploadMsg({type:"ok",text:` "${title}" uploaded!`});setTitle("");setSlug("");setDescription("");setVideoFile(null);setThumbFile(null);setHasSound(false);setTags([]);setProgress("");
       if(videoInputRef.current)videoInputRef.current.value="";if(thumbInputRef.current)thumbInputRef.current.value="";
     }catch(e){setUploadMsg({type:"err",text:e instanceof Error?e.message:"Upload failed."});setProgress("");}
     setUploading(false);
@@ -1614,11 +1614,11 @@ function LiveWallpapersTab({password}:{password:string}){
 
   return<div>
     <div style={{display:"flex",gap:"8px",marginBottom:"28px"}}>
-      {(["upload","manage"] as const).map(v=><button key={v} onClick={()=>setView(v)} style={{background:view===v?C.red:"transparent",border:`1px solid ${view===v?C.red:C.border}`,color:view===v?"#fff":C.textSec,padding:"9px 22px",cursor:"pointer",fontSize:"0.72rem",fontFamily:"monospace",letterSpacing:"0.1em",textTransform:"uppercase"}}>{v==="upload"?"📤 Upload":"📋 Manage"}</button>)}
+ {(["upload","manage"] as const).map(v=><button key={v} onClick={()=>setView(v)} style={{background:view===v?C.red:"transparent",border:`1px solid ${view===v?C.red:C.border}`,color:view===v?"#fff":C.textSec,padding:"9px 22px",cursor:"pointer",fontSize:"0.72rem",fontFamily:"monospace",letterSpacing:"0.1em",textTransform:"uppercase"}}>{v==="upload"?" Upload":" Manage"}</button>)}
       <a href="/live-wallpapers" target="_blank" rel="noopener noreferrer" style={{marginLeft:"auto",color:C.textMut,fontSize:"0.7rem",fontFamily:"monospace",textDecoration:"none",display:"flex",alignItems:"center"}}>View Feed →</a>
     </div>
     {view==="upload"&&<div style={{display:"flex",flexDirection:"column",gap:"20px",maxWidth:"640px"}}>
-      <Card style={{borderColor:"rgba(147,51,234,0.3)",background:"rgba(147,51,234,0.04)",padding:"14px 18px"}}><strong style={{color:C.purple}}>🎬 Live Wallpaper Upload</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>MP4, H.264, portrait 9:16, under 30MB</span></Card>
+ <Card style={{borderColor:"rgba(147,51,234,0.3)",background:"rgba(147,51,234,0.04)",padding:"14px 18px"}}><strong style={{color:C.purple}}> Live Wallpaper Upload</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>MP4, H.264, portrait 9:16, under 30MB</span></Card>
       <Msg msg={uploadMsg}/>
       <Card style={{padding:"16px"}}><label style={lbl}>MP4 Video File *</label><input ref={videoInputRef} type="file" accept="video/mp4,video/*" onChange={e=>setVideoFile(e.target.files?.[0]??null)} style={{...inp,padding:"8px"}}/>{videoFile&&<p style={{color:C.textMut,fontSize:"0.72rem",marginTop:"6px",fontFamily:"monospace"}}>{videoFile.name} — {(videoFile.size/1024/1024).toFixed(1)} MB</p>}</Card>
       <Card style={{padding:"16px"}}><label style={lbl}>Poster / Thumbnail Image (optional)</label><input ref={thumbInputRef} type="file" accept="image/*" onChange={e=>setThumbFile(e.target.files?.[0]??null)} style={{...inp,padding:"8px"}}/></Card>
@@ -1637,11 +1637,11 @@ function LiveWallpapersTab({password}:{password:string}){
       {!loadingList&&items.length===0&&<Card style={{padding:"48px",textAlign:"center"}}><p style={{color:C.textMut}}>No live wallpapers uploaded yet.</p></Card>}
       {items.map(item=><Card key={item.id} style={{padding:"16px 20px"}}>
         <div style={{display:"flex",gap:"16px",alignItems:"flex-start"}}>
-          {item.thumbnailUrl?<img src={item.thumbnailUrl} alt={item.title} style={{width:"56px",height:"100px",objectFit:"cover",flexShrink:0,border:`1px solid ${C.border}`}}/>:<div style={{width:"56px",height:"100px",background:"#150a2a",border:`1px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMut,fontSize:"1.4rem",flexShrink:0}}>🎬</div>}
+ {item.thumbnailUrl?<img src={item.thumbnailUrl} alt={item.title} style={{width:"56px",height:"100px",objectFit:"cover",flexShrink:0,border:`1px solid ${C.border}`}}/>:<div style={{width:"56px",height:"100px",background:"#150a2a",border:`1px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMut,fontSize:"1.4rem",flexShrink:0}}></div>}
           <div style={{flex:1,minWidth:0}}>
             <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"6px",flexWrap:"wrap"}}>
               <span style={{color:C.textPri,fontWeight:600,fontSize:"0.88rem"}}>{item.title}</span>
-              {item.hasSound&&<span style={{fontSize:"0.6rem",color:C.gold}}>🎵 sound</span>}
+ {item.hasSound&&<span style={{fontSize:"0.6rem",color:C.gold}}> sound</span>}
               <span style={{background:item.isPublished?"rgba(74,222,128,0.15)":"rgba(255,46,158,0.15)",border:`1px solid ${item.isPublished?C.green:C.red}`,color:item.isPublished?C.green:C.red,fontSize:"0.58rem",padding:"2px 8px",fontFamily:"monospace",textTransform:"uppercase"}}>{item.isPublished?"Published":"Hidden"}</span>
             </div>
             <p style={{color:C.textMut,fontFamily:"monospace",fontSize:"0.65rem",margin:"0 0 4px"}}>{item.slug} · {item.viewCount} views · {new Date(item.createdAt).toLocaleDateString()}</p>
@@ -1692,7 +1692,7 @@ function TrafficBar({source,count,max,isTop}:{source:string;count:number;max:num
   const color=isTop?C.red:isDark?"#9333ea":C.gold;
   return<div style={{marginBottom:"10px"}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"4px"}}>
-      <span style={{color:isDark?C.purple:C.textPri,fontSize:"0.8rem",fontWeight:isTop?700:400}}>{source}{isTop&&" 🏆"}</span>
+ <span style={{color:isDark?C.purple:C.textPri,fontSize:"0.8rem",fontWeight:isTop?700:400}}>{source}{isTop&&" "}</span>
       <span style={{color:color,fontSize:"0.78rem",fontWeight:700,flexShrink:0,marginLeft:"12px"}}>{count} download{count!==1?"s":""}</span>
     </div>
     <div style={{height:"4px",background:"rgba(255,255,255,0.06)",borderRadius:"2px"}}>
@@ -1760,7 +1760,7 @@ function VisitorsTab({password}:{password:string}){
     <Card style={{marginBottom:"24px"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"16px"}}>
         <div>
-          <p style={eyebrow}>🔍 Traffic Sources — where are downloaders coming from?</p>
+ <p style={eyebrow}> Traffic Sources — where are downloaders coming from?</p>
           <p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"4px",lineHeight:1.5}}>
             Based on the HTTP <code style={{color:C.purple}}>Referer</code> header logged on every download.
             {t.darkSocialPct>=50&&<span style={{color:C.purple}}> {t.darkSocialPct}% have no referer — strong signal of dark-social sharing (WhatsApp / Telegram / Discord / direct links).</span>}
@@ -1778,7 +1778,7 @@ function VisitorsTab({password}:{password:string}){
       {/* Dark social callout first if dominant */}
       {darkSocialRow&&<div style={{background:"rgba(147,51,234,0.08)",border:`1px solid rgba(147,51,234,0.3)`,padding:"12px 16px",marginBottom:"16px"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"6px"}}>
-          <span style={{color:C.purple,fontSize:"0.78rem",fontWeight:700}}>👻 Direct / Dark Social — {darkSocialRow.count} download{darkSocialRow.count!==1?"s":""}</span>
+ <span style={{color:C.purple,fontSize:"0.78rem",fontWeight:700}}> Direct / Dark Social — {darkSocialRow.count} download{darkSocialRow.count!==1?"s":""}</span>
           <span style={{color:C.purple,fontSize:"0.72rem"}}>{Math.round((darkSocialRow.count/Math.max(t.downloadsToday,1))*100)}% of today</span>
         </div>
         <p style={{color:C.textMut,fontSize:"0.68rem",lineHeight:1.5,margin:0}}>
@@ -1822,7 +1822,7 @@ function VisitorsTab({password}:{password:string}){
     <Card style={{marginBottom:"24px"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"16px"}}>
         <div>
-          <p style={eyebrow}>🔗 Share Clicks — what people share &amp; where</p>
+ <p style={eyebrow}> Share Clicks — what people share &amp; where</p>
           <p style={{color:C.textMut,fontSize:"0.68rem",marginTop:"4px",lineHeight:1.5}}>
             Tracked when visitors click Pinterest, WhatsApp, X, or Copy Link on any wallpaper page.
             {sh.week===0&&<span style={{color:C.textMut}}> No shares recorded yet — buttons are live, waiting for first click.</span>}
@@ -1844,7 +1844,7 @@ function VisitorsTab({password}:{password:string}){
         ).length===0
           ? <p style={{color:C.textMut,fontSize:"0.75rem"}}>No shares yet today.</p>
           : sh.platforms.map((p,i)=>{
-            const label:Record<string,string>={pinterest:"📌 Pinterest",x:"𝕏 Post on X",whatsapp:"💬 WhatsApp",copy_link:"🔗 Copy Link",native:"📤 Native Share",unknown:"❓ Unknown"};
+ const label:Record<string,string>={pinterest:" Pinterest",x:"𝕏 Post on X",whatsapp:" WhatsApp",copy_link:" Copy Link",native:" Native Share",unknown:" Unknown"};
             const color:Record<string,string>={pinterest:C.red,x:C.textPri,whatsapp:"#25d366",copy_link:"#4fc3f7",native:C.gold};
             const max=sh.platforms[0]?.count??1;
             return<div key={p.platform} style={{marginBottom:"10px"}}>
@@ -1870,14 +1870,14 @@ function VisitorsTab({password}:{password:string}){
           <span style={{color:"#4fc3f7",fontWeight:700,flexShrink:0}}>{w.count} share{w.count!==1?"s":""}</span>
         </div>)}
         <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"10px",lineHeight:1.5}}>
-          💡 Cross-reference these slugs with your Downloads Today data. High shares + high downloads on the same wallpaper = confirmed viral spread.
+ Cross-reference these slugs with your Downloads Today data. High shares + high downloads on the same wallpaper = confirmed viral spread.
         </p>
       </>}
     </Card>
 
     {/* ── Live visitors ── */}
     <Card style={{marginBottom:"24px"}}>
-      <p style={eyebrow}>👀 Live Now</p>
+ <p style={eyebrow}> Live Now</p>
       {data.live.length===0&&<p style={{color:C.textMut,fontSize:"0.78rem",padding:"8px 0"}}>Nobody active in the last 5 minutes.</p>}
       {data.live.map(v=><div key={v.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",borderBottom:`1px solid ${C.border}`,fontSize:"0.78rem"}}>
         <div style={{display:"flex",alignItems:"center",gap:"10px",minWidth:0}}>
@@ -2049,7 +2049,7 @@ function ResidentsTab({ password }: { password: string }) {
       });
       const j = await res.json();
       if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Failed." }); setCsaving(false); return; }
-      setMsg({ type: "ok", text: `✓ Resident "${cName}" created. Now upload their portrait.` });
+ setMsg({ type: "ok", text: ` Resident "${cName}" created. Now upload their portrait.` });
       await load();
       openEdit(j.resident);
     } catch { setMsg({ type: "err", text: "Network error." }); }
@@ -2067,7 +2067,7 @@ function ResidentsTab({ password }: { password: string }) {
       });
       const j = await res.json();
       if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Save failed." }); setEsaving(false); return; }
-      setMsg({ type: "ok", text: `✓ Saved "${eName}"` });
+ setMsg({ type: "ok", text: ` Saved "${eName}"` });
       setSelected(j.resident);
       setResidents(prev => prev.map(r => r.slug === selected.slug ? j.resident : r));
     } catch { setMsg({ type: "err", text: "Network error." }); }
@@ -2094,7 +2094,7 @@ function ResidentsTab({ password }: { password: string }) {
       headers: { "Content-Type": "application/json", "x-admin-password": password },
       body: JSON.stringify({ slug: r.slug }),
     });
-    if (res.ok) { setMsg({ type: "ok", text: `✓ Deleted "${r.name}"` }); setView("list"); await load(); }
+ if (res.ok) { setMsg({ type: "ok", text: ` Deleted "${r.name}"` }); setView("list"); await load(); }
     else setMsg({ type: "err", text: "Delete failed." });
   }
 
@@ -2108,7 +2108,7 @@ function ResidentsTab({ password }: { password: string }) {
       const res = await fetch("/api/hw-admin/residents/upload-portrait", { method: "POST", headers: { "x-admin-password": password }, body: form });
       const j = await res.json();
       if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Upload failed." }); setPortraitUploading(false); return; }
-      setMsg({ type: "ok", text: "✓ Portrait uploaded!" });
+ setMsg({ type: "ok", text: " Portrait uploaded!"});
       setPortraitPreview(j.url);
       setPortraitFile(null);
       if (portraitRef.current) portraitRef.current.value = "";
@@ -2398,7 +2398,7 @@ function ResidentsTab({ password }: { password: string }) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 type Tab="analytics"|"visitors"|"pages"|"collections"|"districts"|"upload"|"published"|"bulkai"|"highres"|"blog"|"manage18"|"backdate"|"preview"|"feedback"|"nuke"|"pin"|"comments"|"livewallpapers"|"residents";
-const NAV_ITEMS:[Tab,string,string][]=[["analytics","📊","Analytics"],["visitors","👀","Visitors"],["pages","📝","Page Content"],["collections","🗂","Collections"],["districts","🏚️","Districts"],["upload","📤","Upload Image"],["published","📸","Published"],["bulkai","🤖","Bulk AI Update"],["highres","⬆️","Upload 4K"],["blog","✍️","Blog Posts"],["manage18","⚠","16+ Manage"],["backdate","📅","Backdate"],["preview","🌐","Live Preview"],["feedback","⚑","Reports"],["comments","💬","Wishes"],["pin","📌","Pin Wallpapers"],["livewallpapers","🎬","Live Wallpapers"],["residents","👥","Residents"],["nuke","💣","Nuke Everything"]];
+const NAV_ITEMS:[Tab,string,string][]=[["analytics","","Analytics"],["visitors","","Visitors"],["pages","","Page Content"],["collections","","Collections"],["districts","","Districts"],["upload","","Upload Image"],["published","","Published"],["bulkai","","Bulk AI Update"],["highres","","Upload 4K"],["blog","","Blog Posts"],["manage18","","16+ Manage"],["backdate","","Backdate"],["preview","","Live Preview"],["feedback","","Reports"],["comments","","Wishes"],["pin","","Pin Wallpapers"],["livewallpapers","","Live Wallpapers"],["residents","","Residents"],["nuke","","Nuke Everything"]];
 
 export default function AdminClient(){
   const[authed,setAuthed]=useState(false);const[password,setPw]=useState("");const[tab,setTab]=useState<Tab>("analytics");const[sidebarOpen,setSidebarOpen]=useState(true);const[prefillTitle,setPrefillTitle]=useState("");const[prefillLabel,setPrefillLabel]=useState("");
@@ -2408,7 +2408,7 @@ export default function AdminClient(){
   return<div style={{minHeight:"100vh",background:C.bg,fontFamily:"monospace",color:C.textPri,display:"flex",flexDirection:"column"}}>
     <div style={{borderBottom:`1px solid ${C.border}`,padding:"0 24px",height:"52px",display:"flex",alignItems:"center",justifyContent:"space-between",background:C.surface,flexShrink:0,position:"sticky",top:0,zIndex:100}}>
       <div style={{display:"flex",alignItems:"center",gap:"12px"}}>
-        <button onClick={()=>setSidebarOpen(o=>!o)} style={{background:"transparent",border:"none",cursor:"pointer",color:C.textSec,fontSize:"1.1rem",padding:"4px"}}>☰</button>
+ <button onClick={()=>setSidebarOpen(o=>!o)} style={{background:"transparent",border:"none",cursor:"pointer",color:C.textSec,fontSize:"1.1rem",padding:"4px"}}></button>
         <span style={{color:C.red,fontSize:"0.6rem",letterSpacing:"0.25em",textTransform:"uppercase"}}>MR4K Walls</span>
         <span style={{color:C.textMut,fontSize:"0.75rem"}}>/ Admin</span>
       </div>
@@ -2421,7 +2421,7 @@ export default function AdminClient(){
       <div style={{width:sidebarOpen?"220px":"56px",flexShrink:0,background:C.surface,borderRight:`1px solid ${C.border}`,transition:"width 0.2s",overflow:"hidden",display:"flex",flexDirection:"column",position:"sticky",top:"52px",alignSelf:"flex-start",height:"calc(100vh - 52px)"}}>
         <nav style={{flex:1,overflowY:"auto",padding:"12px 0"}}>
           {NAV_ITEMS.map(([key,icon,label])=>{const active=tab===key;return<button key={key} onClick={()=>setTab(key)} style={{display:"flex",alignItems:"center",gap:"12px",width:"100%",padding:"11px 18px",background:active?"rgba(255,46,158,0.15)":"transparent",border:"none",borderLeft:`3px solid ${active?C.red:"transparent"}`,color:active?C.textPri:C.textSec,cursor:"pointer",fontSize:"0.78rem",textAlign:"left",transition:"all 0.15s",whiteSpace:"nowrap"}}><span style={{fontSize:"1rem",flexShrink:0}}>{icon}</span>{sidebarOpen&&<span>{label}</span>}</button>;})}
-          <a href="/admin/shop" style={{display:"flex",alignItems:"center",gap:"12px",width:"100%",padding:"11px 18px",background:"transparent",border:"none",borderLeft:"3px solid transparent",color:C.textSec,cursor:"pointer",fontSize:"0.78rem",textAlign:"left",transition:"all 0.15s",whiteSpace:"nowrap",textDecoration:"none",boxSizing:"border-box"}}><span style={{fontSize:"1rem",flexShrink:0}}>🛒</span>{sidebarOpen&&<span>Shop</span>}</a>
+ <a href="/admin/shop" style={{display:"flex",alignItems:"center",gap:"12px",width:"100%",padding:"11px 18px",background:"transparent",border:"none",borderLeft:"3px solid transparent",color:C.textSec,cursor:"pointer",fontSize:"0.78rem",textAlign:"left",transition:"all 0.15s",whiteSpace:"nowrap",textDecoration:"none",boxSizing:"border-box"}}><span style={{fontSize:"1rem",flexShrink:0}}></span>{sidebarOpen&&<span>Shop</span>}</a>
         </nav>
         {sidebarOpen&&<div style={{padding:"16px",borderTop:`1px solid ${C.border}`,fontSize:"0.6rem",color:C.textMut,lineHeight:1.7}}><p style={{color:C.red,marginBottom:"4px"}}>MR4K WALLS</p><p>Admin Panel v2</p></div>}
       </div>

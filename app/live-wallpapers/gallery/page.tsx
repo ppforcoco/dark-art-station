@@ -527,7 +527,7 @@ export default function LiveWallpapersGalleryPage() {
                 {item.thumbnailUrl && (
                   <img src={item.thumbnailUrl} alt={item.title} loading="lazy" />
                 )}
-                {item.hasSound && <span className="lw-card-sound">🔊</span>}
+ {item.hasSound && <span className="lw-card-sound"></span>}
                 <div className="lw-card-overlay">
                   <p className="lw-card-title">{item.title}</p>
                   {item.tags.length > 0 && (

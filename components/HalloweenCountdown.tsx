@@ -38,11 +38,11 @@ function pad(n: number): string {
 }
 
 function getPrefix(days: number): string {
-  if (days > 14)  return "🕯 Halloween — countdown";
-  if (days > 7)   return "🎃 Halloween — coming";
-  if (days > 1)   return "🩸 Almost Halloween";
-  if (days === 1) return "☠️ Tomorrow — Halloween";
-  return "🩸 Tonight — Halloween";
+ if (days > 14) return " Halloween — countdown";
+ if (days > 7) return " Halloween — coming";
+ if (days > 1) return " Almost Halloween";
+ if (days === 1) return " Tomorrow — Halloween";
+ return " Tonight — Halloween";
 }
 
 export default function HalloweenCountdown() {
@@ -93,7 +93,7 @@ export default function HalloweenCountdown() {
     <div className="halloween-bar" aria-label="Halloween countdown">
       {halloween ? (
         <a href="/collections" className="hc-active">
-          🎃 It&apos;s Halloween! Browse the Collection →
+ It&apos;s Halloween! Browse the Collection →
         </a>
       ) : (
         <>

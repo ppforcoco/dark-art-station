@@ -17,7 +17,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
   return (
     <main className="error-page">
       <div className="error-inner">
-        <div className="error-sigil" aria-hidden="true">⚠ ✦ ⚠</div>
+ <div className="error-sigil" aria-hidden="true"> </div>
         <span className="error-code">500</span>
         <h1 className="error-title">Well, This Is Awkward</h1>
         <p className="error-desc">

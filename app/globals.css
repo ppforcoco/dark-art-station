@@ -3125,7 +3125,7 @@ body:has([data-force-blog="true"]) .site-footer {
 }.image-description-html ul {
   list-style: none; padding-left: 0; margin-bottom: 0.9em;
 }.image-description-html ul li::before {
-  content: "✦"; color: #ff4fa3; margin-right: 8px; font-size: 0.55rem;
+ content: ""; color: #ff4fa3; margin-right: 8px; font-size: 0.55rem;
 }.image-description-html ol {
   padding-left: 1.4em; margin-bottom: 0.9em;
 }.image-description-html ol li { margin-bottom: 0.3em; }.image-description-html a {

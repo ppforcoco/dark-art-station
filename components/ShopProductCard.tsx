@@ -49,7 +49,7 @@ export default function ShopProductCard({
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 200px"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-[3rem] select-none">🖤</div>
+ <div className="w-full h-full flex items-center justify-center text-[3rem] select-none"></div>
         )}
 
         {badge && (
