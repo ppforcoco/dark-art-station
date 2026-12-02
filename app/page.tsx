@@ -16,9 +16,9 @@ import "./theme.css";
 export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
-  const title = "MR4K Walls | 4K Wallpapers for Phone & Desktop";
+  const title = "4K Wallpapers Free Download — Dark, AMOLED, Anime & Gaming | MR4K Walls";
   const desc =
-    "MR4K Walls — 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.";
+    "Free 4K wallpapers for iPhone, Android and desktop — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No signup, new drops weekly.";
   return {
     title,
     description: desc,
