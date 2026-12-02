@@ -25,8 +25,8 @@ export default function Footer(): JSX.Element {
             MR4K<span>WALLS</span>
           </Link>
           <p className="mk-footer__blurb">
-            4K wallpapers for every screen — dark, anime, gaming, aesthetic,
-            funny and more. Original art, updated weekly.
+            Certified drip for every screen — dark, anime, gaming, aesthetic,
+            funny and more. Fresh drops weekly.
           </p>
         </div>
 

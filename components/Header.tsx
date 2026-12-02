@@ -7,13 +7,27 @@
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Menu, X, Search, ShoppingCart, ChevronDown } from "lucide-react";
+import { Menu, X, Search, ShoppingCart, ChevronDown, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { CATEGORY_NAV } from "@/lib/wallpaper-categories";
 
 export default function Header() {
   const router = useRouter();
   const { count: cartCount } = useCart();
+  // ── Dark / light theme toggle ("midnight" ⇄ "aurora") ──
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  useEffect(() => {
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  }, []);
+  const toggleTheme = useCallback(() => {
+    const next = (document.documentElement.getAttribute("data-theme") === "dark") ? "light" : "dark";
+    if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    document.documentElement.style.backgroundColor = next === "dark" ? "#060608" : "#f7f9ff";
+    document.documentElement.style.color = next === "dark" ? "#ffffff" : "#0f172a";
+    try { localStorage.setItem("mk-theme", next); } catch {}
+    setTheme(next);
+  }, []);
   const [dropOpen, setDropOpen]     = useState(false);
   const [menuOpen, setMenuOpen]     = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -129,6 +143,15 @@ export default function Header() {
           </nav>
 
           <div className="mk-actions">
+            <button
+              type="button"
+              className="mk-iconbtn mk-theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
             <button type="button" className="mk-iconbtn" onClick={openSearch} aria-label="Search wallpapers">
               <Search size={19} />
             </button>

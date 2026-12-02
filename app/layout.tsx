@@ -17,8 +17,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "dark",
-  themeColor: "#ffffff",
+  colorScheme: "light",
+  themeColor: "#f7f9ff",
 };
 
 export const metadata: Metadata = {
@@ -68,10 +68,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#ffffff", color: "#09090b" }}>
+    <html lang="en" dir="ltr" suppressHydrationWarning style={{ backgroundColor: "#f7f9ff", color: "#0f172a" }}>
       <head>
-        {/* ── Theme init — single dark identity, before paint ──────────────── */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.style.backgroundColor='#ffffff';document.documentElement.style.color='#09090b';}catch(e){}})();` }} />
+        {/* ── Theme init — aurora (light) default, saved "midnight" before paint ── */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=null;try{t=localStorage.getItem('mk-theme');}catch(e){}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.backgroundColor='#060608';document.documentElement.style.color='#ffffff';}else{document.documentElement.removeAttribute('data-theme');document.documentElement.style.backgroundColor='#f7f9ff';document.documentElement.style.color='#0f172a';}}catch(e){}})();` }} />
 
         {/* ── PWA ─────────────────────────────────────────────────────────── */}
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="b0081adf43b5553f44ff0be1b38995754b86db3d" content="b0081adf43b5553f44ff0be1b38995754b86db3d" />
         <meta name="clckd" content="92b4a62639498edfec7c4465cd7f19df" />
         <meta name="monetag" content="53e26003203fc193ee1c865da18679cf" />
-        <meta name="theme-color" content="#f6f7f9" />
+        <meta name="theme-color" content="#f7f9ff" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="MR4K Walls" />

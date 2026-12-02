@@ -1,9 +1,10 @@
 // app/page.tsx — MR4K Walls homepage.
 //
-// LIGHTWEIGHT BY DESIGN: no wallpaper grid here (that lived on the homepage
-// once and made it heavy). The homepage is the storefront — hero + category
-// grid with live previews — and every category has its own clean top-level page
-// with the full infinite-scroll gallery.
+// The storefront: Aurora hero with real portrait wallpapers in phone frames,
+// fresh drops grid, then the category grid with live previews. Every category
+// has its own clean top-level page with the full infinite-scroll gallery.
+//
+// Copy policy: drip tone, and NEVER "free" / "no sign-up" anywhere visible.
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,17 +35,52 @@ export function generateMetadata(): Metadata {
 
 interface CatCard {
   key: string;
-  slug: string;
   name: string;
   href: string;
   count: number;
   thumbs: string[];
 }
 
+interface FreshTile {
+  href: string;
+  src: string;
+  title: string;
+  tag: string;
+}
+
+interface HeroPhone {
+  src: string;
+  title: string;
+}
+
 const CDN = "https://assets.hauntedwallpapers.com";
+
+// Hero phones — hand-picked portrait bangers (neon ronin, neon garden,
+// storm cat). Fixed order; falls back to the latest portraits if a slug
+// ever disappears from the DB.
+const HERO_SLUGS = [
+  "cyberpunk-ronin-midnight-city-sentinel",
+  "neon-garden-drone-amoled-thumb",
+  "stormy-shadow-cat-with-lightning-and-red-eyes-wallpaper",
+];
+
+function matchCategory(
+  im: { tags: string[]; isAvatar: boolean; collection?: { slug: string } | null }
+): { href: string; tag: string } {
+  if (im.isAvatar) return { href: "/pfp", tag: "PFP" };
+  for (const cat of CATEGORIES) {
+    if (im.tags.some(t => cat.tags.includes(t)) ||
+        (cat.collectionSlugs?.includes(im.collection?.slug ?? "") ?? false)) {
+      return { href: `/${cat.slug}`, tag: cat.name };
+    }
+  }
+  return { href: "/dark", tag: "Walls" };
+}
 
 export default async function Home() {
   let cards: CatCard[] = [];
+  let fresh: FreshTile[] = [];
+  let phones: HeroPhone[] = [];
   let total = 0;
 
   try {
@@ -52,7 +88,7 @@ export default async function Home() {
       where: { isAdult: false, OR: [{ collectionId: null }, { collection: { isPublished: true } }] },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
       select: {
-        id: true, r2Key: true, tags: true, isAvatar: true,
+        id: true, r2Key: true, tags: true, isAvatar: true, title: true,
         collection: { select: { slug: true, isPublished: true } },
       },
     });
@@ -65,7 +101,6 @@ export default async function Home() {
       );
       return {
         key: cat.key,
-        slug: cat.slug,
         name: cat.name,
         href: `/${cat.slug}`,
         count: hit.length,
@@ -73,16 +108,45 @@ export default async function Home() {
       };
     });
 
-    // PFPs card (existing /avatars page)
+    // PFPs card (existing /pfp page)
     const pfpCount = images.filter(im => im.isAvatar).length;
     cards.push({
       key: "pfps",
-      slug: "pfps",
       name: "PFPs",
       href: "/pfp",
       count: pfpCount,
       thumbs: images.filter(im => im.isAvatar).slice(0, 3).map(im => `${CDN}/${im.r2Key}`),
     });
+
+    // Fresh drops — 12 newest portrait walls with a known home
+    fresh = images
+      .filter(im => im.isAvatar === false)
+      .slice(0, 40)
+      .map(im => {
+        const home = matchCategory(im);
+        return { href: home.href, src: `${CDN}/${im.r2Key}`, title: im.title, tag: home.tag };
+      })
+      .filter(t => t.href !== "/dark" || t.tag === "Dark")
+      .slice(0, 12);
+
+    // Hero phones — portrait art, fixed picks with graceful fallback
+    const picked = await db.image.findMany({
+      where: { slug: { in: HERO_SLUGS }, isAdult: false },
+      select: { slug: true, r2Key: true, title: true },
+    });
+    phones = HERO_SLUGS
+      .map(slug => picked.find(p => p.slug === slug))
+      .filter((p): p is { slug: string; r2Key: string; title: string } => Boolean(p))
+      .map(p => ({ src: `${CDN}/${p.r2Key}`, title: p.title }));
+    if (phones.length < 3) {
+      const fallback = await db.image.findMany({
+        where: { isAdult: false, deviceType: { in: ["IPHONE", "ANDROID"] } },
+        orderBy: { createdAt: "desc" },
+        take: 3,
+        select: { r2Key: true, title: true },
+      });
+      phones = fallback.map(p => ({ src: `${CDN}/${p.r2Key}`, title: p.title }));
+    }
   } catch (err) {
     console.error("[home/page] DB error:", err);
   }
@@ -90,37 +154,70 @@ export default async function Home() {
   return (
     <div className="mk-page">
 
-      {/* ── HERO ── */}
+      {/* ── HERO — aurora glass, portrait wallpaper rail ── */}
       <section className="mk-hero">
         <div className="mk-container">
-          <p className="mk-hero__eyebrow">MR4K Walls</p>
+          <p className="mk-hero__badge">Fresh drip · updated weekly</p>
           <h1 className="mk-hero__title">
-            Every wallpaper.<br />
-            Every screen.<br />
-            <em>In crisp 4K.</em>
+            Your lock screen,<br />
+            but <em>10× cooler.</em>
           </h1>
           <p className="mk-hero__sub">
-            Dark, anime, gaming, aesthetic, funny, PFPs and more — original art
-            for your phone lock screen and desktop, set in one tap.
+            Dark, anime, gaming, aesthetic, funny and PFP drops in true 4K —
+            the drip your phone has been begging for. Set it in one tap.
           </p>
           <div className="mk-hero__ctas">
-            <Link href="#categories" className="mk-btn mk-btn--primary">Browse categories</Link>
-            <Link href="/pfp" className="mk-btn mk-btn--ghost">PFPs</Link>
+            <Link href="#categories" className="mk-btn mk-btn--primary">Browse the drip</Link>
+            <Link href="/pfp" className="mk-btn mk-btn--ghost">Get PFPs</Link>
           </div>
           {total > 0 && (
-            <p className="mk-hero__stat">
-              {total.toLocaleString("en-US")} wallpapers · 4K · new drops weekly
-            </p>
+            <p className="mk-hero__stat">{total.toLocaleString("en-US")} wallpapers · 4K · new drops weekly</p>
+          )}
+
+          {phones.length > 0 && (
+            <div className="mk-rail" aria-label="Preview wallpapers on phones">
+              {phones.slice(0, 3).map((ph, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <figure key={i} className={`mk-phone${i === 0 ? " mk-phone--l" : i === 2 ? " mk-phone--r" : ""}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ph.src} alt={ph.title} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  <span className="mk-phone__notch" aria-hidden="true" />
+                  <figcaption className="mk-phone__cap">{ph.title}</figcaption>
+                </figure>
+              ))}
+            </div>
           )}
         </div>
       </section>
+
+      {/* ── FRESH DROPS ── */}
+      {fresh.length > 0 && (
+        <section className="mk-section" style={{ paddingBottom: 0 }}>
+          <div className="mk-container">
+            <div className="mk-section__head">
+              <p className="mk-section__eyebrow">Fresh this week</p>
+              <h2 className="mk-section__title">Straight-out-the-oven drops</h2>
+            </div>
+            <div className="mk-fresh-grid">
+              {fresh.map((tile, i) => (
+                <Link key={i} href={tile.href} className="mk-tile">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={tile.src} alt={tile.tag} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
+                  <span className="mk-tile__tag">{tile.tag}</span>
+                  <span className="mk-tile__cap">{tile.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── CATEGORIES ── */}
       <section className="mk-section" id="categories">
         <div className="mk-container">
           <div className="mk-section__head">
             <p className="mk-section__eyebrow">Categories</p>
-            <h2 className="mk-section__title">What are you looking for?</h2>
+            <h2 className="mk-section__title">Pick your drip</h2>
           </div>
           <div className="mk-cats">
             {cards.map(card => (
@@ -179,7 +276,7 @@ export default async function Home() {
       <section className="mk-news">
         <div className="mk-container">
           <h2>Get the new drops first</h2>
-          <p>One email when fresh wallpapers land. Nothing else.</p>
+          <p>One email when fresh drip lands. Nothing else.</p>
           <NewsletterForm />
         </div>
       </section>
