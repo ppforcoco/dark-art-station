@@ -40,6 +40,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "dark-wallpapers",
  name: "Dark",
  tags: ["dark", "dark-aesthetic", "gothic", "haunted", "midnight", "nocturnal", "shadow", "mystery", "dark-pfp", "dark-anime"],
+ collectionSlugs: ["dark-creatures-world", "the-defiant-manifesto"],
  seo: {
  title: "Dark Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
@@ -85,6 +86,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "anime-wallpapers",
  name: "Anime",
  tags: ["anime", "anime-style", "dark-anime", "demon-slayer", "manga", "anime-scenery", "anime-pfp", "anime-girl-pfp"],
+ collectionSlugs: ["demon-slayer-wallpaper", "anime-wallpaper-iphone"],
  seo: {
  title: "Anime Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
@@ -135,6 +137,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "funny-wallpapers",
  name: "Funny & Memes",
  tags: ["funny-wallpapers", "funny-animals", "funny", "dark-humor", "cartoon", "cartoon-doodles", "meme", "sloth"],
+ collectionSlugs: ["dont-touch-my-phone-wallpaper"],
  seo: {
  title: "Funny Wallpapers 4K — Meme Backgrounds for Phone & Desktop | MR4K Walls",
  metaDescription:
@@ -150,6 +153,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "aesthetic-wallpapers",
  name: "Aesthetic",
  tags: ["aesthetic", "pastel", "kawaii", "cute", "dreamcore", "y2k", "cozy", "pink", "purple"],
+ collectionSlugs: ["black-and-white-wallpaper"],
  seo: {
  title: "Aesthetic Wallpapers 4K — Y2K, Pastel & Cute Backgrounds | MR4K Walls",
  metaDescription:
@@ -165,6 +169,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "gaming-wallpapers",
  name: "Gaming",
  tags: ["gaming", "gamer", "gaming-pfp", "doom", "squid-game", "esports", "setup", "cyberpunk"],
+ collectionSlugs: ["doom-the-dark-ages-wallpaper", "squid-game-wallpaper"],
  seo: {
  title: "Gaming Wallpapers 4K — Desktop & Phone Backgrounds | MR4K Walls",
  metaDescription:
@@ -195,6 +200,7 @@ export const CATEGORIES: WgCategory[] = [
  slug: "skulls-wallpapers",
  name: "Skulls & Gangster",
  tags: ["skull", "skeleton", "skeletons", "gangster", "hoodie", "streetwear", "grunge"],
+ collectionSlugs: ["smoking-wallpaper", "rebel-territory", "skeleton-wallpaper", "middle-finger-wallpaper"],
  seo: {
  title: "Skull & Gangster Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:

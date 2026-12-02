@@ -74,17 +74,31 @@ export default async function Home() {
       phones = fallback.map(p => ({ src: `${CDN}/${p.r2Key}`, title: p.title }));
     }
 
-    // ── One small fresh strip: 8 newest, natural aspect ──
-    const newest = await db.image.findMany({
-      where: {
-        isAdult: false, isAvatar: false,
-        OR: [{ collectionId: null }, { collection: { isPublished: true } }],
-      },
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
-      take: 8,
-      select: { slug: true, title: true, r2Key: true, tags: true, collection: { select: { slug: true } } },
-    });
-    fresh = newest.map(im => {
+    // ── One small fresh strip: 4 curated pins + the 8 genuinely-newest
+    // uploads (pinned images have sortOrder < 0; without the split the 21
+    // pinned ones crowd every fresh drop out of the strip). ──
+    const [pinned, newestRaw] = await Promise.all([
+      db.image.findMany({
+        where: {
+          isAdult: false, isAvatar: false, sortOrder: { lt: 0 },
+          OR: [{ collectionId: null }, { collection: { isPublished: true } }],
+        },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+        take: 4,
+        select: { slug: true, title: true, r2Key: true, tags: true, collection: { select: { slug: true } } },
+      }),
+      db.image.findMany({
+        where: {
+          isAdult: false, isAvatar: false, sortOrder: { gte: 0 },
+          OR: [{ collectionId: null }, { collection: { isPublished: true } }],
+        },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+        take: 8,
+        select: { slug: true, title: true, r2Key: true, tags: true, collection: { select: { slug: true } } },
+      }),
+    ]);
+    const stripRows = [...pinned, ...newestRaw.filter(n => !pinned.some(p => p.slug === n.slug))];
+    fresh = stripRows.map(im => {
       const cat = CATEGORIES.find(c =>
         im.tags.some(t => c.tags.includes(t)) ||
         (c.collectionSlugs?.includes(im.collection?.slug ?? "") ?? false)
