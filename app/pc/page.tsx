@@ -11,6 +11,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import AdminHtmlBlock from "@/components/AdminHtmlBlock";
 import ProgressiveGrid from "@/components/ProgressiveGrid";
 import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
+import { isDesktopLandscape } from "@/lib/image-aspect";
 
 export const revalidate = 3600;
 
@@ -95,21 +96,19 @@ export default async function PcPage({ searchParams }: PageProps) {
   let topTags: string[] = [];
 
   try {
-    const [imagesRaw, totalCount, content] = await Promise.all([
-      db.image.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
-        take: PAGE_SIZE,
-        skip,
-      }),
-      db.image.count({ where }),
-      getPageContent("pc"),
-    ]);
+    const allPc = await db.image.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
+    });
+    const content = await getPageContent("pc");
 
-    total = totalCount;
+    // STRICT 16:9-style landscape only (dims from lib/image-dims.json) —
+    // a portrait mislabel never lands on the desktop page.
+    const landscape = allPc.filter((img) => isDesktopLandscape(img.slug));
+    total = landscape.length;
     pageContent = content;
-    images = imagesRaw;
+    images = landscape.slice(skip, skip + PAGE_SIZE);
 
     topTags = ["skeletons","minimal","dark-humor","gaming","cyberpunk","lofi","anime","dark-fantasy","gothic"];
 

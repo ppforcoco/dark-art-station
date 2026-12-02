@@ -59,7 +59,6 @@ export default function Footer(): JSX.Element {
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li><Link href="/dmca">DMCA &amp; copyright</Link></li>
             <li><Link href="/licensing">Licensing &amp; usage</Link></li>
-            <li><Link href="/refund-policy">Refund policy</Link></li>
           </ul>
         </div>
       </div>

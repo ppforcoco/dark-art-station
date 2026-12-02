@@ -215,9 +215,9 @@ export default function BlogPostClient({ post, allPosts }: { post: Post; allPost
         {/* ── Browse wallpapers CTA ── */}
         <div className="blog-wallpaper-cta">
           <div className="blog-wallpaper-cta-links">
-            <Link href="/shop/dark-creatures-world"  className="blog-wallpaper-cta-btn">Dark Creatures</Link>
-            <Link href="/shop/the-anime-world"       className="blog-wallpaper-cta-btn">Anime World</Link>
-            <Link href="/shop/the-character-ward"    className="blog-wallpaper-cta-btn">Character Ward</Link>
+            <Link href="/dark-wallpapers"  className="blog-wallpaper-cta-btn">Dark Wallpapers</Link>
+            <Link href="/anime-wallpapers" className="blog-wallpaper-cta-btn">Anime Wallpapers</Link>
+            <Link href="/cool-wallpapers"  className="blog-wallpaper-cta-btn">Cool Wallpapers</Link>
           </div>
         </div>
 

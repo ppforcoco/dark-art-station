@@ -98,7 +98,7 @@ export type SearchResultItem = {
   tags?:          string[];
   description?:   string | null;
   altText?:       string | null;
-  // needed to build correct href: /shop/[collectionSlug]/[imageSlug]
+  // used to build the collection href in search results
   collectionSlug?: string | null;
 };
 

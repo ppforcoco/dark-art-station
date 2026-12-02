@@ -37,28 +37,28 @@ const OG = "https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/og-image.webp";
 export const CATEGORIES: WgCategory[] = [
  {
  key: "dark",
- slug: "dark",
+ slug: "dark-wallpapers",
  name: "Dark",
  tags: ["dark", "dark-aesthetic", "gothic", "haunted", "midnight", "nocturnal", "shadow", "mystery", "dark-pfp", "dark-anime"],
  seo: {
  title: "Dark Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
- "dark wallpapers in 4K: moody phone backgrounds, dark desktop art, black AMOLED lock screens and gothic drops for iPhone, Android and PC.",
+ "Dark wallpapers in 4K: moody phone backgrounds, black AMOLED lock screens and gothic desktop art for iPhone, Android and PC.",
  h1: "Dark wallpapers",
  intro:
- "Moody, high-contrast, made for OLED screens. Browse every dark wallpaper on MR4K Walls below — tap any image to see it big and see it in full size in 4K.",
+ "Moody, high-contrast, made for OLED screens. Browse every dark wallpaper below — tap any image to view it full-size and download it in 4K.",
  ogImage: OG,
  },
  },
  {
  key: "lock-screen",
- slug: "lock-screen",
+ slug: "lock-screen-wallpapers",
  name: "Lock Screen",
  tags: ["lock-screen", "lock-screen-wallpaper", "home-screen-wallpaper", "iphone-15-pro", "galaxy-s24-ultra", "badge-new"],
  seo: {
- title: "Lock Screen Wallpapers 4K — iPhone & Android, Free | MR4K Walls",
+ title: "Lock Screen Wallpapers 4K — iPhone & Android Backgrounds | MR4K Walls",
  metaDescription:
- "lock screen wallpapers in 4K for iPhone and Android — dark, black AMOLED, aesthetic and funny backgrounds cut 9:16 for the perfect lock screen.",
+ "Lock screen wallpapers in 4K for iPhone and Android — dark, AMOLED black, aesthetic and funny backgrounds cut 9:16 for a perfect fit.",
  h1: "Lock screen wallpapers",
  intro:
  "Cut 9:16 and tuned for the lock screen — dark iPhone drops, black Android backgrounds and clean home-screen art.",
@@ -67,13 +67,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "amoled",
- slug: "amoled",
+ slug: "amoled-wallpapers",
  name: "AMOLED & Black",
  tags: ["amoled", "amoled-dark", "black", "black-background", "black-pfp", "minimalist", "minimal", "high-contrast"],
  seo: {
  title: "AMOLED Black Wallpapers 4K — Battery-Friendly Blacks | MR4K Walls",
  metaDescription:
- "AMOLED black wallpapers in 4K for iPhone and Android — pure black backgrounds, minimalist dark art and battery-saving lock screens.",
+ "AMOLED black wallpapers in 4K — pure black backgrounds, minimalist dark art and battery-saving lock screens for OLED phones.",
  h1: "AMOLED & black wallpapers",
  intro:
  "Pure blacks and deep contrast that save battery on OLED screens and make every icon pop. Every background is 4K",
@@ -82,13 +82,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "anime",
- slug: "anime",
+ slug: "anime-wallpapers",
  name: "Anime",
  tags: ["anime", "anime-style", "dark-anime", "demon-slayer", "manga", "anime-scenery", "anime-pfp", "anime-girl-pfp"],
  seo: {
  title: "Anime Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
- "anime wallpapers in 4K — dark anime backgrounds, anime scenery and anime PFPs for iPhone, Android and desktop.",
+ "Anime wallpapers in 4K — dark anime backgrounds, cinematic scenery and anime PFPs for iPhone, Android and desktop.",
  h1: "Anime wallpapers",
  intro:
  "Dark anime scenes, cinematic scenery and anime PFPs — every drop in crisp 4K.",
@@ -97,13 +97,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "horror",
- slug: "horror",
+ slug: "horror-wallpapers",
  name: "Horror & Ghosts",
  tags: ["horror", "ghost", "creepy", "scary", "spooky", "halloween", "cursed", "grim-reaper"],
  seo: {
  title: "Horror & Ghost Wallpapers 4K — Scary Backgrounds | MR4K Walls",
  metaDescription:
- "horror wallpapers in 4K — ghost wallpapers, scary lock screens, cursed art and Halloween drops for iPhone, Android and desktop.",
+ "Horror wallpapers in 4K — ghost backgrounds, scary lock screens, cursed art and Halloween drops for iPhone, Android and desktop.",
  h1: "Horror & ghost wallpapers",
  intro:
  "Ghosts, grim reapers and cursed drops — the spooky side of MR4K Walls in 4K.",
@@ -112,7 +112,7 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "brawl-stars",
- slug: "brawl-stars",
+ slug: "brawl-stars-wallpapers",
  name: "Brawl Stars",
  tags: ["brawl-stars", "brawl", "sirius", "melodie", "kenji", "colt", "nita", "spike", "edgar", "leon", "bibi", "crow", "mortis"],
  collectionSlugs: [
@@ -132,13 +132,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "funny",
- slug: "funny",
+ slug: "funny-wallpapers",
  name: "Funny & Memes",
  tags: ["funny-wallpapers", "funny-animals", "funny", "dark-humor", "cartoon", "cartoon-doodles", "meme", "sloth"],
  seo: {
  title: "Funny Wallpapers 4K — Meme Backgrounds for Phone & Desktop | MR4K Walls",
  metaDescription:
- "funny wallpapers in 4K — meme phone backgrounds, cartoon chaos, dark humor drops and silly desktop art for iPhone, Android and desktop.",
+ "Funny wallpapers in 4K — meme phone backgrounds, cartoon chaos, dark humor drops and silly desktop art for iPhone, Android and PC.",
  h1: "Funny & meme wallpapers",
  intro:
  "Wallpapers with a punchline — cartoon chaos, sarcastic animals and meme energy in crisp 4K.",
@@ -147,13 +147,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "aesthetic",
- slug: "aesthetic",
+ slug: "aesthetic-wallpapers",
  name: "Aesthetic",
  tags: ["aesthetic", "pastel", "kawaii", "cute", "dreamcore", "y2k", "cozy", "pink", "purple"],
  seo: {
  title: "Aesthetic Wallpapers 4K — Y2K, Pastel & Cute Backgrounds | MR4K Walls",
  metaDescription:
- "aesthetic wallpapers in 4K — y2k backgrounds, pastel drops, cute phone wallpapers and dreamy desktop art for iPhone, Android and PC.",
+ "Aesthetic wallpapers in 4K — Y2K backgrounds, pastel drops, cute phone wallpapers and dreamy desktop art for iPhone, Android and PC.",
  h1: "Aesthetic wallpapers",
  intro:
  "Soft gradients, y2k nostalgia and dreamy color — aesthetic 4K drops for every screen.",
@@ -162,13 +162,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "gaming",
- slug: "gaming",
+ slug: "gaming-wallpapers",
  name: "Gaming",
  tags: ["gaming", "gamer", "gaming-pfp", "doom", "squid-game", "esports", "setup", "cyberpunk"],
  seo: {
  title: "Gaming Wallpapers 4K — Desktop & Phone Backgrounds | MR4K Walls",
  metaDescription:
- "gaming wallpapers in 4K — dark gaming setups, desktop backgrounds, cyberpunk cities and game-inspired phone drops.",
+ "Gaming wallpapers in 4K — dark gaming setups, cyberpunk cities, esports art and game-inspired phone backgrounds.",
  h1: "Gaming wallpapers",
  intro:
  "Built for setups: dark gaming desktops, cyberpunk skylines and game-inspired phone drops in 4K.",
@@ -177,13 +177,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "neon",
- slug: "neon",
+ slug: "neon-wallpapers",
  name: "Neon & Cyberpunk",
  tags: ["neon", "cyberpunk", "synthwave", "glitch", "vaporwave"],
  seo: {
  title: "Neon & Cyberpunk Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
- "neon wallpapers in 4K — cyberpunk cityscapes, synthwave gradients and glitch art for iPhone, Android and desktop.",
+ "Neon wallpapers in 4K — cyberpunk cityscapes, synthwave gradients and glitch art for iPhone, Android and desktop.",
  h1: "Neon & cyberpunk wallpapers",
  intro:
  "Electric color on black — neon cityscapes, synthwave grids and glitch art in crisp 4K.",
@@ -192,13 +192,13 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "skulls",
- slug: "skulls",
+ slug: "skulls-wallpapers",
  name: "Skulls & Gangster",
  tags: ["skull", "skeleton", "skeletons", "gangster", "hoodie", "streetwear", "grunge"],
  seo: {
  title: "Skull & Gangster Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
- "skull wallpapers in 4K — gangster backgrounds, skeleton streetwear art and dark drops for iPhone, Android and desktop.",
+ "Skull wallpapers in 4K — gangster backgrounds, skeleton streetwear art and grunge drops for iPhone, Android and desktop.",
  h1: "Skull & gangster wallpapers",
  intro:
  "Streetwear skulls, skeleton attitude and gangster-style drops in 4K.",
@@ -207,7 +207,7 @@ export const CATEGORIES: WgCategory[] = [
  },
  {
  key: "animals",
- slug: "animals",
+ slug: "animals-wallpapers",
  name: "Cute Animals",
  tags: ["cat", "kitten", "dog", "puppy", "animal", "animals", "panda", "giraffe", "duck", "frog", "bear", "penguin", "corgi"],
  seo: {

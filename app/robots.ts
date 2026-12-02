@@ -9,13 +9,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/admin-secret-hw", "/go/", "/cart", "/checkout", "/favorites", "/offline"],
+        disallow: ["/api/", "/admin/", "/admin-secret-hw", "/go/", "/favorites", "/offline"],
       },
       // ── All other crawlers ───────────────────────────────────────────
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/admin-secret-hw", "/go/", "/cart", "/checkout", "/favorites", "/offline"],
+        disallow: ["/api/", "/admin/", "/admin-secret-hw", "/go/", "/favorites", "/offline"],
         crawlDelay: 1,
       },
       // ── Block AI training bots ───────────────────────────────────────

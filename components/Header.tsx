@@ -1,19 +1,17 @@
 // components/Header.tsx — MR4K Walls chrome.
-// Categories dropdown (most-searched-first), live search, cart.
-// No shop link, no device links, no emojis — clean text brand.
+// Categories dropdown with every category URL (wallpapers, PFPs, devices,
+// landers), live search, theme toggle. No cart, no shop — wallpapers only.
 
 "use client";
 
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Menu, X, Search, ShoppingCart, ChevronDown, Sun, Moon } from "lucide-react";
-import { useCart } from "@/lib/cart-context";
+import { Menu, X, Search, ChevronDown, Sun, Moon } from "lucide-react";
 import { CATEGORY_NAV } from "@/lib/wallpaper-categories";
 
 export default function Header() {
   const router = useRouter();
-  const { count: cartCount } = useCart();
   // ── Dark / light theme toggle ("midnight" ⇄ "aurora") ──
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
   useEffect(() => {
@@ -122,6 +120,7 @@ export default function Header() {
               </button>
               {dropOpen && (
                 <div className="mk-drop__panel" role="menu">
+                  <p className="mk-drop__label">Wallpapers</p>
                   {CATEGORY_NAV.map(c => (
                     <Link
                       key={c.key}
@@ -133,9 +132,20 @@ export default function Header() {
                       {c.name}
                     </Link>
                   ))}
-                  <Link href="/pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">
-                    PFPs
-                  </Link>
+                  <p className="mk-drop__label">PFPs</p>
+                  <Link href="/pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">All PFPs</Link>
+                  <Link href="/pfp/discord-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Discord PFPs</Link>
+                  <Link href="/pfp/gaming-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Gaming PFPs</Link>
+                  <Link href="/pfp/anime-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Anime PFPs</Link>
+                  <Link href="/pfp/dark-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Dark PFPs</Link>
+                  <Link href="/pfp/matching-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Matching PFPs</Link>
+                  <p className="mk-drop__label">Devices</p>
+                  <Link href="/iphone" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">iPhone</Link>
+                  <Link href="/android" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Android</Link>
+                  <Link href="/pc" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">PC &amp; Laptop</Link>
+                  <p className="mk-drop__label">More</p>
+                  <Link href="/collections" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Collections</Link>
+                  <Link href="/cool-wallpapers" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Cool Wallpapers</Link>
                 </div>
               )}
             </div>
@@ -155,10 +165,6 @@ export default function Header() {
             <button type="button" className="mk-iconbtn" onClick={openSearch} aria-label="Search wallpapers">
               <Search size={19} />
             </button>
-            <Link href="/cart" className="mk-iconbtn" aria-label={`Cart, ${cartCount} items`}>
-              <ShoppingCart size={19} />
-              {cartCount > 0 && <span className="mk-cart-badge">{cartCount}</span>}
-            </Link>
             <button
               type="button"
               className="mk-iconbtn mk-burger"
@@ -181,10 +187,14 @@ export default function Header() {
                 {c.name}
               </Link>
             ))}
-            <Link href="/pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PFPs</Link>
-          </div>
-          <p className="mk-mobile__label">More</p>
-          <div className="mk-mobile__grid">
+            <Link href="/pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>All PFPs</Link>
+            <Link href="/pfp/discord-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Discord PFPs</Link>
+            <Link href="/pfp/anime-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Anime PFPs</Link>
+            <Link href="/pfp/matching-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Matching PFPs</Link>
+            <Link href="/iphone" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>iPhone</Link>
+            <Link href="/android" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Android</Link>
+            <Link href="/pc" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PC &amp; Laptop</Link>
+            <Link href="/collections" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Collections</Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
         </div>

@@ -7,6 +7,7 @@
 import { db } from "@/lib/db";
 import { Prisma, DeviceType } from "@prisma/client";
 import { getCategory, ALL_KEY, type WgCategory } from "@/lib/wallpaper-categories";
+import { isSquare } from "@/lib/image-aspect";
 
 export interface GalleryImageData {
   id: string;
@@ -54,32 +55,21 @@ export async function fetchCategoryPage(
   return { images, total };
 }
 
-/** One image by slug (for /random → ?open= lightbox auto-open). */
-export async function fetchImageForLightbox(slug: string): Promise<GalleryImageData | null> {
-  const row = await db.image.findFirst({
-    where: { slug, isAdult: false },
-    select: GALLERY_SELECT,
-  });
-  return row;
-}
-
-/** Server-paged PFP query for /pfp and /pfp/page/N. */
+/** Server-paged PFP query for /pfp and /pfp/page/N.
+ *  STRICT 1:1: only true squares pass (dims from lib/image-dims.json).
+ *  Fetches all avatars once and filters in JS — the set is small (~250). */
 export async function fetchPfpPage(
   page = 1,
   pageSize = 24
 ): Promise<{ items: GalleryImageData[]; total: number }> {
-  const where: Prisma.ImageWhereInput = { isAvatar: true, isAdult: false };
-  const [items, total] = await Promise.all([
-    db.image.findMany({
-      where,
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      select: GALLERY_SELECT,
-    }),
-    db.image.count({ where }),
-  ]);
-  return { items, total };
+  const all = await db.image.findMany({
+    where: { isAvatar: true, isAdult: false },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    select: GALLERY_SELECT,
+  });
+  const squares = all.filter((im) => isSquare(im.slug));
+  const start = (page - 1) * pageSize;
+  return { items: squares.slice(start, start + pageSize), total: squares.length };
 }
 
 export async function fetchGalleryPage(

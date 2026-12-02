@@ -15,7 +15,7 @@
 //   · dark "viewing room" in BOTH themes (images pop on near-black), glass
 //     accents that follow the active theme
 //
-// Old per-image detail pages stay removed for SEO; ?open= still auto-opens.
+// Old per-image detail pages stay removed for SEO.
 
 import {
   createContext,

@@ -4,15 +4,13 @@
 // and their paginated children (/dark/page/2). Server-rendered 24 items per
 // page — no client fetching, no infinite scroll — so every page loads fast.
 //
-// `?open=<image-slug>` auto-opens the lightbox on that image (used by the
-// /random button, which redirects here with the picked image).
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 import { CATEGORIES, getCategoryBySlug, type WgCategory } from "@/lib/wallpaper-categories";
-import { fetchCategoryPage, fetchImageForLightbox, type GalleryImageData } from "@/lib/gallery-server";
+import { fetchCategoryPage } from "@/lib/gallery-server";
 import CategoryGallery from "@/components/CategoryGallery";
 import Pager, { pagerHref } from "@/components/Pager";
 import "@/app/gallery.css";
@@ -58,28 +56,14 @@ export async function categoryMetadata(slug: string, page = 1, hasParams = false
 interface RenderOpts {
   slug: string;
   page: number;
-  /** ?open= slug — auto-open this image in the lightbox on mount. */
-  openSlug?: string;
 }
 
-export default async function CategoryPageView({ slug, page, openSlug }: RenderOpts) {
+export default async function CategoryPageView({ slug, page }: RenderOpts) {
   const cat = getCategoryBySlug(slug);
   if (!cat) notFound();
 
   const { images, total } = await fetchCategoryPage(cat, page, CATEGORY_PAGE_SIZE);
   if (images.length === 0 && page > 1) notFound();
-
-  // The /random button lands on /<slug>?open=<image>. Fetch that image and
-  // pin it to the front of the list so the lightbox can open it on mount.
-  let items = images;
-  let openImage: GalleryImageData | null = null;
-  if (openSlug) {
-    const hit = await fetchImageForLightbox(openSlug);
-    if (hit) {
-      openImage = hit;
-      if (!items.some((im) => im.slug === openSlug)) items = [hit, ...items];
-    }
-  }
 
   const totalPages = Math.max(1, Math.ceil(total / CATEGORY_PAGE_SIZE));
 
@@ -109,8 +93,7 @@ export default async function CategoryPageView({ slug, page, openSlug }: RenderO
       <section style={{ paddingBottom: "clamp(40px, 7vw, 72px)" }}>
         <div className="mk-container">
           <CategoryGallery
-            images={items}
-            openSlug={openImage?.slug}
+            images={images}
           />
         </div>
       </section>

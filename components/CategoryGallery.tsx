@@ -4,12 +4,10 @@
 // server-fed: the page renders exactly PAGE_SIZE items — no client fetching,
 // no infinite scroll. Clicking a card opens the site-wide lightbox popup.
 //
-// `openSlug` (from /random → /<slug>?open=...) auto-opens that image's
-// lightbox on mount so the visitor actually lands on their random wallpaper.
 
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import LightboxCard from "@/components/LightboxCard";
 import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
 import type { GalleryImageData } from "@/lib/gallery-server";
@@ -43,22 +41,9 @@ async function fetchDescription(slug: string): Promise<string | null> {
 
 export default function CategoryGallery({
   images,
-  openSlug,
 }: {
   images: GalleryImageData[];
-  openSlug?: string;
 }) {
-  // Auto-open the ?open= image once after mount.
-  const openedRef = useRef(false);
-  useEffect(() => {
-    if (openedRef.current || !openSlug) return;
-    const el = document.querySelector<HTMLElement>(`[data-lb-slug="${CSS.escape(openSlug)}"]`);
-    if (el) {
-      openedRef.current = true;
-      el.click();
-    }
-  }, [openSlug, images]);
-
   const lightboxList = images.map(toLightbox);
 
   return (
@@ -76,7 +61,6 @@ export default function CategoryGallery({
                 className="wg-card"
                 ariaLabel={`Open ${im.title}`}
               >
-                <span data-lb-slug={im.slug} style={{ display: "contents" }} aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="wg-img"

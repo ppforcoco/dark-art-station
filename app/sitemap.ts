@@ -27,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/pfp/anime-pfp`,                     lastModified: now, changeFrequency: "daily"   as const, priority: 0.85 },
     { url: `${siteUrl}/pfp/dark-pfp`,                      lastModified: now, changeFrequency: "daily"   as const, priority: 0.85 },
     { url: `${siteUrl}/pfp/matching-pfp`,                  lastModified: now, changeFrequency: "weekly"  as const, priority: 0.6 },
+    { url: `${siteUrl}/pfp/cool-pfp`,                      lastModified: now, changeFrequency: "weekly"  as const, priority: 0.6 },
+    { url: `${siteUrl}/pfp/aesthetic-pfp`,                 lastModified: now, changeFrequency: "weekly"  as const, priority: 0.6 },
     { url: `${siteUrl}/iphone`,                            lastModified: now, changeFrequency: "daily"   as const, priority: 0.9 },
     { url: `${siteUrl}/android`,                           lastModified: now, changeFrequency: "daily"   as const, priority: 0.9 },
     { url: `${siteUrl}/pc`,                                lastModified: now, changeFrequency: "daily"   as const, priority: 0.9 },
@@ -47,7 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/licensing`,                         lastModified: now, changeFrequency: "monthly" as const, priority: 0.4 },
     { url: `${siteUrl}/privacy`,                           lastModified: now, changeFrequency: "monthly" as const, priority: 0.3 },
     { url: `${siteUrl}/dmca`,                              lastModified: now, changeFrequency: "yearly"  as const, priority: 0.3 },
-    { url: `${siteUrl}/refund-policy`,                     lastModified: now, changeFrequency: "yearly"  as const, priority: 0.2 },
   ];
 
   try {

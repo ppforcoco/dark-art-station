@@ -7,7 +7,6 @@ import "./theme.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ClientComponents from "@/components/ClientComponents";
-import { CartProvider } from "@/lib/cart-context";
 
 const SITE_URL  = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 const SITE_NAME = "MR4K Walls";
@@ -126,14 +125,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             ]),
           }}
         />
-        <CartProvider>
+        <>
           <Header />
           <main className="content-wrapper">
             {children}
           </main>
           <Footer />
           <ClientComponents />
-        </CartProvider>
+        </>
 
         {/* ── Third-party analytics — loaded lazily after the page is
             interactive, so they don't compete with initial render or a

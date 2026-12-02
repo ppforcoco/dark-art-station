@@ -9,6 +9,8 @@ import { revalidatePath } from "next/cache";
  * Revalidates BOTH possible URLs for the collection (/collections/{slug} and
  * the root /{slug}) since a collection can move between the two when its
  * rootSlug flag is toggled — cheap no-op for whichever path isn't in use.
+ *
+ * (v7: the shop surface was removed; only the collection revalidator stays.)
  */
 export function revalidateCollectionPage(slug: string) {
   try {
@@ -17,15 +19,5 @@ export function revalidateCollectionPage(slug: string) {
   } catch (err) {
     // Non-fatal — worst case the page just falls back to the 1hr cache window.
     console.error("[revalidateCollectionPage] failed for", slug, err);
-  }
-}
-
-/** Same idea, for an individual image's own detail page. */
-export function revalidateImagePage(collectionSlug: string, imageSlug: string) {
-  try {
-    revalidatePath(`/collections/${collectionSlug}/${imageSlug}`);
-    revalidatePath(`/${imageSlug}`);
-  } catch (err) {
-    console.error("[revalidateImagePage] failed for", imageSlug, err);
   }
 }

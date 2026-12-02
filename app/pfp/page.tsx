@@ -51,12 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function PfpPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ open?: string }>;
-}) {
-  const { open } = await searchParams;
+export default async function PfpPage() {
   let items: PfpItem[] = [];
   let total = 0;
   try {
@@ -95,7 +90,7 @@ export default async function PfpPage({
 
       <section style={{ paddingBottom: "clamp(40px, 7vw, 72px)" }}>
         <div className="mk-container">
-          <PfpGallery items={items} openSlug={open} />
+          <PfpGallery items={items} />
         </div>
       </section>
 

@@ -10,6 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import IphoneImageGrid from "@/components/IphoneImageGrid";
 import ScreenStyleFilters from "@/components/ScreenStyleFilters";
 import LightboxProvider from "@/components/WallpaperLightbox";
+import { isPortrait } from "@/lib/image-aspect";
 
 export const revalidate = 3600;
 
@@ -99,18 +100,17 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
   let dbError = false;
 
   try {
-    const [imagesRaw, totalCount] = await Promise.all([
-      db.image.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
-        take: PAGE_SIZE,
-        skip,
-      }),
-      db.image.count({ where }),
-    ]);
+    const imagesRaw = await db.image.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, description: true, altText: true },
+    });
 
-    images = imagesRaw.map((img) => ({
+    // Portrait only — safety net over deviceType (dims from lib/image-dims.json).
+    const portraitRows = imagesRaw.filter((img) => isPortrait(img.slug));
+    total = portraitRows.length;
+
+    images = portraitRows.slice(skip, skip + PAGE_SIZE).map((img) => ({
       id: img.id, slug: img.slug, title: img.title,
       src: getPublicUrl(img.r2Key),
       viewCount: img.viewCount, tags: img.tags, isAdult: img.isAdult,
@@ -119,8 +119,6 @@ export default async function IphoneHomeScreenPage({ searchParams }: PageProps) 
       collectionSlug: null,
       collectionTitle: null,
     }));
-
-    total = totalCount;
   } catch (err) {
     console.error("[iphone/home-screen-wallpapers] DB error:", err);
     dbError = true;

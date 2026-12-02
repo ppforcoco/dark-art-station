@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db, getPageContent } from "@/lib/db";
 import { Prisma } from "@prisma/client";
+import { isPortrait } from "@/lib/image-aspect";
 import { getPublicUrl } from "@/lib/r2";
 import { sanitizeAdminHtml } from "@/lib/sanitize-html";
 import Pagination from "@/components/Pagination";
@@ -141,7 +142,7 @@ export default async function AndroidPage({ searchParams }: PageProps) {
   let dbError = false;
 
   try {
-    const [pinnedRaw, imagesRaw, totalCount, content] = await Promise.all([
+    const [pinnedRaw, imagesRaw, content] = await Promise.all([
       (!tag && page === 1)
         ? db.image.findMany({
             where: { collectionId: null, deviceType: "ANDROID", isAdult: false, sortOrder: { lt: 0 } },
@@ -154,18 +155,17 @@ export default async function AndroidPage({ searchParams }: PageProps) {
         where,
         orderBy: { createdAt: "desc" },
         select: { id: true, slug: true, title: true, r2Key: true, viewCount: true, tags: true, isAdult: true, updatedAt: true, description: true, altText: true },
-        take: PAGE_SIZE,
-        skip,
       }),
-      db.image.count({ where }),
       getPageContent("android"),
     ]);
 
     pinnedImages = pinnedRaw.map(toItem);
 
-    images = imagesRaw.map(toItem);
+    // Portrait only — safety net over deviceType (dims from lib/image-dims.json).
+    const portraitRows = imagesRaw.filter((im) => isPortrait(im.slug));
 
-    total = totalCount;
+    total = portraitRows.length;
+    images = portraitRows.slice(skip, skip + PAGE_SIZE).map(toItem);
     pageContent = content;
   } catch (err) {
     console.error("[android/page] DB error:", err);

@@ -1,13 +1,11 @@
 // components/PfpGallery.tsx
 //
 // Square-card PFP grid used by /pfp and /pfp/<tag>. Server-fed (the page
-// renders exactly one page of items), lightbox popup on click, optional
-// auto-open via ?open=<slug> (used by the /random button for avatars).
+// renders exactly one page of items), lightbox popup on click,
 // Images render object-fit: contain inside a 1:1 card — never cropped.
 
 "use client";
 
-import { useEffect, useRef } from "react";
 import LightboxCard from "@/components/LightboxCard";
 import LightboxProvider, { type LightboxImage } from "@/components/WallpaperLightbox";
 
@@ -48,21 +46,9 @@ async function fetchDescription(slug: string): Promise<string | null> {
 
 export default function PfpGallery({
   items,
-  openSlug,
 }: {
   items: PfpItem[];
-  openSlug?: string;
 }) {
-  const openedRef = useRef(false);
-  useEffect(() => {
-    if (openedRef.current || !openSlug) return;
-    const el = document.querySelector<HTMLElement>(`[data-lb-slug="${CSS.escape(openSlug)}"]`);
-    if (el) {
-      openedRef.current = true;
-      el.click();
-    }
-  }, [openSlug, items]);
-
   const list = items.map(toLightbox);
 
   return (
@@ -76,7 +62,6 @@ export default function PfpGallery({
             className="pf-card"
             ariaLabel={`Open ${im.title}`}
           >
-            <span data-lb-slug={im.slug} style={{ display: "contents" }} aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="pf-img"

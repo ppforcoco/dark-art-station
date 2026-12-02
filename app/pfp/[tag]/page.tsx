@@ -11,6 +11,7 @@ import { db } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import PfpGallery, { type PfpItem } from "@/components/PfpGallery";
 import Pager from "@/components/Pager";
+import { isSquare } from "@/lib/image-aspect";
 
 export const revalidate = 300;
 
@@ -126,9 +127,8 @@ export function generateStaticParams() {
   return Object.keys(TAG_CONFIGS).map((tag) => ({ tag }));
 }
 
-export default async function PfpTagPage({ params, searchParams }: PageProps) {
+export default async function PfpTagPage({ params }: PageProps) {
   const { tag } = await params;
-  const { open } = await searchParams;
   const config = TAG_CONFIGS[tag];
   if (!config) notFound();
 
@@ -140,7 +140,7 @@ export default async function PfpTagPage({ params, searchParams }: PageProps) {
       orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
       select: { id: true, slug: true, title: true, r2Key: true, deviceType: true, tags: true },
     });
-    const matched = raw.filter((img) => matchTag(img.tags, config));
+    const matched = raw.filter((img) => matchTag(img.tags, config) && isSquare(img.slug));
     total = matched.length;
     items = matched.slice(0, PAGE_SIZE).map(({ tags: _tags, ...rest }) => rest);
   } catch (err) {
@@ -182,7 +182,7 @@ export default async function PfpTagPage({ params, searchParams }: PageProps) {
           {items.length === 0 ? (
             <p className="wg-empty">New {config.name.toLowerCase()} are being added — check back shortly.</p>
           ) : (
-            <PfpGallery items={items} openSlug={open} />
+            <PfpGallery items={items} />
           )}
         </div>
       </section>
