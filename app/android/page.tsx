@@ -30,8 +30,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Android Wallpapers 4K${pageLabel} | MR4K WALLS`
-    : `Black Android Wallpapers 4K — Dark AMOLED Lock Screen Backgrounds | MR4K WALLS`;
+    ? `Dark #${tag} Android Wallpapers 4K (Free HD)${pageLabel} | MR4K WALLS`
+    : `Black Android Wallpapers 4K — Free AMOLED Lock Screen Downloads | MR4K WALLS`;
 
   const description = tag
     ? `4K dark wallpapers for Android tagged #${tag}. Black AMOLED lock screen & home screen backgrounds for Samsung, Pixel & OnePlus.`

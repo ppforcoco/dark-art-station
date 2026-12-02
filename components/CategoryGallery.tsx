@@ -72,7 +72,7 @@ export default function CategoryGallery({
                       el.src = `${CDN_FALLBACK}/${im.r2Key}`;
                     }
                   }}
-                  alt={im.title}
+                  alt={im.altText || im.title}
                   loading="lazy"
                   decoding="async"
                 />

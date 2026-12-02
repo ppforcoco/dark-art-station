@@ -30,8 +30,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} iPhone Wallpapers 4K${pageLabel} | MR4K WALLS`
-    : `Dark iPhone Wallpapers 4K HD — Lock Screen Backgrounds | MR4K WALLS`;
+    ? `Dark #${tag} iPhone Wallpapers 4K (Free HD)${pageLabel} | MR4K WALLS`
+    : `Dark iPhone Wallpapers 4K — Free HD Lock Screen Downloads | MR4K WALLS`;
 
   const description = tag
     ? `4K dark wallpapers for iPhone tagged #${tag}. HD lock screen & home screen backgrounds — tap to preview.`

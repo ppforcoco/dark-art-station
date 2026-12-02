@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     pageContent?.metaDesc ??
     "Browse all dark wallpaper collections — horror, gothic, dark fantasy and more. HD downloads for iPhone, Android and PC.";
   const title =
-    pageContent?.title ?? "Collections | Dark Wallpaper Collections | MR4K Walls";
+    pageContent?.title ?? "Dark Wallpaper Collections — Free 4K Downloads | MR4K Walls";
 
   // Pull one real collection thumbnail — same image visitors already see
   // in the collection cards on this page — instead of the generic fallback.

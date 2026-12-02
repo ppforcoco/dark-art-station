@@ -29,8 +29,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mr4kwalls.com";
 
   const title = tag
-    ? `Dark #${tag} Desktop Wallpapers 4K for PC${pageLabel} | MR4K WALLS`
-    : `Dark Fantasy Wallpapers 4K for PC | MR4K WALLS`;
+    ? `Dark #${tag} Desktop Wallpapers 4K for PC (Free HD)${pageLabel} | MR4K WALLS`
+    : `Dark Fantasy Wallpapers 4K for PC — Free HD Downloads | MR4K WALLS`;
 
   const description = tag
     ? `Dark desktop wallpapers tagged #${tag} in 4K. Dark fantasy PC backgrounds for 1080p, 1440p & 4K monitors.`

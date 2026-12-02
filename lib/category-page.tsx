@@ -8,9 +8,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE_URL } from "@/lib/site";
-import { CATEGORIES, getCategoryBySlug, type WgCategory } from "@/lib/wallpaper-categories";
+import { SITE_URL, CDN_URL } from "@/lib/site";
+import { CATEGORIES, getCategoryBySlug, categoryWhere, type WgCategory } from "@/lib/wallpaper-categories";
 import { fetchCategoryPage } from "@/lib/gallery-server";
+import { db } from "@/lib/db";
 import CategoryGallery from "@/components/CategoryGallery";
 import Pager, { pagerHref } from "@/components/Pager";
 import "@/app/gallery.css";
@@ -32,24 +33,43 @@ export async function categoryMetadata(slug: string, page = 1, hasParams = false
   const cat = getCategoryBySlug(slug);
   if (!cat) return {};
   const url = pageHref(slug, page);
-  const title = page > 1 ? `${cat.seo.title} — Page ${page}` : cat.seo.title;
+
+  // CTR-driven title with a live count: "90+ Best Gaming Wallpapers 4K
+  // (Free HD Download) | MR4K Walls". The count is rounded DOWN to the
+  // nearest 10 so the "N+" promise never over-sells, and titles stay
+  // stable between revalidations. DB failure falls back to seo.title.
+  let count = 0;
+  try {
+    count = await db.image.count({ where: { isAdult: false, AND: [categoryWhere(cat)] } });
+  } catch {
+    count = 0;
+  }
+  const core = cat.seo.title.split(" | ")[0].split(" — ")[0];
+  const base =
+    count >= 10
+      ? `${Math.floor(count / 10) * 10}+ Best ${core} (Free HD Download)`
+      : core;
+  const title = page > 1 ? `${base} — Page ${page} | MR4K Walls` : `${base} | MR4K Walls`;
+  const description =
+    `${cat.seo.metaDescription} Free HD download, no signup — updated weekly.`.slice(0, 165);
+
   return {
     robots: hasParams ? { index: false, follow: true } : undefined,
     title,
-    description: cat.seo.metaDescription,
+    description,
     alternates: {
       canonical: url,
       ...(page > 1 ? { prev: pageHref(slug, page - 1) } : {}),
     },
     openGraph: {
       title,
-      description: cat.seo.metaDescription,
+      description,
       url,
       siteName: "MR4K Walls",
       type: "website",
       images: [{ url: cat.seo.ogImage, width: 1200, height: 630, alt: cat.name }],
     },
-    twitter: { card: "summary_large_image", title, description: cat.seo.metaDescription },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -132,8 +152,12 @@ export default async function CategoryPageView({ slug, page }: RenderOpts) {
               itemListElement: images.slice(0, 24).map((im, i) => ({
                 "@type": "ListItem",
                 position: (page - 1) * CATEGORY_PAGE_SIZE + i + 1,
-                name: im.title,
-                url: `${SITE_URL}/search?q=${encodeURIComponent(im.title)}`,
+                item: {
+                  "@type": "ImageObject",
+                  name: im.title,
+                  contentUrl: `${CDN_URL}/${im.r2Key}`,
+                  thumbnailUrl: `${CDN_URL}/${im.r2Key}`,
+                },
               })),
             },
           }),

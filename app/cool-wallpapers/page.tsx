@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     pageContent?.metaDesc ??
     "Discover cool wallpapers in HD and 4K for iPhone, Android and PC — character crossovers, gaming icons and bold new drops.";
   const title =
-    pageContent?.title ?? "Cool Wallpapers in HD & 4K for iPhone, Android & PC | MR4K Walls";
+    pageContent?.title ?? "Cool Wallpapers HD & 4K — Free Download for iPhone & PC | MR4K Walls";
 
   let ogImage: string = DEFAULT_OG_IMAGE;
   try {

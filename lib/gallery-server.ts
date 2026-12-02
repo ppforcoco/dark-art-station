@@ -14,13 +14,14 @@ export interface GalleryImageData {
   slug: string;
   title: string;
   r2Key: string;
+  altText: string | null;
   deviceType: string | null;
   tags: string[];
   isAvatar: boolean;
 }
 
 const GALLERY_SELECT = {
-  id: true, slug: true, title: true, r2Key: true,
+  id: true, slug: true, title: true, r2Key: true, altText: true,
   deviceType: true, tags: true, isAvatar: true,
 } as const;
 
@@ -103,7 +104,7 @@ export async function fetchGalleryPage(
       orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
       take: limit,
       select: {
-        id: true, slug: true, title: true, r2Key: true,
+        id: true, slug: true, title: true, r2Key: true, altText: true,
         deviceType: true, tags: true, isAvatar: true,
       },
     }),

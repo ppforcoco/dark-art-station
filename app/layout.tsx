@@ -21,9 +21,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "MR4K Walls | 4K Wallpapers for Phone & Desktop",
+  title: "4K Wallpapers Free Download — Dark, AMOLED, Anime & Gaming | MR4K Walls",
   description:
-    "MR4K Walls — 4K wallpapers of every type for iPhone, Android and desktop: dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.",
+    "Free 4K wallpapers for iPhone, Android and desktop — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs. No signup, new drops weekly.",
   keywords: [
     "wallpapers 4k", "phone wallpapers", "desktop wallpapers",
     "dark wallpaper 4k", "iphone lock screen wallpaper", "black android lock screen wallpaper",
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:       "MR4K Walls | 4K Wallpapers for Phone & Desktop",
-    description: "4K wallpapers of every type — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.",
+    title:       "4K Wallpapers Free Download — Dark, AMOLED, Anime & Gaming | MR4K Walls",
+    description: "Free 4K wallpapers of every type — dark, AMOLED black, lock screen, anime, horror, gaming, aesthetic, funny and PFPs.",
     url: SITE_URL, siteName: SITE_NAME, type: "website", locale: "en_US",
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "MR4K Walls — 4K Wallpapers", type: "image/webp" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MR4K Walls | 4K Wallpapers for Phone & Desktop",
-    description: "4K wallpapers of every type — dark, anime, gaming, aesthetic, funny and PFPs.",
+    title: "4K Wallpapers Free Download — Dark, AMOLED, Anime & Gaming | MR4K Walls",
+    description: "Free 4K wallpapers of every type — dark, anime, gaming, aesthetic, funny and PFPs.",
     images: [OG_IMAGE], creator: "@mr4kwalls",
   },
   icons: {
@@ -107,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: SITE_NAME, url: SITE_URL,
                 logo: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
                 sameAs: [],
-                description: "4K wallpapers for phone and desktop — every type: dark, anime, gaming, aesthetic, funny and PFPs.",
+                description: "Free 4K wallpapers for phone and desktop — every type: dark, anime, gaming, aesthetic, funny and PFPs.",
                 contactPoint: { "@type": "ContactPoint", url: `${SITE_URL}/contact`, contactType: "Customer Support", availableLanguage: "en" },
               },
               {

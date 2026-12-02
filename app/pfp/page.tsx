@@ -25,7 +25,7 @@ const PFP_TAGS = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "PFPs — Discord, Gaming & Anime Profile Pictures | MR4K Walls";
+  const title = "Free PFPs — Discord, Gaming & Anime Profile Pictures (4K) | MR4K Walls";
   const desc =
     "Profile pictures in HD: Discord PFPs, gaming PFPs, anime PFPs, dark PFPs and matching PFPs. Square avatars sized for Discord, Steam, Twitch and WhatsApp.";
   let ogImage = "https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev/og-image.webp";
