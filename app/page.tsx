@@ -1,10 +1,9 @@
-// app/page.tsx — MR4K Walls homepage.
+// app/page.tsx — MR4K Walls homepage (v6).
 //
 // The storefront: Aurora hero with real portrait wallpapers in phone frames,
-// fresh drops grid, then the category grid with live previews. Every category
-// has its own clean top-level page with the full infinite-scroll gallery.
-//
-// Copy policy: drip tone, and NEVER "free" / "no sign-up" anywhere visible.
+// then a fresh-drops masonry (natural aspect, nothing cropped) and a slider
+// row for EVERY category + PFPs. Every row links to its clean top-level
+// category page. Copy stays drip-toned; never "free" / "no sign-up".
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,6 +11,8 @@ import { db } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import { CATEGORIES } from "@/lib/wallpaper-categories";
 import NewsletterForm from "@/components/NewsletterForm";
+import HomeCategoryRows, { type HomeSection } from "@/components/HomeCategoryRows";
+import type { LightboxImage } from "@/components/WallpaperLightbox";
 import "./theme.css";
 
 export const revalidate = 3600;
@@ -33,21 +34,6 @@ export function generateMetadata(): Metadata {
   };
 }
 
-interface CatCard {
-  key: string;
-  name: string;
-  href: string;
-  count: number;
-  thumbs: string[];
-}
-
-interface FreshTile {
-  href: string;
-  src: string;
-  title: string;
-  tag: string;
-}
-
 interface HeroPhone {
   src: string;
   title: string;
@@ -64,72 +50,91 @@ const HERO_SLUGS = [
   "stormy-shadow-cat-with-lightning-and-red-eyes-wallpaper",
 ];
 
-function matchCategory(
-  im: { tags: string[]; isAvatar: boolean; collection?: { slug: string } | null }
-): { href: string; tag: string } {
-  if (im.isAvatar) return { href: "/pfp", tag: "PFP" };
-  for (const cat of CATEGORIES) {
-    if (im.tags.some(t => cat.tags.includes(t)) ||
-        (cat.collectionSlugs?.includes(im.collection?.slug ?? "") ?? false)) {
-      return { href: `/${cat.slug}`, tag: cat.name };
-    }
-  }
-  return { href: "/dark", tag: "Walls" };
+type HomeImage = {
+  id: string;
+  slug: string;
+  title: string;
+  r2Key: string;
+  deviceType: string | null;
+  tags: string[];
+  isAvatar: boolean;
+  collection: { slug: string } | null;
+};
+
+function inCategory(
+  im: HomeImage,
+  cat: { tags: string[]; collectionSlugs?: string[] }
+): boolean {
+  return (
+    im.tags.some(t => cat.tags.includes(t)) ||
+    (cat.collectionSlugs?.includes(im.collection?.slug ?? "") ?? false)
+  );
+}
+
+function toLightboxImage(im: HomeImage): LightboxImage {
+  return {
+    id: im.id,
+    slug: im.slug,
+    title: im.title,
+    imageUrl: `${CDN}/${im.r2Key}`,
+    downloadHref: `/api/download/image/${im.id}`,
+    altText: im.title,
+    deviceType: im.deviceType,
+    isAvatar: im.isAvatar,
+  };
 }
 
 export default async function Home() {
-  let cards: CatCard[] = [];
-  let fresh: FreshTile[] = [];
+  let fresh: { src: string; href: string; title: string }[] = [];
+  let sections: HomeSection[] = [];
   let phones: HeroPhone[] = [];
   let total = 0;
 
   try {
-    const images = await db.image.findMany({
+    const images: HomeImage[] = await db.image.findMany({
       where: { isAdult: false, OR: [{ collectionId: null }, { collection: { isPublished: true } }] },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
       select: {
-        id: true, r2Key: true, tags: true, isAvatar: true, title: true,
+        id: true, slug: true, title: true, r2Key: true,
+        deviceType: true, tags: true, isAvatar: true,
         collection: { select: { slug: true, isPublished: true } },
       },
     });
     total = images.length;
 
-    cards = CATEGORIES.map(cat => {
-      const hit = images.filter(im =>
-        im.tags.some(t => cat.tags.includes(t)) ||
-        (cat.collectionSlugs?.includes(im.collection?.slug ?? "") ?? false)
-      );
+    // ── Fresh drops masonry (mixed, newest first, uncropped) ──
+    fresh = images
+      .filter(im => !im.isAvatar)
+      .slice(0, 14)
+      .map(im => {
+        const cat = CATEGORIES.find(c => inCategory(im, c));
+        return { src: `${CDN}/${im.r2Key}`, href: cat ? `/${cat.slug}` : "/dark", title: im.title };
+      });
+
+    // ── ONE SLIDER ROW PER CATEGORY — every category, plus PFPs ──
+    sections = CATEGORIES.map(cat => {
+      const hit = images.filter(im => inCategory(im, cat));
       return {
         key: cat.key,
         name: cat.name,
         href: `/${cat.slug}`,
         count: hit.length,
-        thumbs: hit.slice(0, 3).map(im => `${CDN}/${im.r2Key}`),
+        items: hit.slice(0, 14).map(toLightboxImage),
       };
-    });
+    }).filter(sec => sec.items.length > 0);
 
-    // PFPs card (existing /pfp page)
-    const pfpCount = images.filter(im => im.isAvatar).length;
-    cards.push({
-      key: "pfps",
-      name: "PFPs",
-      href: "/pfp",
-      count: pfpCount,
-      thumbs: images.filter(im => im.isAvatar).slice(0, 3).map(im => `${CDN}/${im.r2Key}`),
-    });
+    const pfps = images.filter(im => im.isAvatar);
+    if (pfps.length > 0) {
+      sections.push({
+        key: "pfps",
+        name: "PFPs",
+        href: "/pfp",
+        count: pfps.length,
+        items: pfps.slice(0, 14).map(toLightboxImage),
+      });
+    }
 
-    // Fresh drops — 12 newest portrait walls with a known home
-    fresh = images
-      .filter(im => im.isAvatar === false)
-      .slice(0, 40)
-      .map(im => {
-        const home = matchCategory(im);
-        return { href: home.href, src: `${CDN}/${im.r2Key}`, title: im.title, tag: home.tag };
-      })
-      .filter(t => t.href !== "/dark" || t.tag === "Dark")
-      .slice(0, 12);
-
-    // Hero phones — portrait art, fixed picks with graceful fallback
+    // ── Hero phones — portrait art, fixed picks with graceful fallback ──
     const picked = await db.image.findMany({
       where: { slug: { in: HERO_SLUGS }, isAdult: false },
       select: { slug: true, r2Key: true, title: true },
@@ -180,7 +185,12 @@ export default async function Home() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <figure key={i} className={`mk-phone${i === 0 ? " mk-phone--l" : i === 2 ? " mk-phone--r" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ph.src} alt={ph.title} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  <img
+                    src={ph.src}
+                    alt={ph.title}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
                   <span className="mk-phone__notch" aria-hidden="true" />
                   <figcaption className="mk-phone__cap">{ph.title}</figcaption>
                 </figure>
@@ -190,7 +200,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── FRESH DROPS ── */}
+      {/* ── FRESH DROPS — masonry, natural aspect, never cropped ── */}
       {fresh.length > 0 && (
         <section className="mk-section" style={{ paddingBottom: 0 }}>
           <div className="mk-container">
@@ -202,8 +212,7 @@ export default async function Home() {
               {fresh.map((tile, i) => (
                 <Link key={i} href={tile.href} className="mk-tile">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={tile.src} alt={tile.tag} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
-                  <span className="mk-tile__tag">{tile.tag}</span>
+                  <img src={tile.src} alt={tile.title} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
                   <span className="mk-tile__cap">{tile.title}</span>
                 </Link>
               ))}
@@ -212,39 +221,20 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ── CATEGORIES ── */}
-      <section className="mk-section" id="categories">
+      {/* ── EVERY CATEGORY — one slider row per category + PFPs ── */}
+      <section className="mk-section" id="categories" style={{ paddingTop: 0 }}>
         <div className="mk-container">
-          <div className="mk-section__head">
-            <p className="mk-section__eyebrow">Categories</p>
-            <h2 className="mk-section__title">Pick your drip</h2>
+          <div className="mk-section__head" style={{ marginBottom: 8 }}>
+            <p className="mk-section__eyebrow">Every category</p>
+            <h2 className="mk-section__title">Slide through the whole closet</h2>
           </div>
-          <div className="mk-cats">
-            {cards.map(card => (
-              <Link key={card.key} href={card.href} className="mk-cat">
-                <div className="mk-cat__thumbs">
-                  {card.thumbs.length > 0 ? (
-                    card.thumbs.map((src, i) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={i}
-                        src={src}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ))
-                  ) : (
-                    <div aria-hidden="true" />
-                  )}
-                </div>
-                <div className="mk-cat__body">
-                  <span className="mk-cat__name">{card.name}</span>
-                  <span className="mk-cat__count">{card.count.toLocaleString("en-US")}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {sections.length > 0 ? (
+            <HomeCategoryRows sections={sections} />
+          ) : (
+            <p style={{ color: "var(--text-muted)" }}>
+              Wallpapers are loading — refresh in a moment.
+            </p>
+          )}
         </div>
       </section>
 
