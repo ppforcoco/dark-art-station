@@ -47,7 +47,7 @@ export const CATEGORIES: WgCategory[] = [
  "Dark wallpapers in 4K: moody phone backgrounds, black AMOLED lock screens and gothic desktop art for iPhone, Android and PC.",
  h1: "Dark wallpapers",
  intro:
- "Moody, high-contrast, made for OLED screens. Browse every dark wallpaper below — tap any image to view it full-size and download it in 4K.",
+ "Moody, high-contrast, made for OLED screens. This page pulls together every dark wallpaper on the site — gothic characters, shadowy creatures, midnight scenes, cursed card art and near-black minimal drops — so you never have to dig for the moody stuff. Tap any wallpaper to view it full-size and download it in 4K.",
  ogImage: OG,
  },
  },
@@ -62,7 +62,7 @@ export const CATEGORIES: WgCategory[] = [
  "Lock screen wallpapers in 4K for iPhone and Android — dark, AMOLED black, aesthetic and funny backgrounds cut 9:16 for a perfect fit.",
  h1: "Lock screen wallpapers",
  intro:
- "Cut 9:16 and tuned for the lock screen — dark iPhone drops, black Android backgrounds and clean home-screen art.",
+ "Cut 9:16 and tuned for the lock screen — dark iPhone drops, black Android backgrounds and clean home-screen art. Everything on this page fits the lock screen first: spooky characters, moody scenes and AMOLED blacks that look right under the clock. Grab the high-res download and set it in seconds.",
  ogImage: OG,
  },
  },
@@ -77,7 +77,7 @@ export const CATEGORIES: WgCategory[] = [
  "AMOLED black wallpapers in 4K — pure black backgrounds, minimalist dark art and battery-saving lock screens for OLED phones.",
  h1: "AMOLED & black wallpapers",
  intro:
- "Pure blacks and deep contrast that save battery on OLED screens and make every icon pop. Every background is 4K",
+ "Pure blacks and deep contrast that save battery on OLED screens and make every icon pop. This page collects the black-background drops: minimal skeleton line art, peeking characters, neon-on-black designs and pure AMOLED blanks. Every background is 4K and kind to your battery.",
  ogImage: OG,
  },
  },
@@ -93,7 +93,7 @@ export const CATEGORIES: WgCategory[] = [
  "Anime wallpapers in 4K — dark anime backgrounds, cinematic scenery and anime PFPs for iPhone, Android and desktop.",
  h1: "Anime wallpapers",
  intro:
- "Dark anime scenes, cinematic scenery and anime PFPs — every drop in crisp 4K.",
+ "Dark anime scenes, cinematic scenery and anime PFPs — every drop in crisp 4K. Expect gothic anime characters, moody manga-style art and demon-slayer energy, all cut for phone screens and desktop setups.",
  ogImage: OG,
  },
  },
@@ -102,13 +102,14 @@ export const CATEGORIES: WgCategory[] = [
  slug: "horror-wallpapers",
  name: "Horror & Ghosts",
  tags: ["horror", "ghost", "creepy", "scary", "spooky", "halloween", "cursed", "grim-reaper"],
+ collectionSlugs: ["cute-ghost-wallpaper"],
  seo: {
  title: "Horror & Ghost Wallpapers 4K — Scary Backgrounds | MR4K Walls",
  metaDescription:
  "Horror wallpapers in 4K — ghost backgrounds, scary lock screens, cursed art and Halloween drops for iPhone, Android and desktop.",
  h1: "Horror & ghost wallpapers",
  intro:
- "Ghosts, grim reapers and cursed drops — the spooky side of MR4K Walls in 4K.",
+ "Ghosts, grim reapers and cursed drops — the spooky side of MR4K Walls in 4K. This page holds every kind of spooky: little cartoon ghosts, creepy marionette dolls, haunted houses, skull chimes and full haunted-card art. Cute-spooky and properly-scary both live here — pick your poison.",
  ogImage: OG,
  },
  },
@@ -116,19 +117,19 @@ export const CATEGORIES: WgCategory[] = [
  key: "brawl-stars",
  slug: "brawl-stars-wallpapers",
  name: "Brawl Stars",
- tags: ["brawl-stars", "brawl", "sirius", "melodie", "kenji", "colt", "nita", "spike", "edgar", "leon", "bibi", "crow", "mortis"],
+ tags: ["brawl-stars", "brawl", "sirius", "melodie", "kenji", "colt", "nita", "spike", "edgar", "leon", "bibi", "crow", "mortis", "fang"],
  collectionSlugs: [
  "nita-brawl-stars", "spike-brawl-stars", "edgar-brawl-stars", "leon-brawl-stars",
  "bibi-brawl-stars", "colt-brawl-stars", "kenji-brawl-stars", "sirius-brawl-stars",
  "melodie-brawl-stars", "brawl-stars-wallpaper",
  ],
  seo: {
- title: "Brawl Stars Wallpapers 4K — Sirius, Colt, Melodie & More | MR4K Walls",
+ title: "Brawl Stars Wallpapers 4K — Sirius, Spike, Colt, Fang, Edgar, Mortis & More | MR4K Walls",
  metaDescription:
- "Brawl Stars wallpapers in 4K — Sirius, Colt, Melodie, Kenji, Nita, Edgar and more brawler backgrounds for phone and desktop.",
+ "Brawl Stars wallpapers in 4K for every brawler main — Sirius, Spike, Colt, Fang, Edgar, Mortis, Melodie, Kenji, Nita, Leon, Bibi and Crow backgrounds for phone and desktop.",
  h1: "Brawl Stars wallpapers",
  intro:
- "Every brawler drop in one place — Sirius, Colt, Melodie, Kenji, Nita and the rest, in crisp 4K for your phone.",
+ "Every brawler main is here: Sirius, Spike, Colt, Fang, Edgar, Mortis, Melodie, Kenji, Nita, Leon, Bibi, Crow and the rest of the roster — character art, pastel brawler scenes and phone-perfect drops. Tap your main to view it full-size, then set it as your lock screen before the next match loads.",
  ogImage: OG,
  },
  },
@@ -144,7 +145,7 @@ export const CATEGORIES: WgCategory[] = [
  "Funny wallpapers in 4K — meme phone backgrounds, cartoon chaos, dark humor drops and silly desktop art for iPhone, Android and PC.",
  h1: "Funny & meme wallpapers",
  intro:
- "Wallpapers with a punchline — cartoon chaos, sarcastic animals and meme energy in crisp 4K.",
+ "Wallpapers with a punchline — cartoon chaos, sarcastic animals and meme energy in crisp 4K. This page is the joke drawer: goofy skeletons, dramatic cats, pumpkins with attitude and characters that talk back every time you unlock your phone.",
  ogImage: OG,
  },
  },
@@ -160,7 +161,7 @@ export const CATEGORIES: WgCategory[] = [
  "Aesthetic wallpapers in 4K — Y2K backgrounds, pastel drops, cute phone wallpapers and dreamy desktop art for iPhone, Android and PC.",
  h1: "Aesthetic wallpapers",
  intro:
- "Soft gradients, y2k nostalgia and dreamy color — aesthetic 4K drops for every screen.",
+ "Soft gradients, y2k nostalgia and dreamy color — aesthetic 4K drops for every screen. Look here for purple night skies, pastel spooky-cute characters, moon-and-cat scenes and cozy vibes that make your home screen feel like a mood board.",
  ogImage: OG,
  },
  },
@@ -176,7 +177,7 @@ export const CATEGORIES: WgCategory[] = [
  "Gaming wallpapers in 4K — dark gaming setups, cyberpunk cities, esports art and game-inspired phone backgrounds.",
  h1: "Gaming wallpapers",
  intro:
- "Built for setups: dark gaming desktops, cyberpunk skylines and game-inspired phone drops in 4K.",
+ "Built for setups: dark gaming desktops, cyberpunk skylines and game-inspired phone drops in 4K. This page stacks DOOM-inspired art, Squid Game scenes, hacker-mask neon and battle-ready characters — everything your lock screen needs before the next round.",
  ogImage: OG,
  },
  },
@@ -191,7 +192,7 @@ export const CATEGORIES: WgCategory[] = [
  "Neon wallpapers in 4K — cyberpunk cityscapes, synthwave gradients and glitch art for iPhone, Android and desktop.",
  h1: "Neon & cyberpunk wallpapers",
  intro:
- "Electric color on black — neon cityscapes, synthwave grids and glitch art in crisp 4K.",
+ "Electric color on black — neon cityscapes, synthwave grids and glitch art in crisp 4K. This page glows: neon hooded figures, glowing playing cards, hacker masks and cyberpunk characters that pop hardest on AMOLED screens.",
  ogImage: OG,
  },
  },
@@ -207,7 +208,7 @@ export const CATEGORIES: WgCategory[] = [
  "Skull wallpapers in 4K — gangster backgrounds, skeleton streetwear art and grunge drops for iPhone, Android and desktop.",
  h1: "Skull & gangster wallpapers",
  intro:
- "Streetwear skulls, skeleton attitude and gangster-style drops in 4K.",
+ "Streetwear skulls, skeleton attitude and gangster-style drops in 4K. This page is the whole bone closet: flag-faced USA skulls, punk mohawks with guitars, smoking skulls, leather-jacket bikers and middle-finger duos — all cut for phone and desktop.",
  ogImage: OG,
  },
  },
@@ -222,7 +223,7 @@ export const CATEGORIES: WgCategory[] = [
  "cute animal wallpapers in 4K — cats, dogs, pandas and cartoon animals for iPhone, Android and desktop backgrounds.",
  h1: "Cute animal wallpapers",
  intro:
- "Cats with attitude, dogs with jobs, and the rest of the animal kingdom — in 4K.",
+ "Cats with attitude, dogs with jobs, and the rest of the animal kingdom — in 4K. Expect black cats with glowing eyes, sleepy headphone bats, fluffy spiders, owls on pumpkins and every other animal that deserves your lock screen.",
  ogImage: OG,
  },
  },
