@@ -132,6 +132,7 @@ export default function Header() {
                       {c.name}
                     </Link>
                   ))}
+                  <Link href="/matching-wallpapers" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Matching Wallpapers</Link>
                   <p className="mk-drop__label">PFPs</p>
                   <Link href="/pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">All PFPs</Link>
                   <Link href="/pfp/discord-pfp" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Discord PFPs</Link>
@@ -180,20 +181,32 @@ export default function Header() {
 
       {menuOpen && (
         <div className="mk-mobile" role="dialog" aria-label="Site navigation">
-          <p className="mk-mobile__label">Categories</p>
+          <p className="mk-mobile__label">Wallpapers</p>
           <div className="mk-mobile__grid">
             {CATEGORY_NAV.map(c => (
               <Link key={c.key} href={`/${c.slug}`} className="mk-mobile__link" onClick={() => setMenuOpen(false)}>
                 {c.name}
               </Link>
             ))}
+            <Link href="/matching-wallpapers" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Matching Wallpapers</Link>
+          </div>
+          <p className="mk-mobile__label">PFPs</p>
+          <div className="mk-mobile__grid">
             <Link href="/pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>All PFPs</Link>
             <Link href="/pfp/discord-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Discord PFPs</Link>
+            <Link href="/pfp/gaming-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Gaming PFPs</Link>
             <Link href="/pfp/anime-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Anime PFPs</Link>
+            <Link href="/pfp/dark-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Dark PFPs</Link>
             <Link href="/pfp/matching-pfp" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Matching PFPs</Link>
+          </div>
+          <p className="mk-mobile__label">Devices</p>
+          <div className="mk-mobile__grid">
             <Link href="/iphone" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>iPhone</Link>
             <Link href="/android" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Android</Link>
             <Link href="/pc" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PC &amp; Laptop</Link>
+          </div>
+          <p className="mk-mobile__label">More</p>
+          <div className="mk-mobile__grid">
             <Link href="/collections" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Collections</Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
