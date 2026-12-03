@@ -144,6 +144,17 @@ export default function Header() {
                   <Link href="/iphone" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">iPhone</Link>
                   <Link href="/android" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Android</Link>
                   <Link href="/pc" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">PC &amp; Laptop</Link>
+                  <p className="mk-drop__label">Top Collections</p>
+                  <Link href="/collections/dont-touch-my-phone-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Don't Touch My Phone</Link>
+                  <Link href="/collections/middle-finger-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Middle Finger</Link>
+                  <Link href="/collections/cute-ghost-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Cute Ghost</Link>
+                  <Link href="/collections/neon-skeleton-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Neon Skeleton</Link>
+                  <Link href="/collections/skeleton-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Skeleton Street</Link>
+                  <Link href="/collections/dark-creatures-world" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Dark Creatures</Link>
+                  <Link href="/collections/dark-fantasy" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Dark Fantasy</Link>
+                  <Link href="/collections/squid-game-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Squid Game</Link>
+                  <Link href="/collections/smoking-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Smoking</Link>
+                  <Link href="/collections/demon-slayer-wallpaper" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Demon Slayer</Link>
                   <p className="mk-drop__label">More</p>
                   <Link href="/collections" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Collections</Link>
                   <Link href="/cool-wallpapers" className="mk-drop__link" onClick={() => setDropOpen(false)} role="menuitem">Cool Wallpapers</Link>
@@ -205,9 +216,22 @@ export default function Header() {
             <Link href="/android" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Android</Link>
             <Link href="/pc" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>PC &amp; Laptop</Link>
           </div>
+          <p className="mk-mobile__label">Top Collections</p>
+          <div className="mk-mobile__grid">
+            <Link href="/collections/dont-touch-my-phone-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Don't Touch My Phone</Link>
+            <Link href="/collections/middle-finger-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Middle Finger</Link>
+            <Link href="/collections/cute-ghost-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Cute Ghost</Link>
+            <Link href="/collections/neon-skeleton-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Neon Skeleton</Link>
+            <Link href="/collections/skeleton-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Skeleton Street</Link>
+            <Link href="/collections/dark-creatures-world" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Dark Creatures</Link>
+            <Link href="/collections/dark-fantasy" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Dark Fantasy</Link>
+            <Link href="/collections/squid-game-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Squid Game</Link>
+            <Link href="/collections/smoking-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Smoking</Link>
+            <Link href="/collections/demon-slayer-wallpaper" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Demon Slayer</Link>
+          </div>
           <p className="mk-mobile__label">More</p>
           <div className="mk-mobile__grid">
-            <Link href="/collections" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Collections</Link>
+            <Link href="/collections" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>All Collections</Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
         </div>
