@@ -131,36 +131,37 @@ export default async function Home() {
   return (
     <div className="mk-page">
 
-      {/* ── HERO — aurora glass, wallpapers in phone mockups ── */}
+      {/* ── HERO — split: copy left, phone mockups right, center phone big ── */}
       <section className="mk-hero">
-        <div className="mk-container">
-          <p className="mk-hero__badge">Fresh drip · updated weekly</p>
-          <h1 className="mk-hero__title">
-            Your lock screen,<br />
-            but <em>10× cooler.</em>
-          </h1>
-          <p className="mk-hero__sub">
-            Dark, anime, gaming, aesthetic, funny and PFP drops in true 4K —
-            the drip your phone has been begging for. Set it in one tap.
-          </p>
-          <div className="mk-hero__ctas">
-            <Link href="#categories" className="mk-btn mk-btn--primary">Browse the drip</Link>
-            <Link href="/pfp" className="mk-btn mk-btn--ghost">Get PFPs</Link>
+        <div className="mk-container mk-hero__grid">
+          <div className="mk-hero__copy">
+            <p className="mk-hero__badge">Fresh drip · updated weekly</p>
+            <h1 className="mk-hero__title">
+              Your lock screen,<br />
+              but <em>10× cooler.</em>
+            </h1>
+            <p className="mk-hero__sub">
+              Dark, anime, gaming, aesthetic, funny and PFP drops in true 4K —
+              the drip your phone has been begging for. Set it in one tap.
+            </p>
+            <div className="mk-hero__ctas">
+              <Link href="#categories" className="mk-btn mk-btn--primary">Browse the drip</Link>
+              <Link href="/pfp" className="mk-btn mk-btn--ghost">Get PFPs</Link>
+            </div>
+            {total > 0 && (
+              <p className="mk-hero__stat">{total.toLocaleString("en-US")} wallpapers · 4K · new drops weekly</p>
+            )}
           </div>
-          {total > 0 && (
-            <p className="mk-hero__stat">{total.toLocaleString("en-US")} wallpapers · 4K · new drops weekly</p>
-          )}
 
           {phones.length > 0 && (
-            <div className="mk-rail" aria-label="Preview wallpapers on phones">
+            <div className="mk-hero__stage" aria-label="Preview wallpapers on phones">
               {phones.slice(0, 3).map((ph, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <figure key={i} className={`mk-phone${i === 0 ? " mk-phone--l" : i === 2 ? " mk-phone--r" : ""}`}>
+                <figure key={i} className={`mk-phone${i === 0 ? " mk-phone--l" : i === 2 ? " mk-phone--r" : " mk-phone--main"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={ph.src}
                     alt={ph.title}
-                    loading={i === 0 ? "eager" : "lazy"}
+                    loading={i === 1 ? "eager" : "lazy"}
                     decoding="async"
                   />
                   <span className="mk-phone__notch" aria-hidden="true" />
