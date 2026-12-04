@@ -82,6 +82,21 @@ export const CATEGORIES: WgCategory[] = [
  },
  },
  {
+ key: "backgrounds",
+ slug: "background-wallpapers",
+ name: "Backgrounds",
+ tags: ["background", "clean"],
+ seo: {
+ title: "Wallpaper Backgrounds 4K — Clean & Minimal Phone Backgrounds | MR4K Walls",
+ metaDescription:
+ "Wallpaper backgrounds in 4K — clean minimal backgrounds, cute icons, aurora skies and simple phone backgrounds for iPhone, Android and desktop.",
+ h1: "Wallpaper backgrounds",
+ intro:
+ "Simple backgrounds that let your icons breathe: clean cartoon moons, smiling suns, fluffy clouds, aurora night skies and other no-clutter drops in crisp 4K. Everything here is cut for phone screens and downloads free — pick a background, set it, done.",
+ ogImage: OG,
+ },
+ },
+ {
  key: "anime",
  slug: "anime-wallpapers",
  name: "Anime",
@@ -147,7 +162,7 @@ export const CATEGORIES: WgCategory[] = [
  key: "brawl-stars",
  slug: "brawl-stars-wallpapers",
  name: "Brawl Stars",
- tags: ["brawl-stars", "brawl", "sirius", "melodie", "kenji", "colt", "nita", "spike", "edgar", "leon", "bibi", "crow", "mortis", "fang"],
+ tags: ["brawl-stars", "brawl", "sirius", "melodie", "kenji", "colt", "nita", "spike", "edgar", "leon", "bibi", "crow", "mortis", "fang", "bull", "dynamike", "el-primo", "barley", "poco", "rico"],
  collectionSlugs: [
  "nita-brawl-stars", "spike-brawl-stars", "edgar-brawl-stars", "leon-brawl-stars",
  "bibi-brawl-stars", "colt-brawl-stars", "kenji-brawl-stars", "sirius-brawl-stars",
@@ -226,6 +241,36 @@ export const CATEGORIES: WgCategory[] = [
  },
  },
  {
+ key: "patterns",
+ slug: "pattern-wallpapers",
+ name: "Patterns",
+ tags: ["pattern", "patterns"],
+ seo: {
+ title: "Pattern Wallpapers 4K — Cute Repeating Backgrounds | MR4K Walls",
+ metaDescription:
+ "Pattern wallpapers in 4K — pink bows, clouds, diamonds and floral repeating patterns for iPhone, Android and desktop backgrounds.",
+ h1: "Pattern wallpapers",
+ intro:
+ "Repeating patterns made for screens: coquette pink bows, soft clouds, black-and-gold diamonds and ditsy florals — all in crisp 4K. Patterns hide smudges, look tidy behind app grids and never fight with your icons. Grab a pattern, set it as your lock screen and enjoy the order.",
+ ogImage: OG,
+ },
+ },
+ {
+ key: "textures",
+ slug: "texture-wallpapers",
+ name: "Textures",
+ tags: ["texture"],
+ seo: {
+ title: "Texture Wallpapers 4K — Grunge & Textured Backgrounds | MR4K Walls",
+ metaDescription:
+ "Texture wallpapers in 4K — grunge textures, argyle gem patterns, splatter art and weathered surfaces for iPhone, Android and desktop.",
+ h1: "Texture wallpapers",
+ intro:
+ "Wallpapers with feel to them — grunge splatter, weathered wood, argyle gem textures and gritty surfaces in crisp 4K. Textured backgrounds add depth without noise: they read almost solid at lock-screen distance but reward a closer look. Pick a texture, set it, and let the surface do the talking.",
+ ogImage: OG,
+ },
+ },
+ {
  key: "gaming",
  slug: "gaming-wallpapers",
  name: "Gaming",
@@ -291,7 +336,7 @@ export const CATEGORIES: WgCategory[] = [
  key: "animals",
  slug: "animals-wallpapers",
  name: "Cute Animals",
- tags: ["cat", "kitten", "dog", "puppy", "animal", "animals", "panda", "giraffe", "duck", "frog", "bear", "penguin", "corgi"],
+ tags: ["cat", "kitten", "dog", "puppy", "animal", "animals", "panda", "giraffe", "duck", "frog", "bear", "penguin", "corgi", "bunny", "rabbit"],
  seo: {
  title: "Cute Animal Wallpapers 4K — Cats, Dogs & More | MR4K Walls",
  metaDescription:
