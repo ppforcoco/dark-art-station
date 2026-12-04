@@ -85,15 +85,30 @@ export const CATEGORIES: WgCategory[] = [
  key: "anime",
  slug: "anime-wallpapers",
  name: "Anime",
- tags: ["anime", "anime-style", "dark-anime", "demon-slayer", "manga", "anime-scenery", "anime-pfp", "anime-girl-pfp"],
- collectionSlugs: ["demon-slayer-wallpaper", "anime-wallpaper-iphone"],
+ tags: ["anime", "anime-style", "manga", "anime-scenery", "anime-pfp", "anime-girl-pfp"],
  seo: {
  title: "Anime Wallpapers 4K — Phone & Desktop Backgrounds | MR4K Walls",
  metaDescription:
  "Anime wallpapers in 4K — dark anime backgrounds, cinematic scenery and anime PFPs for iPhone, Android and desktop.",
  h1: "Anime wallpapers",
  intro:
- "Dark anime scenes, cinematic scenery and anime PFPs — every drop in crisp 4K. Expect gothic anime characters, moody manga-style art and demon-slayer energy, all cut for phone screens and desktop setups.",
+ "Anime scenes, cinematic scenery and anime PFPs — every drop in crisp 4K. Expect moody manga-style art, masked swordsmen and character close-ups, all cut for phone screens and desktop setups. Hunting specifically for the shadowy side of anime? The dark anime page keeps those drops together.",
+ ogImage: OG,
+ },
+ },
+ {
+ key: "dark-anime",
+ slug: "dark-anime-wallpapers",
+ name: "Dark Anime",
+ tags: ["dark-anime", "demon-slayer"],
+ collectionSlugs: ["anime-wallpaper-iphone", "demon-slayer-wallpaper"],
+ seo: {
+ title: "Dark Anime Wallpapers 4K — Gothic Anime & Demon Slayer Backgrounds | MR4K Walls",
+ metaDescription:
+ "Dark anime wallpapers in 4K — gothic anime characters, demon-slayer art, shadowy anime boys and girls for iPhone, Android and desktop.",
+ h1: "Dark anime wallpapers",
+ intro:
+ "The shadowy side of anime in crisp 4K: hooded anime boys with glowing eyes, gothic maids, fox-masked sorcerers and Demon Slayer legends like Akaza, Muzan and Nezuko. Every background is cut for phone lock screens and desktop setups — tap any drop to view it full-size and grab the free 4K download.",
  ogImage: OG,
  },
  },
@@ -110,6 +125,21 @@ export const CATEGORIES: WgCategory[] = [
  h1: "Horror & ghost wallpapers",
  intro:
  "Ghosts, grim reapers and cursed drops — the spooky side of MR4K Walls in 4K. This page holds every kind of spooky: little cartoon ghosts, creepy marionette dolls, haunted houses, skull chimes and full haunted-card art. Cute-spooky and properly-scary both live here — pick your poison.",
+ ogImage: OG,
+ },
+ },
+ {
+ key: "gothic",
+ slug: "gothic-wallpapers",
+ name: "Gothic",
+ tags: ["gothic", "goth", "gothic-girl"],
+ seo: {
+ title: "Gothic Wallpapers 4K — Dark Gothic Art & Goth Aesthetic | MR4K Walls",
+ metaDescription:
+ "Gothic wallpapers in 4K — gothic dolls, queens and cathedrals, moody goth aesthetic backgrounds for iPhone, Android and desktop.",
+ h1: "Gothic wallpapers",
+ intro:
+ "Lace, shadow and candlelight — the goth aesthetic in crisp 4K. This page gathers the gothic drops: pale gothic dolls with glowing eyes, skeleton queens in crowns, haunted cathedrals and romantic dark art that looks killer under a lock-screen clock. If it would hang in a Victorian drawing room after midnight, it lives here.",
  ogImage: OG,
  },
  },
@@ -166,6 +196,36 @@ export const CATEGORIES: WgCategory[] = [
  },
  },
  {
+ key: "girls",
+ slug: "girl-wallpapers",
+ name: "Girls",
+ tags: ["girl", "anime-girl", "goth-girl", "female"],
+ seo: {
+ title: "Girl Wallpapers 4K — Anime Girls, Goth Girls & Girly Backgrounds | MR4K Walls",
+ metaDescription:
+ "Girl wallpapers in 4K — anime girls, goth girls, girly aesthetic backgrounds and cute character art for iPhone, Android and desktop.",
+ h1: "Girl wallpapers",
+ intro:
+ "Girl character art and girly-aesthetic drops in crisp 4K: winking anime girls with glasses, gothic dolls, skeleton queens and soft pastel scenes made for home screens and lock screens. Cute, moody or full goth-girl energy — every background downloads free in 4K, no account needed.",
+ ogImage: OG,
+ },
+ },
+ {
+ key: "purple",
+ slug: "purple-wallpapers",
+ name: "Purple",
+ tags: ["purple"],
+ seo: {
+ title: "Purple Wallpapers 4K — Violet & Neon Purple Backgrounds | MR4K Walls",
+ metaDescription:
+ "Purple wallpapers in 4K — purple moon skies, violet neon characters and lavender-dark backgrounds for iPhone, Android and desktop.",
+ h1: "Purple wallpapers",
+ intro:
+ "Purple everything — moonlit violet skies, neon purple skeletons, lavender-dark anime scenes and royal purple character art in crisp 4K. Purple reads midnight-royal on AMOLED screens, which makes it the easiest color to build a lock screen around. Tap any drop for the full-size view and free download.",
+ ogImage: OG,
+ },
+ },
+ {
  key: "gaming",
  slug: "gaming-wallpapers",
  name: "Gaming",
@@ -193,6 +253,21 @@ export const CATEGORIES: WgCategory[] = [
  h1: "Neon & cyberpunk wallpapers",
  intro:
  "Electric color on black — neon cityscapes, synthwave grids and glitch art in crisp 4K. This page glows: neon hooded figures, glowing playing cards, hacker masks and cyberpunk characters that pop hardest on AMOLED screens.",
+ ogImage: OG,
+ },
+ },
+ {
+ key: "villain",
+ slug: "villain-wallpapers",
+ name: "Villains",
+ tags: ["villain"],
+ seo: {
+ title: "Villain Wallpapers 4K — Joker, Evil Smile & Dark Villain Aesthetic | MR4K Walls",
+ metaDescription:
+ "Villain wallpapers in 4K — joker card art, evil-smile anime boys, hooded villains and dark aesthetic backgrounds for iPhone, Android and desktop.",
+ h1: "Villain wallpapers",
+ intro:
+ "For everyone who roots for the bad guy: hooded figures with glowing red eyes, joker card art, evil-smile anime villains and neon gamblers in crisp 4K. Dark villain energy for your lock screen — tap any character to view it full-size and download it free.",
  ogImage: OG,
  },
  },
