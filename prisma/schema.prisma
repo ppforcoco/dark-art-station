@@ -337,6 +337,18 @@ model Order {
   @@index([createdAt])
 }
 
+// ── Newsletter Subscribers ───────────────────────────────────────────────────
+// Signups from the footer / homepage newsletter form. The API route
+// self-bootstraps this table with CREATE TABLE IF NOT EXISTS on first use,
+// so a deploy never needs a manual migration step.
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  source    String   @default("footer")  // where they signed up: "footer" | "category"
+  isActive  Boolean  @default(true)      // false = unsubscribed (kept for future mailings)
+  createdAt DateTime @default(now())
+}
+
 // ── Residents of the Haunted Town ─────────────────────────────────────────────
 model Resident {
   id          String   @id @default(uuid())

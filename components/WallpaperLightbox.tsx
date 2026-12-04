@@ -26,6 +26,7 @@ import {
   useRef,
   useState,
 } from "react";
+import BirthdayComments from "./BirthdayComments";
 
 export type LightboxImage = {
   id: string;
@@ -348,6 +349,14 @@ export default function LightboxProvider({
                   </a>
                 )}
               </div>
+
+              {/* Comment section — per-image opt-in; renders nothing when the
+                  wallpaper has comments disabled (checked via the API). */}
+              <BirthdayComments
+                key={current.id}
+                imageId={current.id}
+                imageTitle={current.title}
+              />
             </div>
 
           </div>

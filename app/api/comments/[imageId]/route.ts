@@ -16,12 +16,19 @@ function hashIp(ip: string) {
   return crypto.createHash("sha256").update(ip + "hw-salt-2025").digest("hex").slice(0, 16);
 }
 
-// GET /api/comments/[imageId] — fetch approved comments
+// GET /api/comments/[imageId] — fetch approved comments (+ whether the
+// comment section is enabled for this image, so the lightbox can decide
+// whether to render the section at all).
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ imageId: string }> }
 ) {
   const { imageId } = await params;
+
+  const image = await db.image.findUnique({
+    where: { id: imageId },
+    select: { commentsEnabled: true },
+  });
 
   const comments = await db.comment.findMany({
     where: { imageId, status: "approved" },
@@ -36,7 +43,7 @@ export async function GET(
     },
   });
 
-  return NextResponse.json(comments);
+  return NextResponse.json({ enabled: image?.commentsEnabled ?? false, comments });
 }
 
 // POST /api/comments/[imageId] — submit a new wish

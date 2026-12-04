@@ -146,119 +146,6 @@ function AnalyticsTab({password}:{password:string}){
   </div>;
 }
 
-function PageContentTab({password}:{password:string}){
-  const[selectedSlug,setSelectedSlug]=useState("home");
-  const[customSlug,setCustomSlug]=useState("");
-  const[useCustom,setUseCustom]=useState(false);
-  const[title,setTitle]=useState("");
-  const[body,setBody]=useState("");
-  const[metaDesc,setMetaDesc]=useState("");
-  const[viewMode,setViewMode]=useState<"html"|"preview">("html");
-  const[loading,setLoading]=useState(false);
-  const[saving,setSaving]=useState(false);
-  const[deleting,setDeleting]=useState(false);
-  const[msg,setMsg]=useState<{type:"ok"|"err";text:string}|null>(null);
-  const[allRecords,setAllRecords]=useState<PageContentRecord[]>([]);
-  const[recordsLoaded,setRecordsLoaded]=useState(false);
-  const activeSlug=useCustom?customSlug.trim():selectedSlug;
-
-  useEffect(()=>{
-    async function loadAll(){try{const res=await fetch("/api/hw-admin/page-content",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();setAllRecords(j.records??[]);setRecordsLoaded(true);}}catch{}}
-    loadAll();
-  },[password]);
-
-  useEffect(()=>{
-    if(!activeSlug)return;
-    setLoading(true);setMsg(null);
-    fetch(`/api/hw-admin/page-content?slug=${encodeURIComponent(activeSlug)}`,{headers:{"x-admin-password":password}})
-      .then(r=>r.json()).then(j=>{const rec:PageContentRecord|null=j.record;setTitle(rec?.title??"");setBody(rec?.body??"");setMetaDesc(rec?.metaDesc??"");})
-      .catch(()=>setMsg({type:"err",text:"Failed to load."})).finally(()=>setLoading(false));
-  },[activeSlug,password]);
-
-  async function handleSave(){
-    if(!activeSlug||!body.trim()){setMsg({type:"err",text:"Slug and body are required."});return;}
-    setSaving(true);setMsg(null);
-    try{const res=await fetch("/api/hw-admin/page-content",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:activeSlug,title:title||null,body,metaDesc:metaDesc||null})});
-      const j=await res.json();
- if(res.ok){setMsg({type:"ok",text:` Saved content for "${activeSlug}"`});setAllRecords(prev=>{const exists=prev.find(r=>r.slug===activeSlug);const updated={id:j.record?.id??activeSlug,slug:activeSlug,title:title||null,body,metaDesc:metaDesc||null,updatedAt:new Date().toISOString()};return exists?prev.map(r=>r.slug===activeSlug?updated:r):[...prev,updated];});}
-      else setMsg({type:"err",text:j.error??"Save failed."});}
-    catch{setMsg({type:"err",text:"Network error."});}
-    setSaving(false);
-  }
-
-  async function handleDelete(){
-    if(!activeSlug||!confirm(`Delete content for "${activeSlug}"?`))return;
-    setDeleting(true);
-    try{const res=await fetch("/api/hw-admin/page-content",{method:"DELETE",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug:activeSlug})});
- if(res.ok){setMsg({type:"ok",text:` Deleted content for "${activeSlug}"`});setBody("");setTitle("");setMetaDesc("");setAllRecords(prev=>prev.filter(r=>r.slug!==activeSlug));}}
-    catch{setMsg({type:"err",text:"Delete failed."});}
-    setDeleting(false);
-  }
-
-  const hasContent=(slug:string)=>allRecords.some(r=>r.slug===slug);
-  const wordCount=body.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean).length;
-  const pageInfo=PAGE_SLUGS.find(p=>p.slug===activeSlug);
-  const liveUrl=pageInfo?.url?`${SITE_URL}${pageInfo.url}`:null;
-
-  return<div style={{display:"grid",gridTemplateColumns:"240px 1fr",gap:"24px",alignItems:"start"}}>
-    <div><Card style={{padding:"0",overflow:"hidden"}}>
-      <div style={{padding:"14px 16px",borderBottom:`1px solid ${C.border}`}}><p style={eyebrow}>Static Pages</p></div>
-      {PAGE_SLUGS.map(({slug,label})=>{
-        const active=!useCustom&&selectedSlug===slug;const saved=recordsLoaded&&hasContent(slug);
-        return<button key={slug} onClick={()=>{setUseCustom(false);setSelectedSlug(slug);setMsg(null);}} style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%",padding:"10px 16px",background:active?"rgba(255,46,158,0.15)":"transparent",border:"none",borderBottom:`1px solid ${C.border}`,borderLeft:`3px solid ${active?C.red:"transparent"}`,color:active?C.textPri:C.textSec,cursor:"pointer",fontSize:"0.78rem",textAlign:"left"}}>
-          <span>{label}</span>
-          {saved&&<span style={{width:"6px",height:"6px",borderRadius:"50%",background:C.green,flexShrink:0}}/>}
-        </button>;
-      })}
-      <div style={{padding:"14px 16px",borderTop:`1px solid ${C.border}`}}>
-        <p style={{...eyebrow,marginBottom:"8px"}}>Custom Slug</p>
-        <p style={{color:C.textMut,fontSize:"0.65rem",marginBottom:"8px",lineHeight:1.6}}>For collections:<br/><code style={{color:C.purple}}>collections/your-slug</code><br/>For events:<br/><code style={{color:C.purple}}>halloween</code></p>
-        <input value={customSlug} onChange={e=>setCustomSlug(e.target.value.toLowerCase().replace(/[^a-z0-9/-]/g,""))} onFocus={()=>setUseCustom(true)} placeholder="collections/skeleton-card" style={{...inp,fontSize:"0.75rem",marginBottom:"6px"}}/>
-        <Btn onClick={()=>{setUseCustom(true);setMsg(null);}} variant="ghost" style={{width:"100%",padding:"7px"}}>Load Custom</Btn>
-      </div>
-    </Card></div>
-    <div>
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"20px",flexWrap:"wrap",gap:"12px"}}>
-        <div>
-          <p style={{color:C.red,fontSize:"0.65rem",letterSpacing:"0.2em",textTransform:"uppercase",marginBottom:"4px"}}>Editing</p>
-          <code style={{color:C.gold,fontSize:"1rem"}}>{activeSlug||"—"}</code>
-          {liveUrl&&<a href={liveUrl} target="_blank" rel="noopener noreferrer" style={{marginLeft:"12px",color:C.textMut,fontSize:"0.65rem",textDecoration:"none"}}>↗ View Live</a>}
-        </div>
-        <div style={{display:"flex",gap:"8px"}}>
- <Btn onClick={handleSave} disabled={saving||!activeSlug}>{saving?"Saving…":" Save"}</Btn>
-          {hasContent(activeSlug)&&<Btn onClick={handleDelete} disabled={deleting} variant="ghost" style={{color:C.red,borderColor:"rgba(255,46,158,0.4)"}}>{deleting?"…":"Delete"}</Btn>}
-        </div>
-      </div>
-      <Msg msg={msg}/>
-      {loading?<p style={{color:C.textSec}}>Loading…</p>:<div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
-        <Card style={{padding:"16px"}}>
-          <label style={lbl}>Page Title Override (optional)</label>
-          <input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Leave blank to use default title" style={inp}/>
-        </Card>
-        <Card style={{padding:"16px"}}>
-          <label style={lbl}>Meta Description Override (optional) <span style={{color:metaDesc.length>155?C.red:C.textMut}}>({metaDesc.length}/155)</span></label>
-          <input value={metaDesc} onChange={e=>setMetaDesc(e.target.value)} placeholder="Leave blank to use default meta description" style={inp}/>
-        </Card>
-        <Card style={{padding:"16px"}}>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"10px",flexWrap:"wrap",gap:"8px"}}>
- <label style={{...lbl,marginBottom:0}}>Page Body (HTML) <span style={{color:wordCount>=100?C.green:C.textMut}}>({wordCount} words{wordCount>=100?" ":" — aim for 100+"})</span></label>
-            <div style={{display:"flex",gap:"4px"}}>
- {(["html","preview"] as const).map(m=><button key={m} type="button" onClick={()=>setViewMode(m)} style={{background:viewMode===m?(m==="preview"?C.red:"#341a63"):"transparent",border:`1px solid ${C.border}`,color:viewMode===m?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{m==="preview"?" Preview":"HTML"}</button>)}
-            </div>
-          </div>
-          <HtmlToolbar textareaId="page-body-ta" value={body} onChange={setBody}/>
-          {viewMode==="html"?<textarea id="page-body-ta" value={body} onChange={e=>setBody(e.target.value)} rows={16} placeholder={"<h2>About This Section</h2>\n<p>Write your content here…</p>"} spellCheck={false} style={{...inp,resize:"vertical",lineHeight:"1.6",fontFamily:"monospace",fontSize:"0.8rem"}}/>:<div style={{minHeight:"300px",border:`1px solid ${C.border}`,padding:"24px",background:"#08060f",lineHeight:"1.9",fontSize:"0.95rem",color:C.textPri}} dangerouslySetInnerHTML={{__html:body||`<p style='color:${C.textMut}'>Nothing to preview yet…</p>`}}/>}
-          <p style={{color:C.textMut,fontSize:"0.62rem",marginTop:"6px"}}>ℹ HTML is saved and rendered on your website. Use &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;strong&gt;, etc.</p>
-        </Card>
-        <Card style={{padding:"14px 16px",background:"rgba(147,51,234,0.08)",borderColor:"rgba(147,51,234,0.3)"}}>
- <p style={{color:C.purple,fontSize:"0.75rem",marginBottom:"4px"}}> How this works</p>
-          <p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.7}}>After saving, your page at <code style={{color:C.gold}}>/{activeSlug}</code> will automatically render this content. If no content is saved, the hardcoded default text shows instead.</p>
-        </Card>
-      </div>}
-    </div>
-  </div>;
-}
-
 function ImageUploaderTab({password}:{password:string}){
   const[collections,setCollections]=useState<{id:string;title:string;slug:string}[]>([]);useEffect(()=>{fetch("/api/hw-admin/collections",{headers:{"x-admin-password":password}}).then(r=>r.json()).then(j=>setCollections(j.collections??[])).catch(()=>{});},[password]);
   const[file,setFile]=useState<File|null>(null);const[highResFile,setHighResFile]=useState<File|null>(null);const[preview,setPreview]=useState("");const[dragging,setDragging]=useState(false);const[slug,setSlug]=useState("");const[title,setTitle]=useState("");const[altText,setAltText]=useState("");const[metaDescription,setMetaDescription]=useState("");const[description,setDescription]=useState("");const[deviceType,setDeviceType]=useState<"IPHONE"|"ANDROID"|"PC"|"">("");const[selectedTags,setSelectedTags]=useState<string[]>([]);const[customTags,setCustomTags]=useState<string[]>([]);const[newTagInput,setNewTagInput]=useState("");const[collectionId,setCollectionId]=useState("");const[isAdult,setIsAdult]=useState(false);const[commentsEnabled,setCommentsEnabled]=useState(false);const[isAvatar,setIsAvatar]=useState(false);const[descMode,setDescMode]=useState<"html"|"preview">("html");const[uploading,setUploading]=useState(false);const[generating,setGenerating]=useState(false);const[message,setMessage]=useState<{type:"ok"|"err";text:string}|null>(null);const[uploadedUrl,setUploadedUrl]=useState("");const dropRef=useRef<HTMLDivElement>(null);const fileInputRef=useRef<HTMLInputElement>(null);const highResInputRef=useRef<HTMLInputElement>(null);
@@ -453,8 +340,7 @@ function ImageUploaderTab({password}:{password:string}){
             <input placeholder="Paste tags separated by commas: dark, gothic, horror, skull…" style={{...inp,flex:1,fontSize:"0.75rem",borderColor:"rgba(255,210,63,0.4)"}} onKeyDown={e=>{if(e.key==="Enter"){const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);const known=parsed.filter(t=>ALL_TAGS.includes(t));const unknown=parsed.filter(t=>!ALL_TAGS.includes(t));setSelectedTags(prev=>[...new Set([...prev,...known])]);setCustomTags(prev=>[...new Set([...prev,...unknown])]);setSelectedTags(prev=>[...new Set([...prev,...unknown])]);(e.target as HTMLInputElement).value="";e.preventDefault();}}} onPaste={e=>{setTimeout(()=>{const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);if(parsed.length>1){const known=parsed.filter(t=>ALL_TAGS.includes(t));const unknown=parsed.filter(t=>!ALL_TAGS.includes(t));setSelectedTags(prev=>[...new Set([...prev,...known])]);setCustomTags(prev=>[...new Set([...prev,...unknown])]);setSelectedTags(prev=>[...new Set([...prev,...unknown])]);(e.target as HTMLInputElement).value="";}},50);}}/>
             <Btn onClick={()=>{if(selectedTags.length>0){setSelectedTags([]);setCustomTags([]);}}} variant="ghost" style={{fontSize:"0.65rem",padding:"8px 12px",flexShrink:0}}>Clear</Btn>
           </div>
-          <ResidentTagPicker selectedTags={selectedTags} onToggle={(tag)=>setSelectedTags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} password={password}/>
-          <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"10px"}}>
+                    <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"10px"}}>
  {[...ALL_TAGS,...customTags].map(tag=><button key={tag} type="button" onClick={()=>toggleTag(tag)} style={{background:selectedTags.includes(tag)?"rgba(255,46,158,0.2)":"transparent",border:`1px solid ${selectedTags.includes(tag)?C.red:C.border}`,color:selectedTags.includes(tag)?C.textPri:C.textSec,padding:"5px 12px",cursor:"pointer",fontSize:"0.65rem",letterSpacing:"0.08em",fontFamily:"monospace"}}>{selectedTags.includes(tag)?" ":""}{tag}</button>)}
         </div>
         <div style={{display:"flex",gap:"8px"}}>
@@ -537,27 +423,6 @@ function BlogTab({password,prefillTitle,prefillLabel,onPrefillUsed}:{password:st
 
 // ── UPDATED: PublishedImagesTab with Most Downloads sort ──────────────────────
 
-function ResidentTagPicker({selectedTags,onToggle,password}:{selectedTags:string[];onToggle:(tag:string)=>void;password:string}){
-  const[residents,setResidents]=React.useState<{slug:string;name:string}[]>([]);
-  React.useEffect(()=>{
-    fetch("/api/hw-admin/residents",{headers:{"x-admin-password":password}})
-      .then(r=>r.json()).then(d=>setResidents(d.residents??[])).catch(()=>{});
-  },[password]);
-  if(residents.length===0)return null;
-  return(
-    <div style={{marginTop:"12px",borderTop:"1px solid rgba(168,85,247,0.2)",paddingTop:"12px"}}>
- <p style={{fontFamily:"monospace",fontSize:"0.62rem",letterSpacing:"0.15em",textTransform:"uppercase",color:"#a855f7",marginBottom:"8px"}}> Assign to Resident</p>
-      <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>
-        {residents.map(r=>{const tag=`resident:${r.slug}`;const active=selectedTags.includes(tag);return(
-          <button key={r.slug} type="button" onClick={()=>onToggle(tag)} style={{background:active?"rgba(168,85,247,0.25)":"transparent",border:`1px solid ${active?"#a855f7":"rgba(168,85,247,0.3)"}`,color:active?"#c77dff":"rgba(168,85,247,0.7)",padding:"5px 14px",cursor:"pointer",fontSize:"0.68rem",fontFamily:"monospace"}}>
- {active?" ":""}{r.name}
-          </button>
-        );})}
-      </div>
-    </div>
-  );
-}
-
 function PublishedImagesTab({password}:{password:string}){
   const[images,setImages]=useState<ImageRecord[]>([]);
   const[total,setTotal]=useState(0);
@@ -574,7 +439,7 @@ function PublishedImagesTab({password}:{password:string}){
   const[eAlt,setEAlt]=useState("");
   const[eMetaDesc,setEMetaDesc]=useState("");
   const[eTags,setETags]=useState<string[]>([]);
-  const[eAdult,setEAdult]=useState(false);const[eAvatar,setEAvatar]=useState(false);
+  const[eAdult,setEAdult]=useState(false);const[eAvatar,setEAvatar]=useState(false);const[eComments,setEComments]=useState(false);
   const[eDevice,setEDevice]=useState("");
   const[aiLoading,setAiLoading]=useState(false);
   // UPDATED: expanded sort type to include downloads
@@ -605,9 +470,9 @@ function PublishedImagesTab({password}:{password:string}){
       .finally(()=>setLoadingDownloads(false));
   },[sortBy,password]);
 
-  function openEdit(img:ImageRecord){setEditing(img);setETitle(img.title);setEDesc(img.description??"");setEAlt(img.altText??"");setEMetaDesc(img.metaDescription??"");setETags(img.tags.filter(t=>t!=="16plus"));setEAdult(img.isAdult);setEAvatar(img.isAvatar??false);setEDevice(img.deviceType??"");setMsg(null);}
+  function openEdit(img:ImageRecord){setEditing(img);setETitle(img.title);setEDesc(img.description??"");setEAlt(img.altText??"");setEMetaDesc(img.metaDescription??"");setETags(img.tags.filter(t=>t!=="16plus"));setEAdult(img.isAdult);setEAvatar(img.isAvatar??false);setEComments((img as ImageRecord&{commentsEnabled?:boolean}).commentsEnabled??false);setEDevice(img.deviceType??"");setMsg(null);}
  async function handleAiRegenerate(){if(!editing)return;setAiLoading(true);try{const imgUrl=thumbUrl(editing.r2Key);const{data,mediaType}=await urlToBase64(imgUrl);const result=await analyzeImageWithClaude(data,mediaType,password);if(result.title)setETitle(result.title);if(result.htmlCode)setEDesc(result.htmlCode);if(result.altText)setEAlt(result.altText);if(result.metaDescription)setEMetaDesc(result.metaDescription);if(result.tags?.length)setETags(result.tags);setMsg({type:"ok",text:" AI regenerated title, description, alt text, meta description & tags!"});}catch(err){setMsg({type:"err",text:` AI failed: ${(err as Error).message}`});}setAiLoading(false);}
- async function handleSave(){if(!editing)return;setSaving(true);const tags=eTags;try{const res=await fetch(`/api/hw-admin/images/${editing.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:eTitle,description:eDesc,altText:eAlt,metaDescription:eMetaDesc||null,tags,isAdult:eAdult,isAvatar:eAvatar,deviceType:eDevice||null})});const json=await res.json().catch(()=>({}));if(!res.ok){setMsg({type:"err",text:json.error??`Save failed (${res.status})`});setSaving(false);return;}setMsg({type:"ok",text:` Saved "${eTitle}"`});setEditing(null);load(page,q);}catch(err){setMsg({type:"err",text:`Network error: ${(err as Error).message}`});}setSaving(false);}
+ async function handleSave(){if(!editing)return;setSaving(true);const tags=eTags;try{const res=await fetch(`/api/hw-admin/images/${editing.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:eTitle,description:eDesc,altText:eAlt,metaDescription:eMetaDesc||null,tags,isAdult:eAdult,isAvatar:eAvatar,deviceType:eDevice||null,commentsEnabled:eComments})});const json=await res.json().catch(()=>({}));if(!res.ok){setMsg({type:"err",text:json.error??`Save failed (${res.status})`});setSaving(false);return;}setMsg({type:"ok",text:` Saved "${eTitle}"`});setEditing(null);load(page,q);}catch(err){setMsg({type:"err",text:`Network error: ${(err as Error).message}`});}setSaving(false);}
  async function handleDelete(img:ImageRecord){if(!confirm(`Delete "${img.title}"?\n\nThis removes from R2 and database permanently.`))return;setDeleting(img.id);try{const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"DELETE",headers:{"x-admin-password":password}});if(!res.ok)throw new Error("Delete failed");setMsg({type:"ok",text:` Deleted "${img.title}"`});load(page,q);}catch{setMsg({type:"err",text:"Delete failed."});}setDeleting(null);}
   const thumbUrl=(key:string)=>r2Base?`${r2Base}/${key}`:`/api/r2-proxy/${key}`;
   const altOk=eAlt.length>=130&&eAlt.length<=150;
@@ -662,7 +527,7 @@ function PublishedImagesTab({password}:{password:string}){
       <div style={{marginBottom:"14px"}}><label style={lbl}>Description (HTML)</label><textarea value={eDesc} onChange={e=>setEDesc(e.target.value)} rows={6} style={{...inp,resize:"vertical",lineHeight:"1.6",fontSize:"0.82rem"}}/></div>
       <div style={{marginBottom:"14px"}}><label style={lbl}>SEO Tags ({eTags.length})</label>
         <div style={{display:"flex",gap:"8px",marginBottom:"8px"}}><input placeholder="Paste tags by commas: dark, gothic, horror…" style={{...inp,flex:1,fontSize:"0.72rem",borderColor:"rgba(255,210,63,0.4)"}} onKeyDown={e=>{if(e.key==="Enter"){const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);setETags(prev=>[...new Set([...prev,...parsed])]);(e.target as HTMLInputElement).value="";e.preventDefault();}}} onPaste={e=>{setTimeout(()=>{const raw=(e.target as HTMLInputElement).value;const parsed=raw.split(",").map(t=>t.trim().toLowerCase().replace(/\s+/g,"-")).filter(Boolean);if(parsed.length>1){setETags(prev=>[...new Set([...prev,...parsed])]);(e.target as HTMLInputElement).value="";}},50);}}/><Btn onClick={()=>setETags([])} variant="ghost" style={{fontSize:"0.65rem",padding:"6px 10px",flexShrink:0}}>Clear</Btn></div>
- <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>{ALL_TAGS.map(tag=><button key={tag} onClick={()=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} style={{background:eTags.includes(tag)?C.red:"transparent",border:`1px solid ${eTags.includes(tag)?C.red:C.border}`,color:eTags.includes(tag)?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{eTags.includes(tag)?" ":""}{tag}</button>)}</div><ResidentTagPicker selectedTags={eTags} onToggle={(tag)=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} password={password}/></div>
+ <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>{ALL_TAGS.map(tag=><button key={tag} onClick={()=>setETags(prev=>prev.includes(tag)?prev.filter(t=>t!==tag):[...prev,tag])} style={{background:eTags.includes(tag)?C.red:"transparent",border:`1px solid ${eTags.includes(tag)?C.red:C.border}`,color:eTags.includes(tag)?C.white:C.textSec,padding:"4px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}>{eTags.includes(tag)?" ":""}{tag}</button>)}</div></div>
       <div style={{marginBottom:"16px"}}>
         <label style={lbl}>FOMO Badges</label>
         <div style={{display:"flex",flexWrap:"wrap",gap:"8px",marginTop:"4px"}}>
@@ -672,6 +537,7 @@ function PublishedImagesTab({password}:{password:string}){
           })}
         </div>
       </div>
+ <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEComments(a=>!a)} variant={eComments?"success":"ghost"} style={{padding:"6px 16px"}}>{eComments?" Comments ON":"Comments OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Show comment section on this wallpaper</span></div>
  <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAdult(a=>!a)} variant={eAdult?"danger":"ghost"} style={{padding:"6px 16px"}}>{eAdult?" 16+ ON":"16+ OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Mark as adult/mature</span></div>
  <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px"}}><Btn onClick={()=>setEAvatar(a=>!a)} variant={eAvatar?"success":"ghost"} style={{padding:"6px 16px",borderColor:eAvatar?"#63b3ed":undefined,color:eAvatar?"#63b3ed":undefined}}>{eAvatar?" Avatar ON":"Avatar OFF"}</Btn><span style={{color:C.textSec,fontSize:"0.7rem"}}>Show on /avatars Discord pfp page</span></div>
       <div style={{marginBottom:"20px",display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
@@ -717,47 +583,6 @@ function PublishedImagesTab({password}:{password:string}){
     </div>}
 
     {pages>1&&<div style={{display:"flex",gap:"8px",alignItems:"center",justifyContent:"center"}}><Btn onClick={()=>{const p=Math.max(1,page-1);setPage(p);load(p,q);}} disabled={page<=1} variant="ghost">← Prev</Btn><span style={{color:C.textSec,fontSize:"0.75rem"}}>Page {page} / {pages}</span><Btn onClick={()=>{const p=Math.min(pages,page+1);setPage(p);load(p,q);}} disabled={page>=pages} variant="ghost">Next →</Btn></div>}
-  </div>;
-}
-
-function Manage18Tab({password}:{password:string}){
-  const[results,setResults]=useState<Record<string,{status:string;msg:string}>>({});const[loadingMap,setLoadingMap]=useState<Record<string,boolean>>({});const[allDone,setAllDone]=useState(false);const[titleInput,setTitleInput]=useState("");const[manualResult,setManualResult]=useState<{status:string;msg:string}|null>(null);const[manualLoading,setManualLoading]=useState(false);
- async function markAdult(title:string){setLoadingMap(prev=>({...prev,[title]:true}));try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title})});const json=await res.json();setResults(prev=>({...prev,[title]:res.ok?{status:"ok",msg:` Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"}}));}catch{setResults(prev=>({...prev,[title]:{status:"err",msg:"Network error"}}));}setLoadingMap(prev=>({...prev,[title]:false}));}
-  async function markAll(){setAllDone(false);for(const item of ADULT_IMAGES_TO_MARK){await markAdult(item.title);await new Promise(r=>setTimeout(r,300));}setAllDone(true);}
- async function handleManual(){if(!titleInput.trim())return;setManualLoading(true);setManualResult(null);try{const res=await fetch("/api/hw-admin/mark-adult",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:titleInput.trim()})});const json=await res.json();setManualResult(res.ok?{status:"ok",msg:` Marked 16+ (${json.updated} updated)`}:{status:"err",msg:json.error??"Failed"});}catch{setManualResult({status:"err",msg:"Network error"});}setManualLoading(false);}
-  const doneCount=Object.values(results).filter(r=>r.status==="ok").length;
-  return<div>
- <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.5)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}> 16+ Content Manager</p><p style={{color:C.textSec,fontSize:"0.72rem"}}>Mark images as 16+ mature themes. Searches by title (partial match).</p></Card>
- <div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap",alignItems:"center"}}><Btn onClick={markAll} variant="danger"> Mark All as 16+</Btn>{doneCount>0&&<span style={{color:C.green,fontSize:"0.75rem"}}> {doneCount} / {ADULT_IMAGES_TO_MARK.length} done{allDone?" — All done!":""}</span>}</div>
- <div style={{display:"flex",flexDirection:"column",gap:"8px",marginBottom:"32px"}}>{ADULT_IMAGES_TO_MARK.map(item=>{const res=results[item.title];const isLoading=loadingMap[item.title];return<Card key={item.title} style={{padding:"14px 16px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:"16px",flexWrap:"wrap",borderColor:res?.status==="ok"?C.green:res?.status==="err"?C.red:C.border}}><div><p style={{color:C.textPri,marginBottom:"4px"}}>{item.title}</p><div style={{display:"flex",gap:"8px",alignItems:"center"}}><span style={{background:"rgba(147,51,234,0.2)",color:C.purple,padding:"2px 8px",fontSize:"0.62rem",fontFamily:"monospace"}}>{item.device}</span><AdultBadge/>{res&&<span style={{color:res.status==="ok"?C.green:"#ff8080",fontSize:"0.72rem"}}>{res.msg}</span>}</div></div><Btn onClick={()=>markAdult(item.title)} disabled={isLoading||res?.status==="ok"} variant={res?.status==="ok"?"success":"ghost"} style={{fontSize:"0.68rem"}}>{res?.status==="ok"?" Done":isLoading?"Updating…":"Mark 16+"}</Btn></Card>;})}
-    </div>
-    <Card style={{padding:"20px"}}><p style={eyebrow}>Mark Any Image by Title</p><div style={{display:"flex",gap:"8px",flexWrap:"wrap",alignItems:"flex-end"}}><div style={{flex:1,minWidth:"200px"}}><label style={lbl}>Search by title (partial match)</label><input value={titleInput} onChange={e=>setTitleInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&handleManual()} placeholder="e.g. Skull King" style={inp}/></div><Btn onClick={handleManual} disabled={manualLoading}>{manualLoading?"Updating…":"Mark 16+"}</Btn>{manualResult&&<span style={{color:manualResult.status==="ok"?C.green:"#ff8080",fontSize:"0.78rem"}}>{manualResult.msg}</span>}</div></Card>
-  </div>;
-}
-
-function BackdateTab({password}:{password:string}){
-  const[posts,setPosts]=useState<Post[]>([]);const[loading,setLoading]=useState(true);const[saving,setSaving]=useState(false);const[message,setMessage]=useState<{type:"ok"|"err";text:string}|null>(null);const[dates,setDates]=useState<Record<string,string>>({});const[thumbEditing,setThumbEditing]=useState<string|null>(null);const[thumbUrl,setThumbUrl]=useState("");const[thumbSaving,setThumbSaving]=useState(false);
-  function suggestDates(slugList:string[]){const start=new Date("2026-03-10T10:00:00Z"),end=new Date("2026-03-26T18:00:00Z");const range=end.getTime()-start.getTime();const step=slugList.length>1?range/(slugList.length-1):0;const map:Record<string,string>={};slugList.forEach((slug,i)=>{const d=new Date(start.getTime()+step*i);map[slug]=d.toISOString().slice(0,16);});return map;}
-  useEffect(()=>{async function load(){setLoading(true);try{const res=await fetch("/api/hw-admin/blogs",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();const postList:Post[]=j.posts??[];setPosts(postList);setDates(suggestDates(postList.map(p=>p.slug)));}}catch{}setLoading(false);}load();},[password]);
- async function handleSaveThumb(slug:string){setThumbSaving(true);try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({slug,featuredImage:thumbUrl.trim()||null})});if(res.ok){setPosts(prev=>prev.map(p=>p.slug===slug?{...p,featuredImage:thumbUrl.trim()||null}:p));setMessage({type:"ok",text:` Thumbnail saved for "${slug}"`});setThumbEditing(null);setThumbUrl("");}else{const j=await res.json();setMessage({type:"err",text:j.error??"Failed."});}}catch{setMessage({type:"err",text:"Network error."});}setThumbSaving(false);}
- async function handleApplyAll(){setSaving(true);setMessage(null);const updates=posts.map(p=>({slug:p.slug,createdAt:new Date(dates[p.slug]??p.createdAt).toISOString()}));try{const res=await fetch("/api/hw-admin/blogs",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({updates})});const json=await res.json();if(res.ok||res.status===207){const failed=(json.results??[]).filter((r:{ok:boolean})=>!r.ok);setMessage(failed.length===0?{type:"ok",text:` All ${updates.length} posts backdated!`}:{type:"err",text:` ${failed.length} failed.`});}else setMessage({type:"err",text:json.error??"Failed."});}catch{setMessage({type:"err",text:"Network error."});}setSaving(false);}
-  if(loading)return<p style={{color:C.textSec}}>Loading posts…</p>;
-  return<div>
- <Card style={{padding:"14px 18px",marginBottom:"24px",borderColor:"rgba(255,46,158,0.4)",background:"rgba(255,46,158,0.06)"}}><p style={{color:C.gold,fontSize:"0.78rem",marginBottom:"4px"}}> Backdate Blog Posts</p><p style={{color:C.textSec,fontSize:"0.72rem",lineHeight:1.6}}>Spread posts over the last few weeks. Pre-filled: <strong style={{color:C.textPri}}>March 10 → March 26</strong>.</p></Card>
- {posts.length===0?<p style={{color:C.textSec}}>No blog posts found.</p>:<><div style={{display:"flex",gap:"12px",marginBottom:"20px",flexWrap:"wrap"}}><Btn onClick={handleApplyAll} disabled={saving}>{saving?"Saving…":` Apply All ${posts.length} Dates`}</Btn><Btn onClick={()=>setDates(suggestDates(posts.map(p=>p.slug)))} variant="ghost">↺ Reset</Btn></div><Msg msg={message}/><div style={{display:"flex",flexDirection:"column",gap:"8px"}}>{posts.map((p,i)=><Card key={p.slug} style={{padding:"14px 16px"}}><div style={{display:"flex",alignItems:"center",gap:"16px",flexWrap:"wrap"}}><span style={{color:C.textMut,fontSize:"0.65rem",minWidth:"20px"}}>#{i+1}</span><div style={{flex:1,minWidth:0}}><p style={{color:C.textPri,fontSize:"0.85rem",marginBottom:"2px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.title}</p><code style={{color:C.textMut,fontSize:"0.65rem"}}>/blog/{p.slug}</code></div><input type="datetime-local" value={dates[p.slug]??""} onChange={e=>setDates(prev=>({...prev,[p.slug]:e.target.value}))} style={{...inp,maxWidth:"200px",fontSize:"0.75rem",color:C.gold}}/><button onClick={()=>{setThumbEditing(thumbEditing===p.slug?null:p.slug);setThumbUrl(p.featuredImage??"");}} style={{background:"transparent",border:`1px solid ${C.border}`,color:C.textMut,padding:"6px 12px",cursor:"pointer",fontSize:"0.65rem",fontFamily:"monospace"}}> Thumb</button></div>{thumbEditing===p.slug&&<div style={{marginTop:"12px",display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap"}}><input value={thumbUrl} onChange={e=>setThumbUrl(e.target.value)} placeholder="https://..." style={{...inp,flex:1,fontSize:"0.75rem"}}/><Btn onClick={()=>handleSaveThumb(p.slug)} disabled={thumbSaving} style={{fontSize:"0.68rem",padding:"8px 14px"}}>{thumbSaving?"…":"Save"}</Btn></div>}</Card>)}</div></>}
-  </div>;
-}
-
-function LivePreviewTab(){
-  const[activeUrl,setActiveUrl]=useState("/blog");const[customUrl,setCustomUrl]=useState("");const iframeRef=useRef<HTMLIFrameElement>(null);
-  const QUICK_LINKS=[{label:"Home",url:"/"},{label:"Blog",url:"/blog"},{label:"iPhone",url:"/iphone"},{label:"Android",url:"/android"},{label:"PC",url:"/pc"},{label:"Collections",url:"/collections"},{label:"About",url:"/about"},{label:"FAQ",url:"/faq"},{label:"Contact",url:"/contact"},{label:"Tools",url:"/tools"}];
-  function navigate(url:string){const full=url.startsWith("http")?url:`${SITE_URL}${url}`;setActiveUrl(url);if(iframeRef.current)iframeRef.current.src=full;}
-  return<div>
- <Card style={{padding:"14px 18px",marginBottom:"16px",borderColor:C.red}}><strong style={{color:C.gold}}> Live Site Preview</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Browse your live site in-panel.</span></Card>
-    <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"12px"}}>{QUICK_LINKS.map(({label,url})=><button key={url} onClick={()=>navigate(url)} style={{background:activeUrl===url?C.red:"transparent",border:`1px solid ${activeUrl===url?C.red:C.border}`,color:activeUrl===url?C.white:C.textSec,padding:"5px 12px",cursor:"pointer",fontSize:"0.68rem",fontFamily:"monospace"}}>{label}</button>)}</div>
-    <div style={{display:"flex",gap:"8px",marginBottom:"14px"}}><input value={customUrl} onChange={e=>setCustomUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&navigate(customUrl)} placeholder="/blog/your-slug or full URL" style={{...inp,flex:1}}/><Btn onClick={()=>navigate(customUrl||"/blog")}>Go →</Btn><a href={`${SITE_URL}${activeUrl.startsWith("/")?activeUrl:"/"+activeUrl}`} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",background:"transparent",border:`1px solid ${C.border}`,color:C.textSec,padding:"10px 14px",textDecoration:"none",fontSize:"0.7rem",fontFamily:"monospace"}}>↗</a></div>
-    <div style={{border:`1px solid ${C.border}`,overflow:"hidden"}}><iframe ref={iframeRef} src={`${SITE_URL}/blog`} style={{width:"100%",height:"720px",border:"none",display:"block"}} title="Live site preview"/></div>
- <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"8px"}}> Some pages may block iframe embedding. Use ↗ to open in a new tab.</p>
   </div>;
 }
 
@@ -1062,312 +887,6 @@ function CollectionsTab({password}:{password:string}){
 const DISTRICTS_LIST=[{id:"classic",tag:"classic-district",label:"The Classic District",emoji:"",desc:"Old houses, vintage portraits, Victorian furniture.",accent:"#8B6914"},{id:"city",tag:"city-center",label:"The City Center",emoji:"",desc:"Rainy streets, dark skyscrapers, neon signs.",accent:"#1a6ecf"},{id:"bone",tag:"bone-street",label:"Bone Street",emoji:"",desc:"Skulls, skeletons & anatomical art.",accent:"#c0c0c0"},{id:"nature",tag:"nature-trail",label:"The Nature Trail",emoji:"",desc:"Dark forests, fog, dead trees.",accent:"#2d6a4f"},{id:"minimal",tag:"minimalist-row",label:"Minimalist Row",emoji:"◼",desc:"AMOLED blacks & thin lines.",accent:"#555555"},{id:"character",tag:"character-ward",label:"The Character Ward",emoji:"",desc:"Hooded figures, masks, shadow people.",accent:"#8b2fd9"}] as const;
 type DistrictId=typeof DISTRICTS_LIST[number]["id"];
 interface DistrictImg{id:string;title:string|null;slug:string;r2Key:string;tags:string[];}
-function DistrictsTab({password}:{password:string}){
-  const[activeId,setActiveId]=useState<DistrictId>("classic");
-  const[counts,setCounts]=useState<Record<string,number>>({});
-  const[images,setImages]=useState<DistrictImg[]>([]);
-  const[loading,setLoading]=useState(false);
-  const[selected,setSelected]=useState<Set<string>>(new Set());
-  const[uploadMsg,setUploadMsg]=useState<{type:"ok"|"err";text:string}|null>(null);
-  const[removing,setRemoving]=useState(false);
-  const[districtDeviceType,setDistrictDeviceType]=useState<"IPHONE"|"ANDROID"|"PC"|"">("IPHONE");
-  const fileRef=useRef<HTMLInputElement>(null);
-  const r2Base=process.env.NEXT_PUBLIC_R2_PUBLIC_URL??"";
-  const active=DISTRICTS_LIST.find(d=>d.id===activeId)!;
-
-  const load=useCallback(async(d:typeof DISTRICTS_LIST[number])=>{
-    setLoading(true);setImages([]);
-    try{const res=await fetch(`/api/admin/districts?tag=${encodeURIComponent(d.tag)}&limit=50`,{headers:{"x-admin-password":password}});
-      if(res.ok){const j=await res.json();setImages(j.images??[]);setCounts((prev:Record<string,number>)=>({...prev,[d.id]:j.total??0}));}}
-    catch{}setLoading(false);
-  },[password]);
-
-  useEffect(()=>{load(active);setSelected(new Set());},[active,load]);
-
-  async function handleUpload(e:React.ChangeEvent<HTMLInputElement>){
-    const files=e.target.files;if(!files||files.length===0)return;
-    setUploadMsg({type:"ok",text:"Uploading..."});
-    const form=new FormData();
-    Array.from(files).forEach(f=>form.append("files",f));
-    form.append("tags",active.tag);form.append("districtId",active.id);if(districtDeviceType)form.append("deviceType",districtDeviceType);
-    try{const res=await fetch("/api/admin/districts/upload",{method:"POST",headers:{"x-admin-password":password},body:form});
-      if(!res.ok)throw new Error((await res.json()).message??"Upload failed");
-      const j=await res.json();setUploadMsg({type:"ok",text:`Uploaded ${j.count} image(s)`});await load(active);}
-    catch(err:unknown){setUploadMsg({type:"err",text:err instanceof Error?err.message:"Upload failed"});}
-    if(fileRef.current)fileRef.current.value="";
-    setTimeout(()=>setUploadMsg(null),4000);
-  }
-
-  async function handleRemove(){
-    if(selected.size===0||!confirm(`Remove ${selected.size} image(s) from ${active.label}?`))return;
-    setRemoving(true);
-    try{await fetch("/api/admin/districts/untag",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({imageIds:Array.from(selected),tag:active.tag})});
-      setSelected(new Set());await load(active);}
-    catch{}setRemoving(false);
-  }
-
-  const toggle=(id:string)=>setSelected(prev=>{const n=new Set(prev);n.has(id)?n.delete(id):n.add(id);return n;});
-
-  return <div style={{display:"grid",gridTemplateColumns:"220px 1fr",gap:"20px",alignItems:"start"}}>
-    <div style={{background:"#0d0d12",border:`1px solid ${C.border}`,borderRadius:"10px",overflow:"hidden",position:"sticky",top:"1rem"}}>
-      <p style={{color:C.textMut,fontSize:"0.65rem",fontWeight:700,textTransform:"uppercase",letterSpacing:"0.1em",padding:"10px 14px 6px",margin:0}}>The 6 Districts</p>
-      {DISTRICTS_LIST.map(d=>{
-        const isActive=d.id===activeId;
-        return <button key={d.id} onClick={()=>setActiveId(d.id)} style={{width:"100%",display:"flex",alignItems:"center",gap:"8px",padding:"9px 14px",background:isActive?"rgba(139,47,217,0.15)":"transparent",border:"none",borderLeft:`3px solid ${isActive?d.accent:"transparent"}`,cursor:"pointer",textAlign:"left",transition:"all 0.15s"}}>
-          <span style={{fontSize:"1.1rem",flexShrink:0}}>{d.emoji}</span>
-          <div style={{flex:1,minWidth:0}}>
-            <p style={{color:isActive?C.textPri:C.textSec,fontSize:"0.76rem",fontWeight:isActive?600:400,margin:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{d.label}</p>
-            <p style={{color:C.textMut,fontSize:"0.62rem",fontFamily:"monospace",margin:0}}>#{d.tag}</p>
-          </div>
-          <span style={{fontSize:"0.7rem",fontWeight:700,color:d.accent,background:`${d.accent}22`,padding:"1px 6px",borderRadius:"9px",flexShrink:0}}>{counts[d.id]??"–"}</span>
-        </button>;
-      })}
-    </div>
-    <div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
-      <Card style={{padding:"16px 20px",borderTop:`3px solid ${active.accent}`}}>
-        <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"8px"}}>
-          <span style={{fontSize:"2rem"}}>{active.emoji}</span>
-          <div><p style={{color:C.textPri,fontWeight:700,fontSize:"1.1rem",margin:0}}>{active.label}</p><p style={{color:C.textSec,fontSize:"0.8rem",margin:0}}>{active.desc}</p></div>
-        </div>
-        <code style={{color:active.accent,fontSize:"0.72rem",background:"#0d0d12",padding:"2px 8px",borderRadius:"4px",border:`1px solid ${C.border}`}}>tag: {active.tag}</code>
-        <span style={{color:C.textMut,fontSize:"0.72rem",marginLeft:"12px"}}>{counts[active.id]??0} images</span>
-      </Card>
-      <Card style={{padding:"16px",border:`2px dashed ${C.border}`}}>
-        <div style={{display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
- <span style={{fontSize:"1.6rem"}}></span>
-          <div style={{flex:1,color:C.textSec,fontSize:"0.82rem",lineHeight:1.6}}><strong style={{color:C.textPri}}>Drop images here</strong> or click Choose Files<br/><small>PNG · JPEG · WEBP · Max 20MB · Auto-tagged as <code style={{color:C.purple}}>{active.tag}</code></small></div>
-          <select value={districtDeviceType} onChange={e=>setDistrictDeviceType(e.target.value as "IPHONE"|"ANDROID"|"PC"|"")} style={{background:"#1a1020",border:`1px solid ${C.border}`,color:C.textPri,padding:"7px 10px",borderRadius:"6px",fontSize:"0.76rem",cursor:"pointer"}}><option value="">No Device</option><option value="IPHONE">iPhone</option><option value="ANDROID">Android</option><option value="PC">PC</option></select>
-          <label style={{background:C.purple,color:"#fff",padding:"8px 16px",borderRadius:"6px",cursor:"pointer",fontSize:"0.78rem",fontWeight:600,display:"inline-block"}} htmlFor="district-upload-inline">Choose Files</label>
-          <input id="district-upload-inline" type="file" accept="image/*" multiple ref={fileRef} onChange={handleUpload} style={{display:"none"}}/>
-        </div>
-        {uploadMsg&&<p style={{marginTop:"10px",padding:"6px 12px",borderRadius:"6px",fontSize:"0.8rem",background:uploadMsg.type==="ok"?"#0f2a1a":"#2a0f0f",color:uploadMsg.type==="ok"?"#4ade80":"#f87171",border:`1px solid ${uploadMsg.type==="ok"?"#166534":"#991b1b"}`}}>{uploadMsg.text}</p>}
-      </Card>
-      {selected.size>0&&<div style={{display:"flex",alignItems:"center",gap:"10px",background:"#1a1205",border:`1px solid #4a3200`,borderRadius:"8px",padding:"8px 14px",fontSize:"0.8rem",color:"#c0a000",flexWrap:"wrap"}}>
-        <span>{selected.size} selected</span>
-        <Btn onClick={handleRemove} disabled={removing}>{removing?"Removing...":"Remove from district"}</Btn>
-        <Btn onClick={()=>setSelected(new Set())}>Deselect all</Btn>
-      </div>}
-      {loading
-        ?<p style={{color:C.textSec,padding:"2rem",textAlign:"center",fontSize:"0.85rem"}}>Loading district images…</p>
-        :images.length>0
-          ?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:"12px"}}>
-            {images.map(img=>{
-              const isSel=selected.has(img.id);
-              return <div key={img.id} onClick={()=>toggle(img.id)} style={{background:"#111",border:`2px solid ${isSel?"#8b2fd9":"#1e1e1e"}`,borderRadius:"8px",overflow:"hidden",cursor:"pointer",position:"relative",boxShadow:isSel?"0 0 0 2px #8b2fd955":"none",transition:"border-color 0.15s"}}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${r2Base}/${img.r2Key}`} alt={img.title??img.slug} loading="lazy" style={{width:"100%",aspectRatio:"3/4",objectFit:"cover",display:"block"}}/>
- <div style={{position:"absolute",top:"6px",right:"6px",width:"22px",height:"22px",borderRadius:"50%",border:"2px solid #fff",background:isSel?"#8b2fd9":"rgba(0,0,0,0.6)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.7rem",color:"#fff",fontWeight:700}}>{isSel?"":""}</div>
-                <div style={{padding:"6px 8px"}}><p style={{color:C.textSec,fontSize:"0.7rem",margin:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{img.title??img.slug}</p></div>
-              </div>;
-            })}
-          </div>
-          :<div style={{textAlign:"center",padding:"3rem",background:"#0d0d12",border:`1px dashed ${C.border}`,borderRadius:"10px"}}>
-            <div style={{fontSize:"2.5rem",marginBottom:"12px"}}>{active.emoji}</div>
-            <p style={{color:C.textSec,fontSize:"0.9rem",fontWeight:600,margin:"0 0 6px"}}>This district is empty</p>
-            <p style={{color:C.textMut,fontSize:"0.8rem",margin:0}}>Upload images above — they will be auto-tagged <code style={{color:C.purple}}>{active.tag}</code></p>
-          </div>}
-    </div>
-  </div>;
-}
-
-function BulkAiTab({password}:{password:string}){
-  const[collections,setCollections]=useState<CollectionRecord[]>([]);const[loadingColls,setLoadingColls]=useState(true);const[selectedColl,setSelectedColl]=useState<CollectionRecord|null>(null);const[images,setImages]=useState<ImageRecord[]>([]);const[loadingImgs,setLoadingImgs]=useState(false);const[statuses,setStatuses]=useState<Record<string,{state:"idle"|"running"|"done"|"err";msg?:string}>>({});const[running,setRunning]=useState(false);const[overallMsg,setOverallMsg]=useState<{type:"ok"|"err";text:string}|null>(null);const[search,setSearch]=useState("");const r2Base=process.env.NEXT_PUBLIC_R2_PUBLIC_URL??"";
-
-  useEffect(()=>{async function load(){setLoadingColls(true);try{const res=await fetch("/api/hw-admin/collections",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();setCollections(j.collections??[]);}}catch{}setLoadingColls(false);}load();},[password]);
-
-  async function loadCollectionImages(coll:CollectionRecord){setSelectedColl(coll);setLoadingImgs(true);setStatuses({});setOverallMsg(null);try{const res=await fetch(`/api/hw-admin/images?page=1&q=&collectionId=${coll.id}&limit=200`,{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();const imgs:ImageRecord[]=j.images??[];setImages(imgs);const init:Record<string,{state:"idle"}>={}; imgs.forEach(i=>{init[i.id]={state:"idle"};});setStatuses(init);}else{setImages([]);}}catch{setImages([]);}setLoadingImgs(false);}
-
-  async function runOnImage(img:ImageRecord):Promise<void>{
-    setStatuses(prev=>({...prev,[img.id]:{state:"running"}}));
-    try{
-      const imgUrl=r2Base?`${r2Base}/${img.r2Key}`:`/api/r2-proxy/${img.r2Key}`;
-      const{data,mediaType}=await urlToBase64(imgUrl);
-      const result=await analyzeImageWithClaude(data,mediaType,password);
-      const tags=result.tags;
-      const res=await fetch(`/api/hw-admin/images/${img.id}`,{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({title:result.title,description:result.htmlCode,altText:result.altText,metaDescription:result.metaDescription,tags})});
-      if(!res.ok)throw new Error("Save failed");
-      setStatuses(prev=>({...prev,[img.id]:{state:"done",msg:result.title}}));
-    }catch(err){setStatuses(prev=>({...prev,[img.id]:{state:"err",msg:(err as Error).message}}));}
-  }
-
-  async function handleRunAll(){
-    if(!images.length||running)return;
-    if(!confirm(`AI-regenerate title, description, alt text & tags for all ${images.length} images in "${selectedColl?.title}"?\n\nThis will overwrite existing data.`))return;
-    setRunning(true);setOverallMsg(null);
-    let done=0,failed=0;
-    for(const img of images){
-      await runOnImage(img);
-      await new Promise(r=>setTimeout(r,600));
-      const st=statuses[img.id]?.state;
-      if(st==="done")done++;else if(st==="err")failed++;
-    }
-    setRunning(false);
- setOverallMsg({type:failed===0?"ok":"err",text:failed===0?` All ${images.length} images updated!`:` ${images.length-failed} updated, ${failed} failed.`});
-  }
-
-  async function handleRunOne(img:ImageRecord){await runOnImage(img);}
-
-  const filtered=collections.filter(c=>!search||c.title.toLowerCase().includes(search.toLowerCase())||c.slug.includes(search.toLowerCase()));
-  const doneCount=Object.values(statuses).filter(s=>s.state==="done").length;
-  const errCount=Object.values(statuses).filter(s=>s.state==="err").length;
-  const runningCount=Object.values(statuses).filter(s=>s.state==="running").length;
-  const thumbUrl=(key:string)=>r2Base?`${r2Base}/${key}`:`/api/r2-proxy/${key}`;
-
-  return<div style={{display:"grid",gridTemplateColumns:"280px 1fr",gap:"24px",alignItems:"start"}}>
-    <div><Card style={{padding:"0",overflow:"hidden"}}>
-      <div style={{padding:"12px 14px",borderBottom:`1px solid ${C.border}`}}>
-        <p style={{...eyebrow,marginBottom:"8px"}}>Select Collection</p>
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search…" style={{...inp,fontSize:"0.78rem"}}/>
-      </div>
-      {loadingColls?<p style={{color:C.textSec,padding:"16px",fontSize:"0.8rem"}}>Loading…</p>:
-        <div style={{maxHeight:"70vh",overflowY:"auto"}}>
-          {filtered.map(c=>{const active=selectedColl?.slug===c.slug;return<button key={c.slug} onClick={()=>loadCollectionImages(c)} style={{display:"flex",alignItems:"center",gap:"10px",width:"100%",padding:"10px 14px",background:active?"rgba(255,46,158,0.15)":"transparent",border:"none",borderBottom:`1px solid ${C.border}`,borderLeft:`3px solid ${active?C.red:"transparent"}`,cursor:"pointer",textAlign:"left"}}>
-            <div style={{flex:1,minWidth:0}}>
-              <p style={{color:active?C.textPri:C.textSec,fontSize:"0.78rem",fontWeight:active?600:400,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.title}</p>
-              <p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"2px"}}>{c._count.images} images</p>
-            </div>
-          </button>;})}
-        </div>}
-    </Card></div>
-    {!selectedColl?<Card style={{padding:"48px",textAlign:"center"}}><p style={{color:C.textMut,fontSize:"0.85rem"}}>← Pick a collection to bulk-update its images with AI</p></Card>:
-    <div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"12px"}}>
-        <div>
-          <p style={{color:C.red,fontSize:"0.6rem",letterSpacing:"0.2em",textTransform:"uppercase",marginBottom:"4px"}}>Bulk AI Update</p>
-          <p style={{color:C.gold,fontSize:"1rem",fontWeight:500}}>{selectedColl.title}</p>
-          <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"4px"}}>{images.length} images · {doneCount} done · {errCount} errors {runningCount>0?`· ${runningCount} running…`:""}</p>
-        </div>
- <Btn onClick={handleRunAll} disabled={running||loadingImgs||images.length===0} style={{background:running?"rgba(255,46,158,0.4)":C.red}}>{running?`⏳ Running (${doneCount}/${images.length})…`:` AI Update All ${images.length} Images`}</Btn>
-      </div>
-      <Card style={{padding:"14px 16px",borderColor:"rgba(255,210,63,0.3)",background:"rgba(255,210,63,0.05)"}}>
- <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}> What this does</p>
-        <p style={{color:C.textSec,fontSize:"0.68rem",lineHeight:1.7}}>GLM Vision analyses each image and <strong style={{color:C.textPri}}>overwrites</strong> the title, description (~200 words), alt text (130–150 chars), meta description, and tags. It processes them one by one with a short delay. This cannot be undone — use with care.</p>
-      </Card>
-      <Msg msg={overallMsg}/>
-      {loadingImgs?<p style={{color:C.textSec,textAlign:"center",padding:"40px"}}>Loading images…</p>:images.length===0?<Card style={{padding:"32px",textAlign:"center"}}><p style={{color:C.textMut}}>No images found in this collection.</p></Card>:
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:"12px"}}>
-        {images.map(img=>{
-          const st=statuses[img.id]??{state:"idle"};
-          const borderColor=st.state==="done"?C.green:st.state==="err"?C.red:st.state==="running"?C.gold:C.border;
-          return<div key={img.id} style={{border:`1px solid ${borderColor}`,background:C.surface,transition:"border-color 0.3s"}}>
-            <div style={{position:"relative",aspectRatio:"9/16",background:"#180b2c",overflow:"hidden"}}>
-              <img src={thumbUrl(img.r2Key)} alt={img.title} style={{width:"100%",height:"100%",objectFit:"cover",display:"block",opacity:st.state==="running"?0.5:1,transition:"opacity 0.3s"}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
- {st.state==="running"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.5)",fontSize:"1.4rem"}}></div>}
- {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",fontSize:"1.4rem"}}></div>}
- {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.25)",fontSize:"1.4rem"}}></div>}
-            </div>
-            <div style={{padding:"8px"}}>
- <p style={{color:st.state==="done"?C.green:st.state==="err"?"#ff8080":C.textPri,fontSize:"0.65rem",fontWeight:600,lineHeight:1.3,wordBreak:"break-word",marginBottom:"6px"}}>{st.state==="done"?st.msg:st.state==="err"?` ${st.msg}`:img.title}</p>
- {st.state==="idle"&&<button onClick={()=>handleRunOne(img)} style={{width:"100%",background:"rgba(147,51,234,0.1)",border:`1px solid ${C.border}`,color:C.textSec,padding:"5px",cursor:"pointer",fontSize:"0.58rem",fontFamily:"monospace"}}> AI Update</button>}
-            </div>
-          </div>;
-        })}
-      </div>}
-    </div>}
-  </div>;
-}
-
-function HighResUploadTab({password}:{password:string}){
-  const[collections,setCollections]=useState<CollectionRecord[]>([]);const[loadingColls,setLoadingColls]=useState(true);const[selectedColl,setSelectedColl]=useState<CollectionRecord|null>(null);const[images,setImages]=useState<ImageRecord[]>([]);const[loadingImgs,setLoadingImgs]=useState(false);const[search,setSearch]=useState("");const[uploadStates,setUploadStates]=useState<Record<string,{state:"idle"|"uploading"|"done"|"err";msg?:string}>>({});const[overallMsg,setOverallMsg]=useState<{type:"ok"|"err";text:string}|null>(null);const r2Base=process.env.NEXT_PUBLIC_R2_PUBLIC_URL??"";
-
-  useEffect(()=>{async function load(){setLoadingColls(true);try{const res=await fetch("/api/hw-admin/collections",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();const filtered=(j.collections??[]).filter((c:CollectionRecord)=>{const cat=c.category?.toLowerCase()??"";return cat.includes("iphone")||cat.includes("android")||cat.includes("mobile")||cat.includes("phone");});setCollections(filtered.length>0?filtered:j.collections??[]);}}catch{}setLoadingColls(false);}load();},[password]);
-
-  async function loadCollectionImages(coll:CollectionRecord){setSelectedColl(coll);setImages([]);setLoadingImgs(true);setUploadStates({});setOverallMsg(null);try{const res=await fetch(`/api/hw-admin/images?collectionId=${coll.id}&limit=500`,{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();const imgs:ImageRecord[]=j.images??[];setImages(imgs);const init:Record<string,{state:"idle"}>={}; imgs.forEach(i=>{init[i.id]={state:"idle"};});setUploadStates(init);}}catch{}setLoadingImgs(false);}
-
-  async function handleFileUpload(img:ImageRecord,file:File){
-    setUploadStates(prev=>({...prev,[img.id]:{state:"uploading"}}));
-    try{
-      const form=new FormData();
-      form.append("imageId",img.id);
-      form.append("slug",img.slug);
-      form.append("file",file);
-      const res=await fetch("/api/hw-admin/upload-highres",{method:"POST",headers:{"x-admin-password":password},body:form});
-      const j=await res.json();
-      if(res.ok){setUploadStates(prev=>({...prev,[img.id]:{state:"done",msg:j.highResKey}}));setImages(prev=>prev.map(i=>i.id===img.id?{...i,highResKey:j.highResKey}:i));}
-      else{setUploadStates(prev=>({...prev,[img.id]:{state:"err",msg:j.error??"Upload failed"}}));}
-    }catch(err){setUploadStates(prev=>({...prev,[img.id]:{state:"err",msg:(err as Error).message}}));}
-  }
-
-  const filtered=collections.filter(c=>!search||c.title.toLowerCase().includes(search.toLowerCase())||c.slug.includes(search.toLowerCase()));
-  const doneCount=Object.values(uploadStates).filter(s=>s.state==="done").length;
-  const errCount=Object.values(uploadStates).filter(s=>s.state==="err").length;
-  const thumbUrl=(key:string)=>r2Base?`${r2Base}/${key}`:`/api/r2-proxy/${key}`;
-  const has4k=(img:ImageRecord)=>img.highResKey?.includes("-4k");
-
-  return<div style={{display:"grid",gridTemplateColumns:"280px 1fr",gap:"24px",alignItems:"start"}}>
-    <div><Card style={{padding:"0",overflow:"hidden"}}>
-      <div style={{padding:"12px 14px",borderBottom:`1px solid ${C.border}`}}>
-        <p style={{...eyebrow,marginBottom:"8px"}}>Collections</p>
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search…" style={{...inp,fontSize:"0.78rem"}}/>
-      </div>
-      {loadingColls?<p style={{color:C.textSec,padding:"16px",fontSize:"0.8rem"}}>Loading…</p>:
-        <div style={{maxHeight:"70vh",overflowY:"auto"}}>
-          {filtered.length===0&&<p style={{color:C.textMut,padding:"16px",fontSize:"0.75rem"}}>No collections found.</p>}
-          {filtered.map(c=>{const active=selectedColl?.slug===c.slug;return<button key={c.slug} onClick={()=>loadCollectionImages(c)} style={{display:"flex",alignItems:"center",gap:"10px",width:"100%",padding:"10px 14px",background:active?"rgba(255,46,158,0.15)":"transparent",border:"none",borderBottom:`1px solid ${C.border}`,borderLeft:`3px solid ${active?C.red:"transparent"}`,cursor:"pointer",textAlign:"left"}}>
-            <div style={{flex:1,minWidth:0}}>
-              <p style={{color:active?C.textPri:C.textSec,fontSize:"0.78rem",fontWeight:active?600:400,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.title}</p>
-              <p style={{color:C.textMut,fontSize:"0.6rem",marginTop:"2px"}}>{c._count.images} images · {c.category}</p>
-            </div>
-          </button>;})}
-        </div>}
-    </Card></div>
-    {!selectedColl
-      ?<Card style={{padding:"48px",textAlign:"center"}}>
- <p style={{fontSize:"2rem",marginBottom:"12px"}}></p>
-        <p style={{color:C.textPri,fontSize:"0.9rem",marginBottom:"8px"}}>Upload 4K versions for existing images</p>
-        <p style={{color:C.textMut,fontSize:"0.72rem",lineHeight:1.7}}>← Pick a collection, then drop a 4K file onto each image card.<br/>The upscaled version gets stored in R2 and users will download it instead of the thumbnail.</p>
-      </Card>
-      :<div style={{display:"flex",flexDirection:"column",gap:"16px"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"12px"}}>
-          <div>
-            <p style={{color:C.red,fontSize:"0.6rem",letterSpacing:"0.2em",textTransform:"uppercase",marginBottom:"4px"}}>4K Upload</p>
-            <p style={{color:C.gold,fontSize:"1rem",fontWeight:500}}>{selectedColl.title}</p>
-            <p style={{color:C.textMut,fontSize:"0.65rem",marginTop:"4px"}}>{images.length} images · <span style={{color:C.green}}>{doneCount} uploaded this session</span>{errCount>0&&<span style={{color:C.red}}> · {errCount} errors</span>}</p>
-          </div>
-        </div>
-        <Card style={{padding:"14px 16px",borderColor:"rgba(255,210,63,0.3)",background:"rgba(255,210,63,0.04)"}}>
-          <p style={{color:C.gold,fontSize:"0.72rem",marginBottom:"4px"}}>ℹ How it works</p>
- <p style={{color:C.textSec,fontSize:"0.68rem",lineHeight:1.7}}>Drop or click a 4K file on any image card below. It uploads to <code style={{color:C.purple}}>high-res/{"{slug}"}/{"{slug}"}-4k.ext</code> on R2 and updates the database. Users downloading that wallpaper will now receive the 4K version via signed URL. Images already with a 4K file are marked <span style={{color:C.green}}> 4K</span>.</p>
-        </Card>
-        <Msg msg={overallMsg}/>
-        {loadingImgs
-          ?<p style={{color:C.textSec,textAlign:"center",padding:"40px"}}>Loading images…</p>
-          :images.length===0
-            ?<Card style={{padding:"32px",textAlign:"center"}}><p style={{color:C.textMut}}>No images found in this collection.</p></Card>
-            :<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(180px,1fr))",gap:"14px"}}>
-              {images.map(img=>{
-                const st=uploadStates[img.id]??{state:"idle"};
-                const already4k=has4k(img);
-                const borderColor=st.state==="done"?C.green:st.state==="err"?C.red:already4k?"rgba(74,222,128,0.4)":C.border;
-                return<div key={img.id} style={{border:`1px solid ${borderColor}`,background:C.surface,transition:"border-color 0.3s"}}>
-                  <div style={{position:"relative",aspectRatio:"9/16",background:"#180b2c",overflow:"hidden"}}>
-                    <img src={thumbUrl(img.r2Key)} alt={img.title} style={{width:"100%",height:"100%",objectFit:"cover",display:"block",opacity:st.state==="uploading"?0.4:1,transition:"opacity 0.3s"}} onError={e=>{(e.target as HTMLImageElement).style.display="none";}}/>
-                    {st.state==="uploading"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.6)",gap:"8px"}}><div style={{fontSize:"1.6rem"}}>⏳</div><p style={{color:C.gold,fontSize:"0.6rem",fontFamily:"monospace"}}>Uploading…</p></div>}
- {st.state==="done"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(74,222,128,0.25)",gap:"4px"}}><div style={{fontSize:"1.6rem"}}></div><p style={{color:C.green,fontSize:"0.6rem",fontFamily:"monospace"}}>Uploaded!</p></div>}
- {st.state==="err"&&<div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(255,46,158,0.35)",gap:"4px",padding:"8px"}}><div style={{fontSize:"1.4rem"}}></div><p style={{color:"#ff8080",fontSize:"0.58rem",fontFamily:"monospace",textAlign:"center",wordBreak:"break-word"}}>{st.msg}</p></div>}
- {(already4k||st.state==="done")&&<span style={{position:"absolute",top:"6px",right:"6px",background:"rgba(74,222,128,0.9)",color:"#fff",fontSize:"0.5rem",fontFamily:"monospace",fontWeight:900,padding:"2px 6px",letterSpacing:"0.05em"}}> 4K</span>}
-                    {img.deviceType&&<span style={{position:"absolute",top:"6px",left:"6px",background:"rgba(0,0,0,0.7)",color:C.gold,fontSize:"0.5rem",fontFamily:"monospace",padding:"2px 6px"}}>{img.deviceType}</span>}
-                  </div>
-                  <div style={{padding:"10px"}}>
-                    <p style={{color:C.textPri,fontSize:"0.7rem",fontWeight:600,lineHeight:1.3,marginBottom:"6px",wordBreak:"break-word"}}>{img.title}</p>
-                    <p style={{color:C.textMut,fontSize:"0.58rem",marginBottom:"8px",fontFamily:"monospace"}}>{img.slug}</p>
-                    <label style={{display:"block",border:`2px dashed ${st.state==="done"||already4k?C.green:C.border}`,padding:"10px 8px",textAlign:"center",cursor:st.state==="uploading"?"not-allowed":"pointer",background:st.state==="uploading"?"rgba(255,255,255,0.02)":"transparent",transition:"all 0.2s"}}>
-                      <input type="file" accept="image/*" style={{display:"none"}} disabled={st.state==="uploading"} onChange={e=>{const f=e.target.files?.[0];if(f)handleFileUpload(img,f);e.target.value="";}}/>
-                      <p style={{color:st.state==="done"||already4k?C.green:C.textSec,fontSize:"0.62rem",fontFamily:"monospace",lineHeight:1.5}}>
- {st.state==="uploading"?"Uploading…":st.state==="done"?" Replace 4K":already4k?" Has 4K — click to replace":" Drop 4K file here"}
-                      </p>
-                      {!already4k&&st.state==="idle"&&<p style={{color:C.textMut,fontSize:"0.55rem",marginTop:"3px"}}>JPG · PNG · WEBP</p>}
-                    </label>
-                  </div>
-                </div>;
-              })}
-            </div>
-        }
-      </div>
-    }
-  </div>;
-}
-
 function PinTab({password}:{password:string}){
   const DEVICES=["IPHONE","ANDROID","PC"] as const;
   type DeviceType=typeof DEVICES[number];
@@ -1471,43 +990,6 @@ function PinTab({password}:{password:string}){
         </div>)}
       </div>
     </Card>
-  </div>;
-}
-
-function NukeTab({password}:{password:string}){
-  const PHRASE="DELETE EVERYTHING";
-  const[input,setInput]=useState("");
-  const[nuking,setNuking]=useState(false);
-  const[result,setResult]=useState<{type:"ok"|"err";text:string}|null>(null);
-  const[armed,setArmed]=useState(false);
-
-  async function handleNuke(){
-    if(input!==PHRASE){setResult({type:"err",text:`Type exactly: ${PHRASE}`});return;}
- if(!armed){setArmed(true);setResult({type:"err",text:" Click NUKE again to confirm. This is irreversible."});return;}
-    setNuking(true);setResult(null);
-    try{
-      const res=await fetch("/api/hw-admin/nuke-all",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({confirmPhrase:PHRASE})});
-      const j=await res.json();
- if(res.ok){setResult({type:"ok",text:` Done. Deleted ${j.db.imagesDeleted} images, ${j.db.collectionsDeleted} collections, ${j.db.downloadsDeleted} downloads from DB. R2: ${j.r2.deleted} files deleted, ${j.r2.errors} errors.`});setArmed(false);setInput("");}
-      else setResult({type:"err",text:j.error??"Nuke failed."});
-    }catch{setResult({type:"err",text:"Network error."});}
-    setNuking(false);
-  }
-
-  return<div style={{maxWidth:"560px",display:"flex",flexDirection:"column",gap:"20px"}}>
-    <Card style={{padding:"20px",borderColor:C.red,background:"rgba(255,46,158,0.08)"}}>
- <p style={{color:C.red,fontSize:"0.85rem",fontWeight:600,marginBottom:"8px"}}> Nuke Everything</p>
-      <p style={{color:C.textSec,fontSize:"0.78rem",lineHeight:1.7}}>This permanently deletes <strong style={{color:C.textPri}}>all images, all collections, and all download records</strong> from the database, and wipes every file from R2 storage.</p>
- <p style={{color:C.red,fontSize:"0.72rem",marginTop:"8px",lineHeight:1.6}}> There is no undo. Back up your database before proceeding.</p>
-    </Card>
-    <Msg msg={result}/>
-    <Card style={{padding:"16px"}}>
-      <label style={lbl}>Type <code style={{color:C.red,background:"rgba(255,46,158,0.15)",padding:"2px 6px"}}>{PHRASE}</code> to unlock</label>
-      <input value={input} onChange={e=>{setInput(e.target.value);setArmed(false);}} placeholder={PHRASE} style={{...inp,borderColor:input===PHRASE?C.red:C.border,color:input===PHRASE?C.red:C.textPri}}/>
-    </Card>
-    <button onClick={handleNuke} disabled={nuking||input!==PHRASE} style={{padding:"14px 32px",background:input===PHRASE?"rgba(255,46,158,0.9)":"rgba(80,0,0,0.3)",border:`1px solid ${input===PHRASE?C.red:"rgba(80,0,0,0.5)"}`,color:input===PHRASE?C.white:"rgba(255,255,255,0.3)",cursor:input===PHRASE&&!nuking?"pointer":"not-allowed",fontSize:"0.85rem",fontFamily:"monospace",letterSpacing:"0.12em",fontWeight:700,transition:"all 0.2s"}}>
- {nuking?" NUKING…":armed?" CONFIRM — NUKE EVERYTHING":" NUKE EVERYTHING"}
-    </button>
   </div>;
 }
 
@@ -1968,437 +1450,64 @@ interface ResidentRecord {
   createdAt: string;
 }
 
-function ResidentsTab({ password }: { password: string }) {
-  const [residents, setResidents] = useState<ResidentRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
-  const [view, setView] = useState<"list" | "create" | "edit">("list");
-  const [selected, setSelected] = useState<ResidentRecord | null>(null);
-
-  // Create form state
-  const [cName, setCName] = useState("");
-  const [cSlug, setCSlug] = useState("");
-  const [cTagline, setCTagline] = useState("");
-  const [cStory, setCStory] = useState("");
-  const [cPersonality, setCPersonality] = useState("");
-  const [cOrder, setCOrder] = useState(0);
-  const [cSaving, setCsaving] = useState(false);
-
-  // Edit form state
-  const [eName, setEName] = useState("");
-  const [eTagline, setETagline] = useState("");
-  const [eStory, setEStory] = useState("");
-  const [ePersonality, setEPersonality] = useState("");
-  const [eOrder, setEOrder] = useState(0);
-  const [eSaving, setEsaving] = useState(false);
-  const [storyMode, setStoryMode] = useState<"html" | "preview">("html");
-  const [personalityMode, setPersonalityMode] = useState<"html" | "preview">("html");
-
-  // Portrait upload
-  const portraitRef = useRef<HTMLInputElement>(null);
-  const [portraitFile, setPortraitFile] = useState<File | null>(null);
-  const [portraitPreview, setPortraitPreview] = useState("");
-  const [portraitUploading, setPortraitUploading] = useState(false);
-
-  const R2_BASE = process.env.NEXT_PUBLIC_R2_PUBLIC_URL ?? "https://pub-ba82ea76f3604402b8760527cc87149c.r2.dev";
-
-  async function load() {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/hw-admin/residents", { headers: { "x-admin-password": password } });
-      if (res.ok) { const j = await res.json(); setResidents(j.residents ?? []); }
-    } catch { setMsg({ type: "err", text: "Failed to load residents." }); }
-    setLoading(false);
-  }
-
-  useEffect(() => { load(); }, []);
-
-  function openEdit(r: ResidentRecord) {
-    setSelected(r);
-    setEName(r.name);
-    setETagline(r.tagline);
-    setEStory(r.story);
-    setEPersonality(r.personality);
-    setEOrder(r.order);
-    setPortraitFile(null);
-    setPortraitPreview(r.portraitKey ? `${R2_BASE}/${r.portraitKey}` : "");
-    setStoryMode("html");
-    setPersonalityMode("html");
-    setMsg(null);
-    setView("edit");
-  }
-
-  function openCreate() {
-    setCName(""); setCSlug(""); setCTagline(""); setCStory(""); setCPersonality(""); setCOrder(residents.length);
-    setMsg(null);
-    setView("create");
-  }
-
-  function autoSlug(name: string) {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }
-
-  async function handleCreate() {
-    if (!cName.trim() || !cSlug.trim() || !cTagline.trim()) { setMsg({ type: "err", text: "Name, slug, and tagline are required." }); return; }
-    setCsaving(true); setMsg(null);
-    try {
-      const res = await fetch("/api/hw-admin/residents", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-password": password },
-        body: JSON.stringify({ slug: cSlug.trim(), name: cName.trim(), tagline: cTagline.trim(), story: cStory, personality: cPersonality, order: cOrder }),
-      });
-      const j = await res.json();
-      if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Failed." }); setCsaving(false); return; }
- setMsg({ type: "ok", text: ` Resident "${cName}" created. Now upload their portrait.` });
-      await load();
-      openEdit(j.resident);
-    } catch { setMsg({ type: "err", text: "Network error." }); }
-    setCsaving(false);
-  }
-
-  async function handleSaveEdit() {
-    if (!selected) return;
-    setEsaving(true); setMsg(null);
-    try {
-      const res = await fetch("/api/hw-admin/residents", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", "x-admin-password": password },
-        body: JSON.stringify({ slug: selected.slug, name: eName, tagline: eTagline, story: eStory, personality: ePersonality, order: eOrder }),
-      });
-      const j = await res.json();
-      if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Save failed." }); setEsaving(false); return; }
- setMsg({ type: "ok", text: ` Saved "${eName}"` });
-      setSelected(j.resident);
-      setResidents(prev => prev.map(r => r.slug === selected.slug ? j.resident : r));
-    } catch { setMsg({ type: "err", text: "Network error." }); }
-    setEsaving(false);
-  }
-
-  async function handleTogglePublish(r: ResidentRecord) {
-    const res = await fetch("/api/hw-admin/residents", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", "x-admin-password": password },
-      body: JSON.stringify({ slug: r.slug, isPublished: !r.isPublished }),
-    });
-    if (res.ok) {
-      const j = await res.json();
-      setResidents(prev => prev.map(x => x.slug === r.slug ? j.resident : x));
-      if (selected?.slug === r.slug) setSelected(j.resident);
-    }
-  }
-
-  async function handleDelete(r: ResidentRecord) {
-    if (!confirm(`Delete "${r.name}"? This cannot be undone.`)) return;
-    const res = await fetch("/api/hw-admin/residents", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json", "x-admin-password": password },
-      body: JSON.stringify({ slug: r.slug }),
-    });
- if (res.ok) { setMsg({ type: "ok", text: ` Deleted "${r.name}"` }); setView("list"); await load(); }
-    else setMsg({ type: "err", text: "Delete failed." });
-  }
-
-  async function handlePortraitUpload() {
-    if (!portraitFile || !selected) return;
-    setPortraitUploading(true); setMsg(null);
-    try {
-      const form = new FormData();
-      form.append("file", portraitFile);
-      form.append("slug", selected.slug);
-      const res = await fetch("/api/hw-admin/residents/upload-portrait", { method: "POST", headers: { "x-admin-password": password }, body: form });
-      const j = await res.json();
-      if (!res.ok) { setMsg({ type: "err", text: j.error ?? "Upload failed." }); setPortraitUploading(false); return; }
- setMsg({ type: "ok", text: " Portrait uploaded!"});
-      setPortraitPreview(j.url);
-      setPortraitFile(null);
-      if (portraitRef.current) portraitRef.current.value = "";
-      setResidents(prev => prev.map(r => r.slug === selected.slug ? { ...r, portraitKey: j.r2Key } : r));
-      setSelected(prev => prev ? { ...prev, portraitKey: j.r2Key } : prev);
-    } catch { setMsg({ type: "err", text: "Upload error." }); }
-    setPortraitUploading(false);
-  }
-
-  const TOOLBAR_TAGS = [
-    { label: "B",  wrap: ["<strong>", "</strong>"] },
-    { label: "I",  wrap: ["<em>", "</em>"] },
-    { label: "H2", wrap: ["<h2>", "</h2>"] },
-    { label: "H3", wrap: ["<h3>", "</h3>"] },
-    { label: "P",  wrap: ["<p>", "</p>"] },
-    { label: "UL", wrap: ["<ul>\n  <li>", "</li>\n</ul>"] },
-    { label: "LI", wrap: ["<li>", "</li>"] },
-    { label: "Red",  wrap: ['<span style="color:#ff2e9e">', "</span>"] },
-    { label: "Gold", wrap: ['<span style="color:#ffd23f">', "</span>"] },
-    { label: "BQ",   wrap: ['<blockquote style="border-left:3px solid #ff2e9e;padding:8px 16px;margin:12px 0;font-style:italic;">', "</blockquote>"] },
-    { label: "HR", wrap: ['<hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:20px 0;" />', ""] },
-    { label: "Dim", wrap: ['<span style="color:rgba(255,255,255,0.45)">', "</span>"] },
-  ];
-
-  function applyTag(id: string, val: string, setVal: (v: string) => void, open: string, close: string) {
-    const el = document.getElementById(id) as HTMLTextAreaElement | null;
-    if (!el) { setVal(val + open + close); return; }
-    const s = el.selectionStart, e = el.selectionEnd;
-    const selected = val.slice(s, e);
-    const next = val.slice(0, s) + open + selected + close + val.slice(e);
-    setVal(next);
-    setTimeout(() => { el.focus(); const pos = s + open.length + selected.length + close.length; el.setSelectionRange(pos, pos); }, 10);
-  }
-
-  function HtmlToolbar({ id, val, setVal }: { id: string; val: string; setVal: (v: string) => void }) {
-    return (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginBottom: "6px" }}>
-        {TOOLBAR_TAGS.map(({ label, wrap }) => (
-          <button key={label} type="button"
-            onClick={() => applyTag(id, val, setVal, wrap[0], wrap[1])}
-            style={{ background: "rgba(147,51,234,0.15)", border: `1px solid ${C.border}`, color: C.purple, padding: "3px 9px", cursor: "pointer", fontSize: "0.62rem", fontFamily: "monospace" }}>
-            {label}
-          </button>
-        ))}
+// ── Reports tab: visitor feedback, wired to /api/feedback (v16) ───────────────
+function FeedbackReportsTab({password}:{password:string}){
+  const[reports,setReports]=useState<{id:string;page:string;category:string;message:string;email:string|null;status:string;createdAt:string}[]>([]);
+  const[loading,setLoading]=useState(true);
+  const[msg,setMsg]=useState<{type:"ok"|"err";text:string}|null>(null);
+  const[filter,setFilter]=useState<"all"|"open"|"resolved"|"wont-fix">("all");
+  useEffect(()=>{load();/* eslint-disable-next-line react-hooks/exhaustive-deps */},[]);
+  async function load(){setLoading(true);try{const res=await fetch("/api/feedback",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();setReports(j.reports??[]);}else setMsg({type:"err",text:"Could not load reports."});}catch{setMsg({type:"err",text:"Network error."});}setLoading(false);}
+  async function setStatus(id:string,status:string){try{const res=await fetch("/api/feedback",{method:"PATCH",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({id,status})});if(res.ok){setReports(prev=>prev.map(r=>r.id===id?{...r,status}:r));setMsg({type:"ok",text:"Report updated."});}else setMsg({type:"err",text:"Update failed."});}catch{setMsg({type:"err",text:"Network error."});}}
+  const counts={open:reports.filter(r=>r.status==="open").length,resolved:reports.filter(r=>r.status==="resolved").length,wontfix:reports.filter(r=>r.status==="wont-fix").length};
+  const shown=filter==="all"?reports:reports.filter(r=>r.status===filter);
+  return<div>
+    <Card style={{padding:"14px 18px",marginBottom:"20px",borderColor:C.red}}><strong style={{color:C.gold}}>Reports</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>Visitor feedback from the on-site report widget — {counts.open} open · {counts.resolved} resolved · {counts.wontfix} won&apos;t fix</span></Card>
+    <Msg msg={msg}/>
+    <div style={{display:"flex",gap:"8px",marginBottom:"16px",flexWrap:"wrap"}}>{(["all","open","resolved","wont-fix"] as const).map(f=><Btn key={f} variant={filter===f?"primary":"ghost"} onClick={()=>setFilter(f)} style={{fontSize:"0.7rem",padding:"7px 14px"}}>{f==="all"?"All":f==="open"?`Open (${counts.open})`:f==="resolved"?`Resolved (${counts.resolved})`:`Won't fix (${counts.wontfix})`}</Btn>)}</div>
+    {loading&&<p style={{color:C.textMut,fontSize:"0.8rem"}}>Loading…</p>}
+    {!loading&&shown.length===0&&<Card style={{padding:"32px",textAlign:"center"}}><p style={{color:C.textMut}}>No reports in this view. When visitors tap the report button on the site, their feedback lands here.</p></Card>}
+    {shown.map(r=><Card key={r.id} style={{padding:"16px 18px",marginBottom:"12px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",gap:"12px",flexWrap:"wrap",marginBottom:"8px"}}>
+        <span style={{color:C.gold,fontSize:"0.72rem",fontFamily:"monospace"}}>{r.category||"general"} · {r.page}</span>
+        <span style={{color:C.textMut,fontSize:"0.68rem",fontFamily:"monospace"}}>{new Date(r.createdAt).toLocaleString()} · {r.status}</span>
       </div>
-    );
-  }
-
-  // ── RENDER ────────────────────────────────────────────────────────────────
-
-  if (loading) return <p style={{ color: C.textSec, padding: "40px 0", textAlign: "center" }}>Loading residents…</p>;
-
-  // LIST VIEW
-  if (view === "list") return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      <Msg msg={msg} />
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <p style={{ color: C.textSec, fontSize: "0.82rem" }}>{residents.length} residents in the haunted town</p>
-        <Btn onClick={openCreate}>+ New Resident</Btn>
+      <p style={{color:C.textPri,fontSize:"0.85rem",lineHeight:1.6,marginBottom:r.email?"6px":"10px",whiteSpace:"pre-wrap"}}>{r.message}</p>
+      {r.email&&<p style={{color:C.textSec,fontSize:"0.7rem",marginBottom:"10px"}}>Reply-to: {r.email}</p>}
+      <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
+        {r.status!=="resolved"&&<Btn onClick={()=>setStatus(r.id,"resolved")} variant="success" style={{fontSize:"0.68rem",padding:"6px 12px"}}>Mark resolved</Btn>}
+        {r.status!=="wont-fix"&&<Btn onClick={()=>setStatus(r.id,"wont-fix")} variant="ghost" style={{fontSize:"0.68rem",padding:"6px 12px"}}>Won&apos;t fix</Btn>}
+        {r.status!=="open"&&<Btn onClick={()=>setStatus(r.id,"open")} variant="ghost" style={{fontSize:"0.68rem",padding:"6px 12px"}}>Reopen</Btn>}
       </div>
-      {residents.length === 0
-        ? <Card style={{ padding: "48px", textAlign: "center" }}><p style={{ color: C.textMut }}>No residents yet. Create the first one.</p></Card>
-        : <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            {residents.map(r => (
-              <Card key={r.id} style={{ display: "flex", gap: "16px", alignItems: "center", padding: "14px 18px" }}>
-                {/* Portrait thumbnail */}
-                <div style={{ width: "44px", height: "78px", flexShrink: 0, background: "#150a2a", border: `1px solid ${C.border}`, overflow: "hidden", position: "relative" }}>
-                  {r.portraitKey
-                    ? <img src={`${R2_BASE}/${r.portraitKey}`} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    : <span style={{ color: C.textMut, fontSize: "0.6rem", position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>No portrait</span>}
-                </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ color: C.textPri, fontWeight: 600, marginBottom: "3px" }}>{r.name}</p>
-                  <p style={{ color: C.textSec, fontSize: "0.78rem", marginBottom: "4px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.tagline}</p>
-                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                    <span style={{ color: C.textMut, fontSize: "0.6rem" }}>/{r.slug}</span>
-                    <span style={{ background: r.isPublished ? "rgba(74,222,128,0.15)" : "rgba(255,255,255,0.05)", color: r.isPublished ? C.green : C.textMut, padding: "1px 7px", fontSize: "0.58rem", border: `1px solid ${r.isPublished ? C.green : C.border}` }}>
-                      {r.isPublished ? "LIVE" : "DRAFT"}
-                    </span>
-                    <span style={{ color: C.textMut, fontSize: "0.58rem" }}>order: {r.order}</span>
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
-                  <Btn variant="ghost" onClick={() => openEdit(r)}>Edit</Btn>
-                  <Btn variant={r.isPublished ? "danger" : "success"} onClick={() => handleTogglePublish(r)}>
-                    {r.isPublished ? "Unpublish" : "Publish"}
-                  </Btn>
-                </div>
-              </Card>
-            ))}
-          </div>
-      }
-    </div>
-  );
-
-  // CREATE VIEW
-  if (view === "create") return (
-    <div style={{ maxWidth: "720px", display: "flex", flexDirection: "column", gap: "20px" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-        <Btn variant="ghost" onClick={() => setView("list")}>← Back</Btn>
-        <h2 style={{ color: C.textPri, fontWeight: 400, fontSize: "1rem", margin: 0 }}>New Resident</h2>
-      </div>
-      <Msg msg={msg} />
-      <Card>
-        <p style={eyebrow}>Identity</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div>
-            <label style={lbl}>Name *</label>
-            <input style={inp} value={cName} onChange={e => { setCName(e.target.value); setCSlug(autoSlug(e.target.value)); }} placeholder="e.g. The Watcher" />
-          </div>
-          <div>
-            <label style={lbl}>Slug * (auto-filled, editable)</label>
-            <input style={inp} value={cSlug} onChange={e => setCSlug(e.target.value)} placeholder="the-watcher" />
-          </div>
-          <div>
-            <label style={lbl}>Tagline * — one-line trait shown on card</label>
-            <input style={inp} value={cTagline} onChange={e => setCTagline(e.target.value)} placeholder="e.g. She sees everything. She says nothing." />
-          </div>
-          <div>
-            <label style={lbl}>Sort Order</label>
-            <input style={{ ...inp, width: "120px" }} type="number" value={cOrder} onChange={e => setCOrder(Number(e.target.value))} />
-          </div>
-        </div>
-      </Card>
-      <Card>
-        <p style={eyebrow}>Story (HTML)</p>
-        <HtmlToolbar id="create-story" val={cStory} setVal={setCStory} />
-        <textarea id="create-story" style={{ ...inp, minHeight: "200px", resize: "vertical" }} value={cStory} onChange={e => setCStory(e.target.value)} placeholder="<p>The story of this resident…</p>" />
-      </Card>
-      <Card>
-        <p style={eyebrow}>Personality (HTML)</p>
-        <HtmlToolbar id="create-personality" val={cPersonality} setVal={setCPersonality} />
-        <textarea id="create-personality" style={{ ...inp, minHeight: "150px", resize: "vertical" }} value={cPersonality} onChange={e => setCPersonality(e.target.value)} placeholder="<p>Their personality traits…</p>" />
-      </Card>
-      <div style={{ display: "flex", gap: "12px" }}>
-        <Btn onClick={handleCreate} disabled={cSaving}>{cSaving ? "Creating…" : "Create Resident →"}</Btn>
-        <Btn variant="ghost" onClick={() => setView("list")}>Cancel</Btn>
-      </div>
-    </div>
-  );
-
-  // EDIT VIEW
-  if (view === "edit" && selected) return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
-        <Btn variant="ghost" onClick={() => setView("list")}>← Back</Btn>
-        <h2 style={{ color: C.textPri, fontWeight: 400, fontSize: "1rem", margin: 0 }}>Editing: {selected.name}</h2>
-        <span style={{ background: selected.isPublished ? "rgba(74,222,128,0.15)" : "rgba(255,255,255,0.05)", color: selected.isPublished ? C.green : C.textMut, padding: "2px 10px", fontSize: "0.6rem", border: `1px solid ${selected.isPublished ? C.green : C.border}` }}>
-          {selected.isPublished ? "LIVE" : "DRAFT"}
-        </span>
-        <a href={`/residents/${selected.slug}`} target="_blank" rel="noopener noreferrer" style={{ color: C.textMut, fontSize: "0.65rem", marginLeft: "auto" }}>↗ View page</a>
-      </div>
-      <Msg msg={msg} />
-
-      {/* Portrait Upload */}
-      <Card>
-        <p style={eyebrow}>Portrait — 9:16 ratio</p>
-        <div style={{ display: "flex", gap: "20px", alignItems: "flex-start", flexWrap: "wrap" }}>
-          <div style={{ width: "100px", height: "178px", background: "#150a2a", border: `1px solid ${C.border}`, overflow: "hidden", flexShrink: 0, position: "relative" }}>
-            {portraitPreview
-              ? <img src={portraitPreview} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              : <span style={{ color: C.textMut, fontSize: "0.6rem", position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "8px" }}>No portrait yet</span>}
-          </div>
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}>
-            <p style={{ color: C.textSec, fontSize: "0.78rem", lineHeight: 1.6 }}>Upload a 9:16 portrait image for this resident. JPG, PNG, or WEBP. This becomes their card background on <code style={{ color: C.purple }}>/residents</code> and the header on their own page.</p>
-            <input ref={portraitRef} type="file" accept="image/*" style={{ color: C.textSec, fontSize: "0.78rem" }}
-              onChange={e => {
-                const f = e.target.files?.[0];
-                if (f) { setPortraitFile(f); setPortraitPreview(URL.createObjectURL(f)); }
-              }} />
-            {portraitFile && (
-              <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <span style={{ color: C.textSec, fontSize: "0.72rem" }}>{portraitFile.name} ({(portraitFile.size / 1024 / 1024).toFixed(1)} MB)</span>
-                <Btn onClick={handlePortraitUpload} disabled={portraitUploading}>{portraitUploading ? "Uploading…" : "Upload Portrait"}</Btn>
-              </div>
-            )}
-          </div>
-        </div>
-      </Card>
-
-      {/* Identity */}
-      <Card>
-        <p style={eyebrow}>Identity</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div>
-            <label style={lbl}>Name</label>
-            <input style={inp} value={eName} onChange={e => setEName(e.target.value)} />
-          </div>
-          <div>
-            <label style={lbl}>Slug (read-only)</label>
-            <input style={{ ...inp, opacity: 0.5, cursor: "not-allowed" }} value={selected.slug} readOnly />
-          </div>
-          <div>
-            <label style={lbl}>Tagline — one-line shown on grid card</label>
-            <input style={inp} value={eTagline} onChange={e => setETagline(e.target.value)} />
-          </div>
-          <div>
-            <label style={lbl}>Sort Order</label>
-            <input style={{ ...inp, width: "120px" }} type="number" value={eOrder} onChange={e => setEOrder(Number(e.target.value))} />
-          </div>
-        </div>
-      </Card>
-
-      {/* Story HTML */}
-      <Card>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-          <p style={eyebrow}>Story</p>
-          <div style={{ display: "flex", gap: "6px" }}>
-            {(["html", "preview"] as const).map(m => (
-              <button key={m} type="button" onClick={() => setStoryMode(m)}
-                style={{ background: storyMode === m ? C.red : "transparent", border: `1px solid ${storyMode === m ? C.red : C.border}`, color: storyMode === m ? "#fff" : C.textSec, padding: "3px 12px", cursor: "pointer", fontSize: "0.62rem", fontFamily: "monospace", textTransform: "uppercase" }}>
-                {m}
-              </button>
-            ))}
-          </div>
-        </div>
-        {storyMode === "html"
-          ? <>
-              <HtmlToolbar id="edit-story" val={eStory} setVal={setEStory} />
-              <textarea id="edit-story" style={{ ...inp, minHeight: "300px", resize: "vertical" }} value={eStory} onChange={e => setEStory(e.target.value)} />
-            </>
-          : <div style={{ background: "#150a2a", border: `1px solid ${C.border}`, padding: "20px", minHeight: "200px", color: C.textPri, lineHeight: 1.8, fontSize: "0.9rem" }} dangerouslySetInnerHTML={{ __html: eStory || "<p style='color:rgba(255,255,255,0.3)'>Nothing written yet…</p>" }} />
-        }
-      </Card>
-
-      {/* Personality HTML */}
-      <Card>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-          <p style={eyebrow}>Personality</p>
-          <div style={{ display: "flex", gap: "6px" }}>
-            {(["html", "preview"] as const).map(m => (
-              <button key={m} type="button" onClick={() => setPersonalityMode(m)}
-                style={{ background: personalityMode === m ? C.red : "transparent", border: `1px solid ${personalityMode === m ? C.red : C.border}`, color: personalityMode === m ? "#fff" : C.textSec, padding: "3px 12px", cursor: "pointer", fontSize: "0.62rem", fontFamily: "monospace", textTransform: "uppercase" }}>
-                {m}
-              </button>
-            ))}
-          </div>
-        </div>
-        {personalityMode === "html"
-          ? <>
-              <HtmlToolbar id="edit-personality" val={ePersonality} setVal={setEPersonality} />
-              <textarea id="edit-personality" style={{ ...inp, minHeight: "200px", resize: "vertical" }} value={ePersonality} onChange={e => setEPersonality(e.target.value)} />
-            </>
-          : <div style={{ background: "#150a2a", border: `1px solid ${C.border}`, padding: "20px", minHeight: "150px", color: C.textPri, lineHeight: 1.8, fontSize: "0.9rem" }} dangerouslySetInnerHTML={{ __html: ePersonality || "<p style='color:rgba(255,255,255,0.3)'>Nothing written yet…</p>" }} />
-        }
-      </Card>
-
-      {/* Wallpapers — tag instructions */}
-      <Card style={{ borderColor: "rgba(255,210,63,0.3)", background: "rgba(255,210,63,0.04)" }}>
-        <p style={{ ...eyebrow, color: C.gold }}>Assigning Wallpapers to this Resident</p>
-        <p style={{ color: C.textSec, fontSize: "0.82rem", lineHeight: 1.7, marginBottom: "10px" }}>
-          Go to <strong style={{ color: C.textPri }}>Upload Image</strong> or <strong style={{ color: C.textPri }}>Published</strong> tab and add the tag:
-        </p>
-        <code style={{ background: "#150a2a", color: C.gold, padding: "8px 14px", display: "inline-block", fontSize: "0.85rem", border: `1px solid ${C.border}`, letterSpacing: "0.05em" }}>
-          resident:{selected.slug}
-        </code>
-        <p style={{ color: C.textMut, fontSize: "0.72rem", marginTop: "10px", lineHeight: 1.6 }}>
-          Any image with this tag will automatically appear in their wallpaper grid on <code style={{ color: C.purple }}>/residents/{selected.slug}</code>
-        </p>
-      </Card>
-
-      {/* Save / Delete */}
-      <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", paddingBottom: "32px" }}>
-        <Btn onClick={handleSaveEdit} disabled={eSaving}>{eSaving ? "Saving…" : "Save Changes"}</Btn>
-        <Btn variant={selected.isPublished ? "danger" : "success"} onClick={() => handleTogglePublish(selected)}>
-          {selected.isPublished ? "Unpublish" : "Publish Live"}
-        </Btn>
-        <Btn variant="danger" onClick={() => handleDelete(selected)}>Delete Resident</Btn>
-      </div>
-    </div>
-  );
-
-  return null;
+    </Card>)}
+  </div>;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// STEP 2: In the same file, find the line:
-//   type Tab = "analytics" | "visitors" | ... | "nuke";
-// Add "residents" to the union:
-//   type Tab = "analytics" | ... | "nuke" | "residents";
-//
-// STEP 3: Find NAV_ITEMS array and add before "nuke":
-//   ["residents", "👥", "Residents"],
-//
-// STEP 4: Find the tab render block and add before the nuke line:
-//   {tab === "residents" && <ResidentsTab password={password} />}
-// ─────────────────────────────────────────────────────────────────────────────
+// ── Signups tab: newsletter subscribers, wired to /api/hw-admin/signups (v16) ─
+function SignupsTab({password}:{password:string}){
+  const[subscribers,setSubscribers]=useState<{id:string;email:string;source:string;isActive:boolean;createdAt:string}[]>([]);
+  const[total,setTotal]=useState(0);
+  const[loading,setLoading]=useState(true);
+  const[msg,setMsg]=useState<{type:"ok"|"err";text:string}|null>(null);
+  const[deleting,setDeleting]=useState<string|null>(null);
+  useEffect(()=>{load();/* eslint-disable-next-line react-hooks/exhaustive-deps */},[]);
+  async function load(){setLoading(true);try{const res=await fetch("/api/hw-admin/signups",{headers:{"x-admin-password":password}});if(res.ok){const j=await res.json();setSubscribers(j.subscribers??[]);setTotal(j.total??0);}else setMsg({type:"err",text:"Could not load signups."});}catch{setMsg({type:"err",text:"Network error."});}setLoading(false);}
+  async function remove(id:string,email:string){if(!confirm(`Remove ${email} from the newsletter list?`))return;setDeleting(id);try{const res=await fetch("/api/hw-admin/signups",{method:"DELETE",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({id})});if(res.ok){setMsg({type:"ok",text:`Removed ${email}`});load();}else setMsg({type:"err",text:"Delete failed."});}catch{setMsg({type:"err",text:"Network error."});}setDeleting(null);}
+  return<div>
+    <Card style={{padding:"14px 18px",marginBottom:"20px",borderColor:C.red}}><strong style={{color:C.gold}}>Newsletter Signups</strong><span style={{color:C.textSec,marginLeft:"8px",fontSize:"0.82rem"}}>{total} subscriber{total===1?"":"s"} — emails collected by the site &quot;Sign up&quot; form.</span></Card>
+    <Msg msg={msg}/>
+    {loading&&<p style={{color:C.textMut,fontSize:"0.8rem"}}>Loading…</p>}
+    {!loading&&subscribers.length===0&&<Card style={{padding:"32px",textAlign:"center"}}><p style={{color:C.textMut}}>No signups yet. Every email submitted through the site signup form will appear here.</p></Card>}
+    {subscribers.map(s=><Card key={s.id} style={{padding:"12px 16px",marginBottom:"8px",display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}>
+      <span style={{color:C.textPri,fontSize:"0.85rem",flex:"1 1 200px"}}>{s.email}{!s.isActive&&<span style={{color:C.textMut,fontSize:"0.7rem",marginLeft:"8px"}}>(unsubscribed)</span>}</span>
+      <span style={{color:C.textMut,fontSize:"0.68rem",fontFamily:"monospace"}}>{s.source} · {new Date(s.createdAt).toLocaleDateString()}</span>
+      <Btn onClick={()=>remove(s.id,s.email)} variant="danger" disabled={deleting===s.id} style={{fontSize:"0.65rem",padding:"5px 12px"}}>{deleting===s.id?"Removing…":"Remove"}</Btn>
+    </Card>)}
+  </div>;
+}
 
-type Tab="analytics"|"visitors"|"pages"|"collections"|"districts"|"upload"|"published"|"bulkai"|"highres"|"blog"|"manage18"|"backdate"|"preview"|"feedback"|"nuke"|"pin"|"comments"|"livewallpapers"|"residents";
-const NAV_ITEMS:[Tab,string,string][]=[["analytics","","Analytics"],["visitors","","Visitors"],["pages","","Page Content"],["collections","","Collections"],["districts","","Districts"],["upload","","Upload Image"],["published","","Published"],["bulkai","","Bulk AI Update"],["highres","","Upload 4K"],["blog","","Blog Posts"],["manage18","","16+ Manage"],["backdate","","Backdate"],["preview","","Live Preview"],["feedback","","Reports"],["comments","","Wishes"],["pin","","Pin Wallpapers"],["livewallpapers","","Live Wallpapers"],["residents","","Residents"],["nuke","","Nuke Everything"]];
+type Tab="analytics"|"visitors"|"collections"|"upload"|"published"|"blog"|"feedback"|"signups"|"comments"|"pin"|"livewallpapers";
+const NAV_ITEMS:[Tab,string,string][]=[["analytics","","Analytics"],["visitors","","Visitors"],["collections","","Collections"],["upload","","Upload Image"],["published","","Published"],["blog","","Blog Posts"],["feedback","","Reports"],["signups","","Signups"],["comments","","Wishes"],["pin","","Pin Wallpapers"],["livewallpapers","","Live Wallpapers"]];
 
 export default function AdminClient(){
   const[authed,setAuthed]=useState(false);const[password,setPw]=useState("");const[tab,setTab]=useState<Tab>("analytics");const[sidebarOpen,setSidebarOpen]=useState(true);const[prefillTitle,setPrefillTitle]=useState("");const[prefillLabel,setPrefillLabel]=useState("");
@@ -2430,23 +1539,15 @@ export default function AdminClient(){
         </div>
         {tab==="analytics"&&<AnalyticsTab password={password}/>}
         {tab==="visitors"&&<VisitorsTab password={password}/>}
-        {tab==="pages"&&<PageContentTab password={password}/>}
         {tab==="collections"&&<CollectionsTab password={password}/>}
-        {tab==="districts"&&<DistrictsTab password={password}/>}
         {tab==="upload"&&<ImageUploaderTab password={password}/>}
         {tab==="published"&&<PublishedImagesTab password={password}/>}
-        {tab==="bulkai"&&<BulkAiTab password={password}/>}
-        {tab==="highres"&&<HighResUploadTab password={password}/>}
         {tab==="blog"&&<BlogTab password={password} prefillTitle={prefillTitle} prefillLabel={prefillLabel} onPrefillUsed={()=>{setPrefillTitle("");setPrefillLabel("");}}/>}
-        {tab==="manage18"&&<Manage18Tab password={password}/>}
-        {tab==="backdate"&&<BackdateTab password={password}/>}
-        {tab==="preview"&&<LivePreviewTab/>}
-        {tab==="feedback"&&<Card style={{padding:"48px",textAlign:"center"}}><p style={{color:C.textMut}}>Feedback reports will appear here when the feedback API route is connected.</p></Card>}
+        {tab==="feedback"&&<FeedbackReportsTab password={password}/>}
+        {tab==="signups"&&<SignupsTab password={password}/>}
         {tab==="comments"&&<CommentsTab password={password}/>}
         {tab==="pin"&&<PinTab password={password}/>}
         {tab==="livewallpapers"&&<LiveWallpapersTab password={password}/>}
-        {tab==="residents"&&<ResidentsTab password={password}/>}
-        {tab==="nuke"&&<NukeTab password={password}/>}
       </div>
     </div>
   </div>;

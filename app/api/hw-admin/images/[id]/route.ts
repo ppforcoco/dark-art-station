@@ -60,7 +60,7 @@ export async function PATCH(
     const {
       title, description, metaDescription, altText, tags,
       isAdult, deviceType, sortOrder, highResKey, isAvatar,
-      matchingGroupId, matchingLabel,
+      matchingGroupId, matchingLabel, commentsEnabled,
     } = body;
 
     const updated = await db.image.update({
@@ -78,6 +78,7 @@ export async function PATCH(
         ...(isAvatar          !== undefined && { isAvatar }),
         ...(matchingGroupId   !== undefined && { matchingGroupId }),
         ...(matchingLabel     !== undefined && { matchingLabel }),
+        ...(commentsEnabled   !== undefined && { commentsEnabled }),
       },
     });
 
@@ -103,16 +104,6 @@ export async function PATCH(
       if (collection) {
         revalidatePath(`/collections/${collection.slug}/${updated.slug}`);
         revalidatePath(`/collections/${collection.slug}`);
-      }
-    }
-
-    // Revalidate any resident pages this image is tagged to
-    if (Array.isArray(updated.tags)) {
-      for (const tag of updated.tags) {
-        if (tag.startsWith("resident:")) {
-          const residentSlug = tag.replace("resident:", "");
-          revalidatePath(`/residents/${residentSlug}`);
-        }
       }
     }
 

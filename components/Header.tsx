@@ -162,6 +162,8 @@ export default function Header() {
               )}
             </div>
             <Link href="/pfp" className="mk-nav__link">PFPs</Link>
+            <Link href="/live-wallpapers" className="mk-nav__link">Live Wallpapers</Link>
+            <Link href="/blog" className="mk-nav__link">Blog</Link>
           </nav>
 
           <div className="mk-actions">
@@ -232,6 +234,8 @@ export default function Header() {
           <p className="mk-mobile__label">More</p>
           <div className="mk-mobile__grid">
             <Link href="/collections" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>All Collections</Link>
+            <Link href="/live-wallpapers" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Live Wallpapers</Link>
+            <Link href="/blog" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Blog</Link>
             <Link href="/favorites" className="mk-mobile__link" onClick={() => setMenuOpen(false)}>Your stash</Link>
           </div>
         </div>

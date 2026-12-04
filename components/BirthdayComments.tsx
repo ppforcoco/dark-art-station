@@ -39,6 +39,7 @@ function timeAgo(dateStr: string): string {
 
 export default function BirthdayComments({ imageId, imageTitle }: Props) {
   const [comments, setComments] = useState<Comment[]>([]);
+  const [enabled, setEnabled] = useState<boolean | null>(null); // null = still checking
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
@@ -59,9 +60,14 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
       const res = await fetch(`/api/comments/${imageId}`);
       if (res.ok) {
         const data = await res.json();
-        setComments(data);
+        setComments(data.comments ?? []);
+        setEnabled(Boolean(data.enabled));
+      } else {
+        setEnabled(false);
       }
-    } catch {}
+    } catch {
+      setEnabled(false);
+    }
     setLoading(false);
   }
 
@@ -120,6 +126,11 @@ export default function BirthdayComments({ imageId, imageTitle }: Props) {
 
   const topComment = comments[0];
   const rest = comments.slice(1);
+
+  // Comment section is per-image opt-in — render nothing until the API
+  // confirms this wallpaper has comments enabled (keeps the lightbox clean
+  // for the vast majority of wallpapers).
+  if (enabled !== true) return null;
 
   return (
     <section style={{
